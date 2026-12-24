@@ -35,6 +35,12 @@ function whereChips(G, clue, ui) {
   }).join(" ");
 }
 
+function clueText(G, id) {
+  if (G.kind(id) !== "clue") return "";
+  const p = G.nodes.get(id).p, t = p[`text_${G.lang}`] || p.text_en;
+  return t ? `<div class="clue-text">${esc(t.length > 120 ? t.slice(0, 119).trimEnd() + "…" : t)}</div>` : "";
+}
+
 function clueRow(G, id, ui) {
   const k = G.kind(id);
   const truth = ui.gm ? TRUTH[G.gm(id, "truth")] : null;
@@ -43,7 +49,7 @@ function clueRow(G, id, ui) {
     `<div class="clue-name">${k === "clue" ? "" : `<span class="kind-word">${esc(k === "check" ? "rules check" : kindLabel(k))}</span>`}` +
     `<button type="button" class="name-btn ${kindClass(k)}" data-sel="${esc(id)}">${esc(label || G.name(id))}</button>` +
     (truth ? `<span class="truth ${truth[1]}">${truth[0]}</span>` : "") +
-    (G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(id)) + `</div>` +
+    (G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(id)) + `</div>` + clueText(G, id) +
     (k === "scene" ? `<div class="where"><span class="where-word">revealed in the scene itself</span></div>`
       : `<div class="where"><span class="where-word">found:</span> ${whereChips(G, id, ui)}</div>`) + `</li>`;
 }

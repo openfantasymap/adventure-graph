@@ -24,7 +24,7 @@
       <button id="as-gm" class="on" aria-pressed="true">GM</button>
       <button id="as-players" aria-pressed="false">Players</button>
     </div>
-    <select id="seat" aria-label="Which seat the players' view shows" hidden></select>
+    <select id="seat" aria-label="Which player (by seat) the players' view shows" title="Which player, by seat" hidden></select>
     <select id="lang" aria-label="Language"></select>
     <input id="search" type="search" placeholder="Find…" aria-label="Find a node by name" list="names" autocomplete="off">
     <datalist id="names"></datalist>
@@ -46,13 +46,14 @@
     <div class="grab" aria-hidden="true"></div>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="node" class="on">Details</button>
-      <button role="tab" data-tab="checks">Checks <span id="issue-count" class="count"></span></button>
-      <button role="tab" data-tab="cypher">Cypher</button>
+      <button role="tab" data-tab="checks">Issues <span id="issue-count" class="count"></span></button>
+      <button role="tab" data-tab="cypher" title="Ask the graph in Cypher, its query language">Query</button>
       <button id="sheet-close" class="icon-btn sheet-only" aria-label="Close the details">✕</button>
     </nav>
     <div id="tab-node" class="tab"><p class="hint">Pick anything in the lens, or find it by name, to see it here with everything it links to.</p></div>
     <div id="tab-checks" class="tab" hidden></div>
     <div id="tab-cypher" class="tab" hidden>
+      <p class="hint">Ask the graph anything in Cypher, the query language of the Relate database it is loaded into.</p>
       <p class="hint" id="dataset">loading…</p>
       <textarea id="cypher" spellcheck="false" rows="5" aria-label="Cypher query"></textarea>
       <div class="row"><button id="run">Run</button><select id="examples" aria-label="Example queries"></select></div>

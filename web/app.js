@@ -17,12 +17,12 @@ const LENSES = ["story", "mystery", "cast", "places"];
 const HOME = { scene: "story", act: "story", secret: "mystery", clue: "mystery", check: "mystery", npc: "cast", faction: "cast", location: "places", map: "places", item: "places" };
 const params = new URLSearchParams(location.search);
 const phone = window.matchMedia("(max-width: 760px)");
-const HINT_GM = "Pick anything in the lens, or find it by name, to see it here with everything it links to.";
-const HINT_PLAYERS = "Pick anything in the lens to see what the players know about it.";
+const HINT_GM = "Pick anything in the view, or find it by name, to see it here with everything it links to.";
+const HINT_PLAYERS = "Pick anything in the view to see what the players know about it.";
 const state = {
   db: null, doc: null, fold: null, checks: [], audience: "gm", lang: "en", lens: "story", sel: null, seat: "s1",
   known: [], G: null, model: null, layout: null, issues: [], issuesBy: new Map(), foldBy: new Map(),
-  show: { next: true, gated: true, opens: true }, storyView: null, zoom: null, theme: "auto",
+  show: { next: true, gated: true, opens: false }, storyView: null, zoom: null, theme: "auto",
 };
 let dragged = false;
 
@@ -110,6 +110,8 @@ function rebuild() {
   if (f) for (const [id, v] of Object.entries({ ...(gm ? f.gm : {}), ...seat, ...(f.table || {}) })) if (state.G.has(id)) state.foldBy.set(id, v.state);
   $("names").innerHTML = [...state.G.nodes.keys()].map((id) => `<option value="${esc(state.G.name(id))}">${esc(kindLabel(state.G.kind(id)))}</option>`).join("");
   if (state.sel && !state.G.has(state.sel)) state.sel = null;
+  state.allGm = gm && state.G.nodes.size > 0 && [...state.G.nodes.keys()].every((id) => state.G.gmOnly(id));
+  if (state.allGm) state.G.gmOnly = () => false;
 }
 
 function ui() {
@@ -120,7 +122,7 @@ function ui() {
     for (const e of m.edges) { if (e.a === state.sel) near.add(e.b); if (e.b === state.sel) near.add(e.a); }
   }
   const sceneCol = new Map([...m.place].map(([id, p]) => [id, p.col]));
-  return { sel: state.sel, near, show: state.show, issues: state.issuesBy, fold: state.foldBy, gm: state.audience === "gm",
+  return { sel: state.sel, near, show: state.show, allGm: state.allGm, issues: state.issuesBy, fold: state.foldBy, gm: state.audience === "gm",
     columns: m.columns, actCol: m.actCol, sceneCol };
 }
 
@@ -128,12 +130,12 @@ function ui() {
 
 const ABOUT = {
   story: {
-    gm: "The flow of play: acts left to right, a row per thread of scenes. Pick a scene to see what leads to it.",
+    gm: "The flow of play: acts left to right, a row per thread of scenes. Pick a scene to see what it needs and where its clues are found.",
     players: "The scenes your table has played so far, act by act.",
   },
   mystery: {
     gm: "Each secret, the clues that point to it, and where the players can find each clue.",
-    players: "What the players have found: the clues, and the secrets they know.",
+    players: "What the players have found so far: the clues, and any secret they have worked out.",
   },
   cast: {
     gm: "Who is in which scene, act by act, grouped by faction.",
@@ -152,6 +154,7 @@ function render() {
   let about = ABOUT[state.lens][gm ? "gm" : "players"];
   if (state.lens === "story" && gm && storyViewMode() === "outline") about = "The flow of play, act by act: each scene under the thread it belongs to, with the clues it needs. Pick one to see what leads to it.";
   else if (state.lens === "story" && gm && state.layout.mode === "positions") about = "The flow of play, laid out where its author placed each act and scene. Pick a scene to see what leads to it.";
+  if (state.allGm) about += " Everything in this adventure is GM-only.";
   $("lens-about").textContent = about;
   document.querySelectorAll(".lenses button").forEach((b) => {
     const on = b.dataset.lens === state.lens;
@@ -202,22 +205,23 @@ function renderTools() {
 
 function renderLegend() {
   const gm = state.audience === "gm";
-  const kinds = { story: ["act", "scene"], mystery: ["secret", "clue", "check"], cast: ["faction", "npc", "scene"], places: ["location", "npc", "item", "map"] }[state.lens];
+  const kinds = { story: ["act", "scene"], mystery: ["secret", "clue", "check"], cast: ["faction", "npc", "scene"], places: ["location", "npc", "faction", "item", "map"] }[state.lens];
   const present = kinds.filter((k) => state.G.ofKind(k).length);
   const out = present.map((k) => `<span class="key ${kindClass(k)}"><span class="dot"></span>${esc(kindLabel(k))}</span>`);
   if (state.lens === "story" && storyViewMode() === "diagram" && state.model.place.size) {
     const drawn = new Set(state.layout.paths.map((p) => p.type));
     if (drawn.size) out.push(`<span class="sep"></span>`);
     for (const [k, label] of STORY_EDGES.filter(([k]) => drawn.has(k))) {
-      out.push(`<button class="key edge-toggle${state.show[k] ? " on" : ""}" data-edge="${k}" aria-pressed="${state.show[k]}" title="Show or hide these lines">` +
-        `<svg width="30" height="10" aria-hidden="true"><line class="edge e-${k}" x1="1" y1="5" x2="29" y2="5"/></svg>${esc(label)}</button>`);
+      const hint = k === "opens" && !state.show[k] ? " (on focus; show all)" : "";
+      out.push(`<button class="key edge-toggle${state.show[k] ? " on" : ""}${hint ? " soft" : ""}" data-edge="${k}" aria-pressed="${state.show[k]}" title="Show or hide these lines">` +
+        `<svg width="30" height="10" aria-hidden="true"><line class="edge e-${k}" x1="1" y1="5" x2="29" y2="5"/></svg>${esc(label)}${hint}</button>`);
     }
   }
   if (state.lens === "story" && state.model.needs.size) out.push(`<span class="key"><svg class="lock" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">${LOCK}</svg>needs a clue</span>`);
   if (state.lens === "mystery" && gm) out.push(`<span class="key"><span class="three three-ok"><b>3</b> clues</span> enough</span><span class="key"><span class="three three-short"><b>1/3</b> clue</span> too few: aim for three</span>`);
   if (gm) out.push(`<span class="key"><span class="gm-mark">GM ONLY</span> players never see it</span>`);
-  if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span> a check found something (see Checks)</span>`);
-  if (state.foldBy.size) out.push(`<span class="key"><span class="fold-chip">✓ played</span> from the Tabula log</span>`);
+  if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span><span class="issue-mark sev-info">i</span> a design issue or note (see Issues)</span>`);
+  if (state.foldBy.size) out.push(`<span class="key"><span class="fold-chip">✓ played</span> in the example evening's play log</span>`);
   $("legend").innerHTML = out.join("");
 }
 
@@ -279,6 +283,30 @@ function richText(text) {
   return linkParts(text).map((p) => (p.id && state.G.has(p.id) ? `<a data-go="${esc(p.id)}">${esc(p.text)}</a>` : esc(p.text))).join("");
 }
 
+const human = (k) => k.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+function valueHTML(v) {
+  const one = (x) => (typeof x === "string" && state.G.has(x) ? `<a data-go="${esc(x)}">${esc(state.G.name(x))}</a>` : esc(x));
+  if (Array.isArray(v)) {
+    const u = [...new Set(v)];
+    if (u.length && u.every((x) => Number.isInteger(x)) && u.length === v.length && v.every((x, i) => i === 0 || x === v[i - 1] + 1) && v.length > 1) return `${v[0]}–${v[v.length - 1]}`;
+    return u.map(one).join(", ");
+  }
+  if (typeof v === "boolean") return v ? "yes" : "no";
+  return typeof v === "string" ? richText(v).replace(/^([a-z0-9][a-z0-9._-]*)$/, (m) => (state.G.has(m) ? one(m) : m)) : esc(v);
+}
+// what each check is about, in words (adventure_graph/checks.py)
+const CHECK_WORDS = {
+  three_clue_rule: "Fewer than three clues", three_clue_rule_rules: "Three clues only with the rules checks", no_start: "No starting point",
+  unreachable_scene: "A scene play never reaches", npc_nowhere: "An NPC in no scene", npc_offstage: "Offstage by design",
+  handout_no_recipient: "A handout nobody gets", clue_no_target: "A clue that leads nowhere", requirement_unrevealable: "A need nothing can meet",
+  dangling_ref: "A link to nothing", gm_leak: "GM-only content visible to players", commercial_in_public: "Commercial content in a public file",
+  commercial_dataset_public: "A commercial dataset in public", missing_translation: "A missing translation",
+};
+const checkWords = (k) => CHECK_WORDS[k] || k.replace(/_/g, " ");
+/** a check's message with node ids turned into names */
+const detailText = (s) => esc(String(s).replace(/\(([a-z0-9][a-z0-9._-]*(?:, [a-z0-9][a-z0-9._-]*)*)\)/g, (m, list) =>
+  `(${list.split(", ").map((x) => (state.G.has(x) ? state.G.name(x) : x)).join(", ")})`));
+
 function fieldRows(p, prefix) {
   const out = [];
   for (const [k, v] of Object.entries(p).sort(([a], [b]) => (a < b ? -1 : 1))) {
@@ -286,7 +314,7 @@ function fieldRows(p, prefix) {
     const rest = k.slice(prefix.length);
     const m = rest.match(/^(.*)_([a-z]{2})$/);
     if (m && m[2] !== state.lang) continue;
-    out.push([m ? m[1] : rest, Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "yes" : "no") : v]);
+    out.push([human(m ? m[1] : rest), v]);
   }
   return out;
 }
@@ -301,25 +329,26 @@ function renderPanel(id) {
   const fold = state.foldBy.get(id);
   const groups = new Map();
   const add = (k, v) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); };
-  for (const e of G.outs(id)) add(`${e.type}|out`, [e.b, e]);
-  for (const e of G.ins(id)) add(`${e.type}|in`, [e.a, e]);
+  const opener = (e, other) => e.type === "leads_to" && G.kind(other) === "clue";
+  for (const e of G.outs(id)) add(G.kind(id) === "clue" && e.type === "leads_to" ? "opens|x" : `${e.type}|out`, [e.b, e]);
+  for (const e of G.ins(id)) add(opener(e, e.a) ? "opened|x" : `${e.type}|in`, [e.a, e]);
   const lenses = LENSES.filter((l) => l !== state.lens && appearsIn(l, id));
   $("tab-node").innerHTML =
     `<div class="kind ${kindClass(G.kind(id))}"><span class="dot"></span>${esc(kindLabel(G.kind(id)))}${p.system ? " · " + esc(p.system) : ""}${G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : ""}</div>` +
     `<h2>${esc(G.name(id))}</h2>` +
-    issues.map((i) => `<div class="issue ${esc(i.severity)}"><b>${esc(i.kind)}</b> ${esc(i.detail)}</div>`).join("") +
+    issues.map((i) => `<div class="issue ${esc(i.severity)}"><b>${esc(checkWords(i.kind))}</b> ${detailText(i.detail)}</div>`).join("") +
     (text ? `<p>${richText(text)}</p>` : "") +
-    (data.length ? `<dl>${data.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
-    (gmRows.length ? `<div class="gmbox"><h3>For the GM only</h3><dl>${gmRows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${richText(String(v))}</dd>`).join("")}</dl></div>` : "") +
-    (fold ? `<p class="hint">At the table (example evening): <b>${esc(fold)}</b></p>` : "") +
+    (data.length ? `<details class="fields"${data.length <= 4 ? " open" : ""}><summary>Fields (${data.length})</summary><dl>${data.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${valueHTML(v)}</dd>`).join("")}</dl></details>` : "") +
+    (gmRows.length ? `<div class="gmbox"><h3>For the GM only</h3><dl>${gmRows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${valueHTML(v)}</dd>`).join("")}</dl></div>` : "") +
+    (fold ? `<p class="hint">In the example evening's play log (Tabula): <b>${esc(fold)}</b></p>` : "") +
     (lenses.length ? `<p class="also">Also in: ${lenses.map((l) => `<button type="button" class="link" data-lens-go="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join(" · ")}</p>` : "") +
     (groups.size ? `<h3>Links</h3>` + [...groups.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, list]) => {
       const [type, dir] = k.split("|");
-      const w = (LINK_WORDS[type] || [type.replace(/_/g, " "), `← ${type.replace(/_/g, " ")}`])[dir === "out" ? 0 : 1];
+      const w = type === "opens" ? "opens the scene" : type === "opened" ? "opened by the clue" : (LINK_WORDS[type] || [type.replace(/_/g, " "), `← ${type.replace(/_/g, " ")}`])[dir === "out" ? 0 : 1];
       return `<div class="lgroup"><span class="lword">${esc(w)}</span><ul class="links">${list.sort(([a], [b]) => (G.name(a) < G.name(b) ? -1 : 1)).map(([o, e]) =>
         `<li><a data-go="${esc(o)}" class="${kindClass(G.kind(o))}"><span class="dot"></span>${esc(G.name(o))}</a>${gm && e.p.visibility === "gm" ? `<span class="gm-mark">GM</span>` : ""}</li>`).join("")}</ul></div>`;
     }).join("") : "") +
-    `<p class="cy">adv:${esc(state.doc.adventure.id)}/${esc(id)}</p>`;
+    `<p class="cite">Cited in play logs as <code>adv:${esc(state.doc.adventure.id)}/${esc(id)}</code></p>`;
 }
 
 function appearsIn(lens, id) {
@@ -339,7 +368,7 @@ function renderChecks() {
   $("issue-count").textContent = gm && issues.length ? `(${issues.length})` : "";
   if (!gm) { $("tab-checks").innerHTML = `<p class="hint">The checks are the GM's: switch to GM to see them.</p>`; return; }
   const sev = { error: "Errors", warning: "Warnings: worth fixing", info: "Notes: by design, or for information" };
-  const out = [`<p class="hint">What <code>advgraph check</code> found in the file. Warnings are design feedback for the writer. Pick one to see it in its lens.</p>`];
+  const out = [`<p class="hint">Design issues the checks (<code>advgraph check</code>) found in the adventure: feedback for the writer, not dice rolls. Pick one to see it where it is.</p>`];
   if (!issues.length) out.push(`<p>No check found anything.</p>`);
   for (const s of ["error", "warning", "info"]) {
     const list = issues.filter((i) => i.severity === s);
@@ -347,10 +376,10 @@ function renderChecks() {
     out.push(`<h3>${sev[s]} (${list.length})</h3>`);
     for (const i of list) {
       const names = (i.nodes || []).map((n) => (state.G.has(n) ? state.G.name(n) : n)).slice(0, 2).join(", ");
-      out.push(`<button type="button" class="issue ${s} jump" data-issue="${esc(i.id)}"><b>${esc(i.kind)}</b> ${esc(i.detail)}<span class="go">Show ${esc(names)} →</span></button>`);
+      out.push(`<button type="button" class="issue ${s} jump" data-issue="${esc(i.id)}"><b>${esc(checkWords(i.kind))}</b> ${detailText(i.detail)}<span class="go">Show ${esc(names)} →</span></button>`);
     }
   }
-  out.push(`<h3>Run the Cypher checks here</h3><button class="runall" id="runall">Run in the browser</button><div id="live"></div>`);
+  out.push(`<h3>Run the same checks in the browser</h3><button class="runall" id="runall">Run in the browser</button><div id="live"></div>`);
   $("tab-checks").innerHTML = out.join("");
   $("runall").onclick = () => {
     $("live").innerHTML = state.checks.map((c) => {
@@ -399,10 +428,11 @@ function setAudience(a, seat) {
   w.innerHTML = gm
     ? `<b>GM view:</b> everything, including what only the GM knows (marked <span class="gm-mark">GM ONLY</span>). Don't show this screen to the players.`
     : state.fold
-      ? `<b>Players' view, seat ${esc(state.seat)}:</b> only what is open to everyone, and what the table and seat ${esc(state.seat)} have found so far (the Tabula log, through entry ${esc(state.fold.through)}).`
+      ? `<b>Players' view, for the player at seat ${esc(state.seat)}:</b> only what is open to everyone, and what the table and that player have found so far (the example evening's play log, through entry ${esc(state.fold.through)}).`
       : `<b>Players' view:</b> only what is open to everyone.`;
   document.querySelector('[data-tab="cypher"]').hidden = !gm;
-  if (!gm && !$("tab-cypher").hidden) showTab("node");
+  document.querySelector('[data-tab="checks"]').hidden = !gm;
+  if (!gm) showTab("node");
   rebuild();
   render();
   renderChecks();

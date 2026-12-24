@@ -85,6 +85,7 @@ for (const [dev, viewport, mobile] of [["desktop", { width: 1366, height: 860 },
         expect(`${tag}: focus lights its neighbours (${near}) and fades the rest (${dim})`, near >= 3 && dim > 10);
         expect(`${tag}: focus lights the edges between them`, (await page.locator("svg.story .edge.hot").count()) >= 3);
         expect(`${tag}: edge labels show on focus`, (await page.locator("svg.story .edge-label").count()) > 0);
+        expect(`${tag}: focus draws where its clues are found, even with those lines hidden`, (await page.locator("svg.story .edge.e-opens.hot").count()) >= 2);
       } else {
         expect(`${tag}: focus marks the scene in the list`, (await page.locator('.o-scene.sel[data-id="ama-3"]').count()) === 1);
         expect(`${tag}: the details open as a sheet`, await page.evaluate(() => document.getElementById("panel").classList.contains("open")));
@@ -98,7 +99,10 @@ for (const [dev, viewport, mobile] of [["desktop", { width: 1366, height: 860 },
         await page.click('[data-edge="opens"]');
         const after = await page.locator("svg.story .edge.e-opens").count();
         await page.click('[data-edge="opens"]');
-        expect(`${tag}: an edge type can be hidden and shown (${before} → ${after})`, before > 0 && after === 0 && (await page.locator("svg.story .edge.e-opens").count()) === before);
+        expect(`${tag}: an edge type can be shown and hidden (${before} → ${after})`, before === 0 && after > 0 && (await page.locator("svg.story .edge.e-opens").count()) === 0);
+        await page.click('[data-edge="next"]');
+        expect(`${tag}: the next-scene lines can be hidden`, (await page.locator("svg.story .edge.e-next").count()) === 0);
+        await page.click('[data-edge="next"]');
       }
       // mystery: every secret and clue, the three clue count
       await lens(page, "mystery");
@@ -161,8 +165,7 @@ for (const [dev, viewport, mobile] of [["desktop", { width: 1366, height: 860 },
       expect(`${tag}: players' details hold no GM-only string`, (await leaks(page)).length === 0 && (await page.locator(".gmbox").count()) === 0);
       await page.screenshot({ path: `${SHOTS}/${dev}-${theme}-players-node.png` });
       expect(`${tag}: a GM-only node cannot be picked in the players' view`, !(await page.evaluate(() => window.__advgraph.select("undercurrent"))));
-      await page.click('[data-tab="checks"]');
-      expect(`${tag}: players' Checks tab holds no GM-only string`, (await leaks(page)).length === 0);
+      expect(`${tag}: players' view has no Issues or Query tab`, await page.evaluate(() => document.querySelector('[data-tab="checks"]').hidden && document.querySelector('[data-tab="cypher"]').hidden));
     }
     await page.close();
   }
@@ -192,6 +195,29 @@ const gcDoc = {
   expect("gm-central: and its own y order", byY.every((id, i) => i === 0 || xy[id][1] >= xy[byY[i - 1]][1]));
   await page.evaluate(() => window.__advgraph.select("6f1c0b52-0b7e-4a39-9a51-1f9a7c3e0a03"));
   await page.screenshot({ path: `${SHOTS}/desktop-light-gm-central.png` });
+  await page.close();
+}
+// ---- embedded in another page (gm-central, AOTM): postMessage in and out
+{
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  await page.route("**/embed-host.html", (r) => r.fulfill({ contentType: "text/html", body:
+    `<!doctype html><title>host</title><iframe id="f" src="./?embed&lock&players" style="width:1100px;height:700px"></iframe>
+     <script>window.got = []; addEventListener("message", (e) => { if (e.origin === location.origin) window.got.push(e.data); });</script>` }));
+  await page.goto(BASE + "embed-host.html", { waitUntil: "load" });
+  await page.waitForFunction(() => window.got.some((m) => m.advgraph === "ready"), null, { timeout: 60000 });
+  const frame = page.frames().find((f) => f !== page.mainFrame());
+  expect("embedded: the title and the GM / players switch are hidden", await frame.evaluate(() =>
+    getComputedStyle(document.querySelector(".brand")).display === "none" && getComputedStyle(document.querySelector(".controls .seg")).display === "none"));
+  await page.evaluate(() => document.getElementById("f").contentWindow.postMessage({ advgraph: "lens", lens: "places" }, location.origin));
+  await page.evaluate(() => document.getElementById("f").contentWindow.postMessage({ advgraph: "select", id: "venue" }, location.origin));
+  await page.waitForTimeout(300);
+  expect("embedded: the host can switch the lens and pick a node", await frame.evaluate(() => document.body.dataset.lens === "places" && !!document.querySelector('.place.sel[data-id="venue"]')));
+  await frame.click('.place[data-id="area-snug"] > h4 .name-btn');
+  await page.waitForTimeout(200);
+  expect("embedded: the host hears what was picked", await page.evaluate(() => window.got.some((m) => m.advgraph === "selected" && m.id === "area-snug")));
+  await page.evaluate(() => document.getElementById("f").contentWindow.postMessage({ advgraph: "select", id: "undercurrent" }, location.origin));
+  await page.waitForTimeout(200);
+  expect("embedded in the players' view: a GM-only node cannot be picked by message", await frame.evaluate(() => !document.querySelector('[data-id="undercurrent"]')));
   await page.close();
 }
 {

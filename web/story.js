@@ -11,7 +11,7 @@ import { esc, wrap, spanText, kindClass, kindLabel, issueBadge } from "./ui.js";
 export const STORY_EDGES = [
   ["next", "Next scene"],
   ["gated", "Needs something first"],
-  ["opens", "Where that clue is found"],
+  ["opens", "Where the clue is found"],
 ];
 
 const FLAG_FIRST = ["start", "opening"];
@@ -234,14 +234,14 @@ const order = (t) => STORY_EDGES.findIndex(([k]) => k === t);
 // --------------------------------------------------------------- layout --
 
 export const CARD = { w: 184, h: 70 };
-const SLOT_GAP = 12, LABEL_W = 124, HEADER_H = 58, MARGIN = 16, TRACK = 7, GUTTER_MIN = 44, GAP_MIN = 26;
+const SLOT_GAP = 12, LABEL_W = 124, HEADER_H = 58, MARGIN = 22, TRACK = 7, GUTTER_MIN = 44, GAP_MIN = 26;
 
 /** Coordinates for every scene and act header, and a polyline for every edge. */
 export function layoutStory(G, model, { positions = null } = {}) {
   if (positions) return layoutPositioned(G, model, positions);
   const { columns, lanes, place, actCol } = model;
   const L = lanes.length, C = columns.length;
-  const edges = model.edges.filter((e) => (place.has(e.a) || actCol.has(e.a)) && place.has(e.b));
+  const edges = model.edges.filter((e) => place.has(e.a) && place.has(e.b));
   const at = (id) => place.has(id) ? { ...place.get(id), header: false } : { col: actCol.get(id), lane: -1, slot: 0, header: true };
 
   // 1. which gutters (between columns) and gaps (between rows) each edge passes through
@@ -343,7 +343,8 @@ export function layoutStory(G, model, { positions = null } = {}) {
   for (const [id, p] of place) nodes[id] = { x: colX[p.col], y: cardY({ ...p, header: false }), w: CARD.w, h: CARD.h };
   const headers = columns.map((c, i) => ({ ...c, x: colX[i], y: MARGIN, w: CARD.w, h: HEADER_H - 12 }));
   const bands = lanes.map((l, i) => ({ label: l.label, key: l.key, y: laneTop[i] - 8, h: laneH(i) + 16, count: l.members.length }));
-  return { mode: "lanes", width, height, nodes, headers, bands, paths, labelW: LABEL_W, margin: MARGIN };
+  const gaps = gapTop.map((t, g) => t + gapH(g) / 2);   // the free rows between the bands, where labels fit
+  return { mode: "lanes", width, height, nodes, headers, bands, paths, gaps, labelW: LABEL_W, margin: MARGIN };
 }
 
 /** Interval colouring: the lowest track in `bucket` free over [lo, hi]. */
@@ -436,7 +437,7 @@ function roundedPath(pts, r = 7) {
 }
 
 /** Where a label may sit on an edge: along its horizontal runs first (longest first), then its vertical ones. */
-function labelSpots(p) {
+function labelSpots(p, gaps = []) {
   if (p.curve) {
     const [a, b, c, d] = p.curve, m = [(a[0] + 3 * b[0] + 3 * c[0] + d[0]) / 8, (a[1] + 3 * b[1] + 3 * c[1] + d[1]) / 8];
     return [0, -18, 18, -36, 36, -54, 54].map((o) => [m[0], m[1] + o]);
@@ -449,6 +450,8 @@ function labelSpots(p) {
   segs.sort((a, b) => (b.h - a.h) || b.len - a.len);
   const spots = [];
   for (const s of segs) for (const f of [0.5, 0.3, 0.7, 0.15, 0.85]) spots.push([s.x1 + (s.x2 - s.x1) * f, s.y1 + (s.y2 - s.y1) * f]);
+  // where a vertical run crosses a free row between bands
+  for (const s of segs.filter((x) => !x.h)) for (const y of gaps) if (y > Math.min(s.y1, s.y2) && y < Math.max(s.y1, s.y2)) spots.push([s.x1, y]);
   return spots;
 }
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -480,8 +483,8 @@ export function storySVG(G, model, lay, ui) {
   // edges
   const hotEdges = [];
   for (const p of lay.paths) {
-    if (!ui.show[p.type]) continue;
     const hot = focus && (p.a === ui.sel || p.b === ui.sel || (ui.near.has(p.a) && ui.near.has(p.b)));
+    if (!ui.show[p.type] && !(p.type === "opens" && hot)) continue;
     const dim = focus && !hot;
     const d = p.curve ? `M${p.curve[0]} C${p.curve[1]} ${p.curve[2]} ${p.curve[3]}` : roundedPath(p.pts);
     out.push(`<path class="edge e-${p.type}${p.optional ? " optional" : ""}${hot ? " hot" : ""}${dim ? " dim" : ""}" data-a="${esc(p.a)}" data-b="${esc(p.b)}" data-type="${p.type}" d="${d}" marker-end="url(#m-${hot ? "hot" : p.type})"><title>${esc(edgeTitle(G, p))}</title></path>`);
@@ -503,21 +506,25 @@ export function storySVG(G, model, lay, ui) {
       name.map((l, j) => `<text class="name" x="16" y="${22 + j * 18}">${esc(l)}</text>`).join("") +
       (nd ? `<g class="lock" transform="translate(16,${n.h - 21})">${LOCK}</g>` : "") +
       (meta.length ? `<text class="meta" x="${nd ? 31 : 16}" y="${n.h - 10}">${esc(meta.join(" · "))}</text>` : "") +
-      (G.gmOnly(id) ? `<g class="gm-pill" transform="translate(${n.w - 64},${n.h - 22})"><rect width="56" height="16" rx="8"/><text x="28" y="12">GM ONLY</text></g>` : "") +
+      (G.gmOnly(id) && !ui.allGm ? `<g class="gm-pill" transform="translate(${n.w - 64},${n.h - 22})"><rect width="56" height="16" rx="8"/><text x="28" y="12">GM ONLY</text></g>` : "") +
       issueSvg(ui.issues.get(id), n.w) + foldSvg(ui.fold.get(id), n.w) + `</g>`);
   }
   // labels of the focused edges, on top, kept off each other and off the cards in focus
-  const taken = Object.entries(lay.nodes).filter(([id]) => id === ui.sel || ui.near.has(id)).map(([, n]) => n);
+  const cards = Object.values(lay.nodes);
+  const focused = Object.entries(lay.nodes).filter(([id]) => id === ui.sel || ui.near.has(id)).map(([, n]) => n);
+  const labels = [];
   for (const p of hotEdges) {
     // the clue on a dotted line; the cards already say what a solid or dashed one means
     const text = p.type === "opens" ? `gives ${p.label}` : p.label;
     if (!text) continue;
     const t = text.length > 46 ? text.slice(0, 45) + "…" : text;
     const w = t.length * 6.6 + 16;
-    const spots = labelSpots(p);
+    const spots = labelSpots(p, lay.gaps);
     const box = ([x, y]) => ({ x: x - w / 2, y: y - 11, w, h: 20 });
-    const [lx, ly] = spots.find((s) => !taken.some((b) => overlap(box(s), b))) || spots[0];
-    taken.push(box([lx, ly]));
+    // off every card if it can, else off the cards in focus, and never on another label
+    const free = (s, avoid) => !labels.some((b) => overlap(box(s), b)) && !avoid.some((b) => overlap(box(s), b));
+    const [lx, ly] = spots.find((s) => free(s, cards)) || spots.find((s) => free(s, focused)) || spots[0];
+    labels.push(box([lx, ly]));
     out.push(`<g class="edge-label" transform="translate(${lx},${ly})"><rect x="${-w / 2}" y="-11" width="${w}" height="20" rx="10"/><text y="4">${esc(t)}</text></g>`);
   }
   out.push("</svg>");
@@ -534,7 +541,7 @@ function edgeTitle(G, p) {
 
 function nodeClass(G, id, ui, kind) {
   const c = ["node", kindClass(kind)];
-  if (G.gmOnly(id)) c.push("gm");
+  if (G.gmOnly(id) && !ui.allGm) c.push("gm");
   if (ui.sel === id) c.push("sel");
   else if (ui.sel && ui.near.has(id)) c.push("near");
   else if (ui.sel) c.push("dim");
