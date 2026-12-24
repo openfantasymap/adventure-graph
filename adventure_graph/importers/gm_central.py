@@ -8,7 +8,7 @@ gm-central (openfantasymap/gm-central, "GM Copilot API") keeps one graph per par
             files[{id,name,type: map|image|handout|audio|other,url}]}
     edges: {id, from, to, label, type: linear|branch|optional, precondition}
 
-The mapping (docs/GM-CENTRAL.md has the table):
+The mapping:
 
 * a node is an ``act`` or ``scene``; label -> name, subtitle -> data.subtitle, notes -> gm.notes,
   x/y -> layout, location -> data.location (and a ``location`` node it ``is_in``),

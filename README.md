@@ -20,9 +20,8 @@ First prototype. The first adventure in it is **[The Crooked Milestone](adventur
   The `.rl` file is the working copy; JSON is what is published. `.rl → JSON → .rl` gives the same bytes.
 - **Play state:** [docs/TABULA.md](docs/TABULA.md). Entries cite `adv:<adventure>/<node>`; a fold of
   the log gives what the table, and each seat, has seen, been given, or resolved.
-- **gm-central:** [docs/GM-CENTRAL.md](docs/GM-CENTRAL.md). Its adventure graph imports without loss;
-  the doc maps every gm-central resource to its owner (Relate, Tabula, AOTM, the scribe) and makes
-  gm-central the entitlement broker for purchased content.
+- **gm-central:** its adventure graph (acts and scenes, positions, preconditions, attached NPCs, clocks,
+  trackers and files) imports without loss: `adventure_graph/importers/gm_central.py`.
 
 ## How it uses Relate
 
@@ -127,7 +126,7 @@ then `query`, `describe`, `check`, `propose`, `revert`, `render`, `fold`, `playe
 Graphs derived from a bought product (DriveThruRPG, itch.io) are `entitled`: personal use of the
 buyer (or of other verified owners, if shared), refused without the entitlement, never exported or
 rendered into a public place, never in this repository. Commercial OnToRag datasets live only in
-private repositories. Details: MODEL.md §6 and GM-CENTRAL.md §5. The tests use an invented product.
+private repositories. Details: MODEL.md §6. The tests use an invented product.
 
 ## Licences
 
