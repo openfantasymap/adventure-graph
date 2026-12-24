@@ -10,7 +10,7 @@ import { esc, wrap, spanText, kindClass, kindLabel, issueBadge } from "./ui.js";
 
 export const STORY_EDGES = [
   ["next", "Next scene"],
-  ["gated", "Needs something first"],
+  ["gated", "Needs a clue or condition first"],
   ["opens", "Where the clue is found"],
 ];
 
@@ -497,7 +497,7 @@ export function storySVG(G, model, lay, ui) {
     const span = model.spanOf ? model.spanOf(id) : [];
     const meta = [];
     if (model.after && model.after.has(id)) meta.push("after the last act");
-    if (kind === "scene" && span.length > 1) meta.push(`${spanWord(model)} ${spanText(span.map((i) => colNumber(model, i)))}`);
+    if (kind === "scene" && span.length > 1) meta.push(`can be in ${spanWord(model)} ${spanText(span.map((i) => colNumber(model, i)))}`);
     const nd = model.needs.get(id);
     if (nd) meta.push(needsText(G, nd));
     if (kind === "act") meta.push("act");
@@ -589,7 +589,7 @@ export function storyOutline(G, model, ui) {
       out.push(`<li class="${cls.join(" ")}" data-id="${esc(it.id)}"><button type="button" class="o-name k-scene${G.gmOnly(it.id) ? " gm" : ""}" data-sel="${esc(it.id)}">${esc(G.name(it.id))}</button>` +
         (G.gmOnly(it.id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(it.id)) +
         (ui.fold.get(it.id) ? `<span class="fold-chip">✓ ${esc({ resolved: "played", seen: "seen" }[ui.fold.get(it.id)] || ui.fold.get(it.id))}</span>` : "") +
-        (span.length > 1 ? `<span class="o-meta">${spanWord(model)} ${esc(spanText(span.map((k) => colNumber(model, k))))}</span>` : "") +
+        (span.length > 1 ? `<span class="o-meta">can be in ${spanWord(model)} ${esc(spanText(span.map((k) => colNumber(model, k))))}</span>` : "") +
         (nd ? `<div class="o-needs">${lockGlyph()}Needs ${nd.map((g) => `${g.clues.length > 1 && g.join ? "one of: " : ""}${g.clues.map((c) => {
           const where = G.ins(c, "reveals").map((e) => e.a).filter((x) => G.kind(x) === "scene");
           return `<button type="button" class="link" data-sel="${esc(c)}">${esc(G.name(c))}</button>${where.length ? ` <span class="o-where">(found in ${where.map((w) => `<button type="button" class="link" data-sel="${esc(w)}">${esc(G.name(w))}</button>`).join(", ")})</span>` : ""}`;

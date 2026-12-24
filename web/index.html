@@ -12,6 +12,7 @@
 <header class="top">
   <div class="brand">
     <h1 id="title">Adventure graph</h1>
+    <button id="theme" class="icon-btn" aria-label="Colour theme: automatic" title="Theme: automatic">◐</button>
   </div>
   <nav class="lenses" role="tablist" aria-label="Lenses">
     <button role="tab" data-lens="story" aria-selected="true" class="on">Story</button>
@@ -24,11 +25,10 @@
       <button id="as-gm" class="on" aria-pressed="true">GM</button>
       <button id="as-players" aria-pressed="false">Players</button>
     </div>
-    <select id="seat" aria-label="Which player (by seat) the players' view shows" title="Which player, by seat" hidden></select>
+    <select id="seat" aria-label="Which player the players' view shows" title="Which player" hidden></select>
     <select id="lang" aria-label="Language"></select>
     <input id="search" type="search" placeholder="Find…" aria-label="Find a node by name" list="names" autocomplete="off">
     <datalist id="names"></datalist>
-    <button id="theme" class="icon-btn" aria-label="Colour theme: automatic" title="Theme: automatic">◐</button>
   </div>
 </header>
 <div id="who" class="who" role="status"></div>

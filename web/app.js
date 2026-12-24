@@ -82,7 +82,7 @@ function loadDoc(doc, fold) {
   $("dataset").textContent = `${counts.nodes} nodes, ${counts.edges} edges, ${counts.issues} stored check results; loaded into Relate's WebAssembly build in ${Math.round(performance.now() - t)} ms.`;
   const seats = Object.keys((state.fold && state.fold.seats) || {}).sort();
   if (!seats.includes(state.seat)) state.seat = seats[0] || null;
-  $("seat").innerHTML = seats.map((s) => `<option value="${esc(s)}" ${s === state.seat ? "selected" : ""}>seat ${esc(s)}</option>`).join("");
+  $("seat").innerHTML = seats.map((s) => `<option value="${esc(s)}" ${s === state.seat ? "selected" : ""}>player ${esc(s)}</option>`).join("");
   $("examples").innerHTML = `<option value="">Example queries…</option>` + EXAMPLES.map(([l], i) => `<option value="${i}">${esc(l)}</option>`).join("");
   $("cypher").value = EXAMPLES[0][1];
   state.issues = q(Q.issues);
@@ -212,15 +212,15 @@ function renderLegend() {
     const drawn = new Set(state.layout.paths.map((p) => p.type));
     if (drawn.size) out.push(`<span class="sep"></span>`);
     for (const [k, label] of STORY_EDGES.filter(([k]) => drawn.has(k))) {
-      const hint = k === "opens" && !state.show[k] ? " (on focus; show all)" : "";
+      const hint = k === "opens" && !state.show[k] ? ": on focus (click to show all)" : "";
       out.push(`<button class="key edge-toggle${state.show[k] ? " on" : ""}${hint ? " soft" : ""}" data-edge="${k}" aria-pressed="${state.show[k]}" title="Show or hide these lines">` +
         `<svg width="30" height="10" aria-hidden="true"><line class="edge e-${k}" x1="1" y1="5" x2="29" y2="5"/></svg>${esc(label)}${hint}</button>`);
     }
   }
-  if (state.lens === "story" && state.model.needs.size) out.push(`<span class="key"><svg class="lock" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">${LOCK}</svg>needs a clue</span>`);
+  if (state.lens === "story" && state.model.needs.size) out.push(`<span class="key"><svg class="lock" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">${LOCK}</svg>the clues a scene needs</span>`);
   if (state.lens === "mystery" && gm) out.push(`<span class="key"><span class="three three-ok"><b>3</b> clues</span> enough</span><span class="key"><span class="three three-short"><b>1/3</b> clue</span> too few: aim for three</span>`);
   if (gm) out.push(`<span class="key"><span class="gm-mark">GM ONLY</span> players never see it</span>`);
-  if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span><span class="issue-mark sev-info">i</span> a design issue or note (see Issues)</span>`);
+  if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span> a design issue</span><span class="key"><span class="issue-mark sev-info">i</span> a design note (both in Issues)</span>`);
   if (state.foldBy.size) out.push(`<span class="key"><span class="fold-chip">✓ played</span> in the example evening's play log</span>`);
   $("legend").innerHTML = out.join("");
 }
@@ -346,7 +346,7 @@ function renderPanel(id) {
       const [type, dir] = k.split("|");
       const w = type === "opens" ? "opens the scene" : type === "opened" ? "opened by the clue" : (LINK_WORDS[type] || [type.replace(/_/g, " "), `← ${type.replace(/_/g, " ")}`])[dir === "out" ? 0 : 1];
       return `<div class="lgroup"><span class="lword">${esc(w)}</span><ul class="links">${list.sort(([a], [b]) => (G.name(a) < G.name(b) ? -1 : 1)).map(([o, e]) =>
-        `<li><a data-go="${esc(o)}" class="${kindClass(G.kind(o))}"><span class="dot"></span>${esc(G.name(o))}</a>${gm && e.p.visibility === "gm" ? `<span class="gm-mark">GM</span>` : ""}</li>`).join("")}</ul></div>`;
+        `<li><a data-go="${esc(o)}" class="${kindClass(G.kind(o))}"><span class="dot"></span>${esc(G.name(o))}</a>${gm && !state.allGm && e.p.visibility === "gm" ? `<span class="gm-mark">GM</span>` : ""}</li>`).join("")}</ul></div>`;
     }).join("") : "") +
     `<p class="cite">Cited in play logs as <code>adv:${esc(state.doc.adventure.id)}/${esc(id)}</code></p>`;
 }
@@ -428,7 +428,7 @@ function setAudience(a, seat) {
   w.innerHTML = gm
     ? `<b>GM view:</b> everything, including what only the GM knows (marked <span class="gm-mark">GM ONLY</span>). Don't show this screen to the players.`
     : state.fold
-      ? `<b>Players' view, for the player at seat ${esc(state.seat)}:</b> only what is open to everyone, and what the table and that player have found so far (the example evening's play log, through entry ${esc(state.fold.through)}).`
+      ? `<b>Players' view, for player ${esc(state.seat)}:</b> only what is open to everyone, and what the table and that player have found so far (the example evening's play log, through entry ${esc(state.fold.through)}).`
       : `<b>Players' view:</b> only what is open to everyone.`;
   document.querySelector('[data-tab="cypher"]').hidden = !gm;
   document.querySelector('[data-tab="checks"]').hidden = !gm;

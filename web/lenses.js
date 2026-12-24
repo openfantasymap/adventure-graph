@@ -38,7 +38,8 @@ function whereChips(G, clue, ui) {
 function clueText(G, id) {
   if (G.kind(id) !== "clue") return "";
   const p = G.nodes.get(id).p, t = p[`text_${G.lang}`] || p.text_en;
-  return t ? `<div class="clue-text">${esc(t.length > 120 ? t.slice(0, 119).trimEnd() + "…" : t)}</div>` : "";
+  const cut = t && t.length > 120 ? t.slice(0, 120).replace(/\s+\S*$/, "") + "…" : t;
+  return t ? `<div class="clue-text">${esc(cut)}</div>` : "";
 }
 
 function clueRow(G, id, ui) {
@@ -112,7 +113,7 @@ function secretCard(G, s, ui) {
     const st = cc.clues >= 3 ? "ok" : cc.clues + cc.rules >= 3 ? "rules" : "short";
     const title = st === "ok" ? "At least three clues lead here" : st === "rules" ? `Three only with the optional rules checks (${cc.rules})` : "Fewer than three clues lead here: the players may never get it";
     const count = st === "ok" ? `<b>${cc.clues}</b> clues` : `<b>${cc.clues}/3</b> clue${cc.clues === 1 ? "" : "s"}`;
-    badge = `<span class="three three-${st}" title="${esc(title)}">${count}${cc.rules ? ` <small>+${cc.rules} rules</small>` : ""}</span>`;
+    badge = `<span class="three three-${st}" title="${esc(title)}">${count}${cc.rules ? ` <small>+${cc.rules} rules check${cc.rules > 1 ? "s" : ""}</small>` : ""}</span>`;
   }
   const t = G.nodes.get(s).p[`text_${G.lang}`] || G.nodes.get(s).p.text_en;
   const hiders = G.ins(s, "hides").map((e) => e.a);
@@ -141,7 +142,7 @@ export function castHTML(G, ui) {
   const none = npcs.filter((n) => !memberOf(n).length);
   if (none.length) groups.push({ f: null, members: none });
   const firstSeen = (n) => Math.min(99, ...G.outs(n, "appears_in").map((e) => colOf(e.b)).filter((c) => c !== null));
-  const grid = `grid-template-columns: minmax(180px, 1.3fr) repeat(${cols.length}, minmax(120px, 1fr)) minmax(120px, .9fr)`;
+  const grid = `grid-template-columns: minmax(180px, 1.3fr) repeat(${cols.length}, minmax(120px, 1fr)) minmax(160px, 1fr)`;
   const out = [`<div class="cast" role="table" aria-label="Who is in which scene"><div class="c-row c-headrow" role="row" style="${grid}"><div class="c-cell" role="columnheader">Who</div>`];
   for (const c of cols) out.push(`<div class="c-cell" role="columnheader">${c.id ? `<button type="button" class="link" data-sel="${esc(c.id)}">${c.n != null ? `Act ${esc(c.n)}: ` : ""}${esc(c.label)}</button>` : esc(c.label)}</div>`);
   out.push(`<div class="c-cell" role="columnheader">Where they are</div></div>`);
@@ -164,7 +165,7 @@ export function castHTML(G, ui) {
         `<div class="c-cell c-who" role="rowheader">${nameBtn(G, n, ui)}${off ? `<span class="tag-soft">offstage</span>` : ""}` +
         (typeof role === "string" ? `<div class="c-role">${esc(role)}</div>` : "") +
         `<div class="c-facts">${[also.length ? `also in ${also.map((f) => chip(G, f)).join(" ")}` : "", knows ? `knows ${knows} clue${knows > 1 ? "s" : ""}` : "",
-          hides.length ? `keeps ${hides.map((h) => chip(G, h)).join(" ")}` : ""].filter(Boolean).join(" · ")}</div></div>`);
+          hides.length ? `<span class="keep">keeps ${hides.map((h) => chip(G, h)).join(" ")}</span>` : ""].filter(Boolean).join(" · ")}</div></div>`);
       cells.forEach((list, i) => {
         const c = cols[i];
         out.push(`<div class="c-cell${list.length ? "" : " empty"}" role="cell" data-col="${esc(c.n != null ? `Act ${c.n}: ${c.label}` : c.label)}">${list.sort((a, b) => (G.name(a) < G.name(b) ? -1 : 1)).map((s) => chip(G, s, "", G.kind(s) === "act" ? "the whole act" : undefined)).join(" ")}</div>`);
