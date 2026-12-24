@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+shots/
+*.building.rl
+.*.building.rl*
+# anything private, entitled or commercial never lives in this public repository
+*.private.*
+private/

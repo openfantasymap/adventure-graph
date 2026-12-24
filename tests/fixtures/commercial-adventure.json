@@ -1,0 +1,23 @@
+{
+ "_about": "An invented commercial product, for the entitlement tests only: 'The Gilded Lantern Heist' by Fictive Press does not exist, and every word here was written for this test.",
+ "format": "ofm-adventure/1",
+ "adventure": {
+  "id": "gilded-lantern-heist", "title": {"en": "The Gilded Lantern Heist"}, "version": "1", "languages": ["en"],
+  "tier": "entitled", "owner": "u-buyer", "sharing": "verified-owners", "licence": "commercial",
+  "sources": [
+   {"id": "lantern", "platform": "drivethrurpg", "productId": "drivethrurpg:999001", "packId": "fictive-lantern-heist", "title": "The Gilded Lantern Heist", "publisher": "Fictive Press", "licence": "commercial", "dataset": "github:example-org/fictive-lantern-private", "datasetVisibility": "private"},
+   {"id": "own-notes", "platform": "own", "title": "My table notes", "licence": "open"}
+  ]
+ },
+ "nodes": [
+  {"id": "lamp-room", "kind": "scene", "name": {"en": "The lamp room"}, "text": {"en": "Fictive boxed text: brass lamps hum behind glass."}, "visibility": "players", "disclosure": "open", "data": {"start": true}, "provenance": {"source": "lantern", "page": 12, "pageLabel": "10", "section": "Part 1 > The Lamp Room"}},
+  {"id": "vault-secret", "kind": "secret", "name": {"en": "The vault is a decoy"}, "text": {"en": "Fictive secret text: the real lantern is in the chandelier."}, "visibility": "players", "provenance": {"source": "lantern", "page": 14}},
+  {"id": "clue-wax", "kind": "clue", "name": {"en": "Wax on the rope"}, "text": {"en": "Fictive clue text: fresh wax drips from the chandelier rope."}, "visibility": "players", "provenance": {"source": "lantern", "page": 13}},
+  {"id": "my-npc", "kind": "npc", "name": {"en": "Aunt Mirel, my own fence"}, "text": {"en": "A fence I added for my table."}, "visibility": "players", "disclosure": "open", "provenance": {"source": "own-notes"}}
+ ],
+ "edges": [
+  {"from": "lamp-room", "type": "reveals", "to": "clue-wax", "visibility": "players"},
+  {"from": "clue-wax", "type": "points_to", "to": "vault-secret"},
+  {"from": "my-npc", "type": "appears_in", "to": "lamp-room", "visibility": "players"}
+ ]
+}

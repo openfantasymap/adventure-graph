@@ -1,0 +1,427 @@
+"""The adventure graph model: kinds, relationship types, and the two shapes a node takes.
+
+A node has two shapes:
+
+- **the interchange shape** (``ofm-adventure/1`` JSON): nested and readable, with localised text
+  as ``{"en": ..., "it": ...}`` and GM-only fields kept apart under ``gm``;
+- **the store shape** (a Relate node): flat properties Cypher can read, ``name_en``,
+  ``d_role_it``, ``gm_wants_en``.
+
+:func:`flatten_node` and :func:`unflatten_node` turn one into the other without loss. The rule
+that makes it unambiguous: field keys are ``[a-z][a-zA-Z0-9]*`` (no underscores), so in a store
+property ``<ns>_<key>[_<lang>]`` the namespace, the key and the language never run together.
+
+See docs/MODEL.md for what every kind and relationship means.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+FORMAT = "ofm-adventure/1"
+FORMAT_REVISION = "1.0"
+
+# kind -> Relate label. Every adventure node also carries the label :Node.
+KINDS: dict[str, str] = {
+    "act": "Act",
+    "scene": "Scene",
+    "location": "Location",
+    "npc": "NPC",
+    "faction": "Faction",
+    "clue": "Clue",
+    "secret": "Secret",
+    "item": "Item",
+    "handout": "Handout",
+    "map": "Map",
+    "pregen": "Pregen",
+    "hook": "Hook",
+    "lever": "Lever",
+    "clock": "Clock",
+    "tracker": "Tracker",
+    "asset": "Asset",
+    # system-specific: every one of these names its rules system in `system`
+    "ruleset": "Ruleset",
+    "check": "Check",
+    "statblock": "Statblock",
+}
+SYSTEM_KINDS = frozenset({"ruleset", "check", "statblock"})
+PLAYED_KINDS = frozenset({"act", "scene"})  # what "reachable" is about
+
+# relationship types (interchange, lower case) -> Relate type (upper case)
+RELS: dict[str, str] = {r: r.upper() for r in (
+    "leads_to",     # flow: scene/act -> scene/act; clue/hook -> scene/location/item (what it opens)
+    "reveals",      # scene/check/npc/handout/item -> clue/secret/handout/item: where players can learn it
+    "points_to",    # clue/handout/item/check -> secret: the clue leads to that conclusion
+    "knows",        # npc/faction -> clue/secret
+    "hides",        # npc/faction -> secret: what they keep
+    "is_in",        # anything placed -> location
+    "appears_in",   # npc/faction/item -> scene/act
+    "part_of",      # scene -> act, scene -> scene, secret -> secret, location -> location
+    "member_of",    # npc -> faction
+    "offers",       # npc/scene/location -> hook/lever
+    "has",          # npc/faction/location -> item
+    "given_to",     # handout/item -> pregen (one character), or the table
+    "hands_out",    # scene/act -> handout: when it is given
+    "requires",     # scene/hook -> clue/item: what must be found first
+    "depicts",      # map/asset -> location/scene
+    "uses_stats",   # npc -> statblock
+    "at",           # check -> scene
+    "in_rules",     # check/statblock -> ruleset
+    "attached_to",  # clock/tracker/asset -> any node (gm-central's attached clocks, trackers, files)
+    "relates_to",   # anything -> anything; `data.relation` says how (allies, rivals, kin...)
+)}
+
+VISIBILITY = ("gm", "players", "pcs")
+DISCLOSURE = ("open", "revealed")
+NAMESPACES = ("d", "gm", "play", "prov")  # data, GM-only, play-state snapshot, provenance
+CORE = ("id", "kind", "visibility", "visible_to", "disclosure", "system", "tags")
+
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,127}$")
+KIND_RE = re.compile(r"^[a-z][a-z0-9]*$")
+REL_RE = re.compile(r"^[a-z][a-z_]*[a-z]$")
+KEY_RE = re.compile(r"^[a-z][a-zA-Z0-9]*$")
+LANG_RE = re.compile(r"^[a-z]{2}$")
+WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]")
+REF_RE = re.compile(r"^adv:([a-z0-9][a-z0-9._-]*)(?:@([A-Za-z0-9.+-]+))?/([a-z0-9][a-z0-9._-]*)$")
+
+
+class ModelError(ValueError):
+    """The JSON does not follow the model; ``problems`` lists every reason."""
+
+    def __init__(self, problems: list[str]):
+        super().__init__("; ".join(problems[:8]) + (f" (+{len(problems) - 8} more)" if len(problems) > 8 else ""))
+        self.problems = problems
+
+
+def label_of(kind: str) -> str:
+    return KINDS.get(kind) or kind.capitalize()
+
+
+def rel_of(rtype: str) -> str:
+    return RELS.get(rtype) or rtype.upper()
+
+
+def kind_of_label(label: str) -> str:
+    for k, v in KINDS.items():
+        if v == label:
+            return k
+    return label.lower()
+
+
+# ------------------------------------------------------------------ refs ---
+
+
+def ref(adventure: str, node: str, version: str | None = None) -> str:
+    """The id a Tabula entry cites: ``adv:<adventure>/<node>`` (or ``adv:<adventure>@<version>/<node>``)."""
+    return f"adv:{adventure}{'@' + version if version else ''}/{node}"
+
+
+def parse_ref(s: str) -> dict | None:
+    m = REF_RE.match(s or "")
+    return {"adventure": m.group(1), "version": m.group(2), "node": m.group(3)} if m else None
+
+
+def wikilinks(text: str) -> list[str]:
+    """Node ids linked from text as ``[[id]]`` or ``[[id|shown]]``."""
+    return [m.group(1).strip() for m in WIKILINK_RE.finditer(text or "")]
+
+
+# ------------------------------------------------------------- values ------
+
+
+def _is_scalar(v: Any) -> bool:
+    return isinstance(v, (str, bool, int, float)) and not (isinstance(v, float) and v != v)
+
+
+def _is_localised(v: Any, langs: set[str] | None = None) -> bool:
+    return (isinstance(v, dict) and bool(v) and all(isinstance(k, str) and LANG_RE.match(k) for k in v)
+            and all(isinstance(x, str) for x in v.values()))
+
+
+def _check_value(where: str, v: Any, problems: list[str]) -> None:
+    if _is_scalar(v) or _is_localised(v):
+        return
+    if isinstance(v, list) and all(_is_scalar(x) for x in v):
+        if len({type(x) for x in v}) > 1:
+            problems.append(f"{where}: a list must hold one type of value")
+        return
+    problems.append(f"{where}: values are text, numbers, booleans, lists of those, or localised text {{en, it}}")
+
+
+def _flat_fields(ns: str, fields: dict, out: dict) -> None:
+    for key, v in fields.items():
+        if isinstance(v, dict):
+            for lang, s in v.items():
+                out[f"{ns}_{key}_{lang}"] = s
+        else:
+            out[f"{ns}_{key}"] = v
+
+
+def _unflat_field(rest: str, value: Any, into: dict) -> None:
+    key, _, lang = rest.partition("_")
+    if lang:
+        into.setdefault(key, {})[lang] = value
+    else:
+        into[key] = value
+
+
+# --------------------------------------------------------------- nodes -----
+
+NODE_FIELDS = ("id", "kind", "name", "text", "visibility", "visible_to", "disclosure", "system", "tags",
+               "layout", "data", "gm", "play", "provenance")
+EDGE_FIELDS = ("id", "from", "type", "to", "visibility", "data", "gm", "play")
+# provenance: `origin` is where in the input a node came from (a file and a JSON path); `source` names
+# one of adventure.sources (the published work, orp:Source); page/pageEnd/pageLabel/section/chunk
+# locate the passage (orp:Mention with orp:PageSelector / orp:SectionSelector, orp:inChunk).
+PROVENANCE_KEYS = ("origin", "source", "credit", "licence", "url", "changes",
+                   "page", "pageEnd", "pageLabel", "section", "chunk")
+PROVENANCE_INTS = ("page", "pageEnd")
+
+
+def normalise_node(n: dict) -> dict:
+    """A node in canonical interchange order, with defaults written out and empty parts dropped."""
+    out: dict[str, Any] = {"id": n["id"], "kind": n["kind"], "name": dict(sorted(n.get("name", {}).items()))}
+    if n.get("text"):
+        out["text"] = dict(sorted(n["text"].items()))
+    out["visibility"] = n.get("visibility", "gm")
+    if n.get("visible_to"):
+        out["visible_to"] = sorted(n["visible_to"])
+    if out["visibility"] != "gm":
+        out["disclosure"] = n.get("disclosure", "revealed")
+    for k in ("system",):
+        if n.get(k):
+            out[k] = n[k]
+    if n.get("tags"):
+        out["tags"] = sorted(n["tags"])
+    if n.get("layout"):
+        out["layout"] = {k: n["layout"][k] for k in ("x", "y", "w", "h") if n["layout"].get(k) is not None}
+    for ns in ("data", "gm", "play"):
+        if n.get(ns):
+            out[ns] = {k: (dict(sorted(v.items())) if isinstance(v, dict) else v) for k, v in sorted(n[ns].items())}
+    if n.get("provenance"):
+        out["provenance"] = {k: n["provenance"][k] for k in PROVENANCE_KEYS if n["provenance"].get(k)}
+    return out
+
+
+def validate_node(n: dict, problems: list[str]) -> None:
+    where = f"node {n.get('id', '?')!r}"
+    if not isinstance(n.get("id"), str) or not ID_RE.match(n["id"]):
+        problems.append(f"{where}: id must be lower-case letters, digits, '.', '_' or '-' (at most 128)")
+    if not isinstance(n.get("kind"), str) or not KIND_RE.match(n["kind"]):
+        problems.append(f"{where}: kind must be a lower-case word")
+    for k in n:
+        if k not in NODE_FIELDS:
+            problems.append(f"{where}: unknown field {k!r}")
+    if not _is_localised(n.get("name")):
+        problems.append(f"{where}: name must be localised text, e.g. {{\"en\": \"...\"}}")
+    if "text" in n and n["text"] and not _is_localised(n["text"]):
+        problems.append(f"{where}: text must be localised text")
+    vis = n.get("visibility", "gm")
+    if vis not in VISIBILITY:
+        problems.append(f"{where}: visibility is one of {VISIBILITY}")
+    if vis == "pcs" and not n.get("visible_to"):
+        problems.append(f"{where}: visibility 'pcs' needs visible_to (the pregen or character ids)")
+    if n.get("disclosure") and n["disclosure"] not in DISCLOSURE:
+        problems.append(f"{where}: disclosure is one of {DISCLOSURE}")
+    if n.get("kind") in SYSTEM_KINDS and not n.get("system"):
+        problems.append(f"{where}: a {n['kind']} belongs to a rules system: set system (e.g. 'srd-5.2.1')")
+    for ns in ("data", "gm", "play"):
+        for key, v in (n.get(ns) or {}).items():
+            if not KEY_RE.match(key):
+                problems.append(f"{where}: {ns} key {key!r} must be [a-z][a-zA-Z0-9]* (no underscores)")
+            _check_value(f"{where}: {ns}.{key}", v, problems)
+    lay = n.get("layout") or {}
+    for k, v in lay.items():
+        if k not in ("x", "y", "w", "h") or not isinstance(v, (int, float)) or isinstance(v, bool):
+            problems.append(f"{where}: layout has numbers x, y, w, h")
+    for k, v in (n.get("provenance") or {}).items():
+        ok = isinstance(v, int) and not isinstance(v, bool) if k in PROVENANCE_INTS else isinstance(v, str)
+        if k not in PROVENANCE_KEYS or not ok:
+            problems.append(f"{where}: provenance has fields {PROVENANCE_KEYS} (page numbers are integers)")
+
+
+def flatten_node(n: dict) -> tuple[list[str], dict[str, Any]]:
+    """(labels, properties) of the Relate node for an interchange node."""
+    n = normalise_node(n)
+    props: dict[str, Any] = {k: n[k] for k in CORE if k in n}
+    for lang, s in n["name"].items():
+        props[f"name_{lang}"] = s
+    for lang, s in (n.get("text") or {}).items():
+        props[f"text_{lang}"] = s
+    for k, v in (n.get("layout") or {}).items():
+        props[f"layout_{k}"] = v
+    _flat_fields("d", n.get("data") or {}, props)
+    _flat_fields("gm", n.get("gm") or {}, props)
+    _flat_fields("play", n.get("play") or {}, props)
+    for k, v in (n.get("provenance") or {}).items():
+        props[f"prov_{k}"] = v
+    return ["Node", label_of(n["kind"])], props
+
+
+def unflatten_node(props: dict[str, Any]) -> dict:
+    n: dict[str, Any] = {}
+    parts: dict[str, dict] = {"name": {}, "text": {}, "layout": {}, "d": {}, "gm": {}, "play": {}, "prov": {}}
+    for k, v in props.items():
+        if v is None or k.startswith("_"):
+            continue
+        if k in CORE:
+            n[k] = v
+            continue
+        ns, _, rest = k.partition("_")
+        if ns in ("name", "text", "layout", "prov"):
+            parts[ns][rest] = v
+        elif ns in ("d", "gm", "play"):
+            _unflat_field(rest, v, parts[ns])
+    n["name"] = parts["name"]
+    if parts["text"]:
+        n["text"] = parts["text"]
+    if parts["layout"]:
+        n["layout"] = parts["layout"]
+    for ns, field in (("d", "data"), ("gm", "gm"), ("play", "play")):
+        if parts[ns]:
+            n[field] = parts[ns]
+    if parts["prov"]:
+        n["provenance"] = parts["prov"]
+    return normalise_node(n)
+
+
+# --------------------------------------------------------------- edges -----
+
+
+def normalise_edge(e: dict) -> dict:
+    out: dict[str, Any] = {}
+    if e.get("id"):
+        out["id"] = e["id"]
+    out.update({"from": e["from"], "type": e["type"], "to": e["to"], "visibility": e.get("visibility", "gm")})
+    for ns in ("data", "gm", "play"):
+        if e.get(ns):
+            out[ns] = {k: (dict(sorted(v.items())) if isinstance(v, dict) else v) for k, v in sorted(e[ns].items())}
+    return out
+
+
+def edge_sort_key(e: dict) -> tuple:
+    return (e["from"], e["type"], e["to"], e.get("id") or "")
+
+
+def validate_edge(e: dict, ids: set[str], problems: list[str]) -> None:
+    where = f"edge {e.get('from')}-{e.get('type')}->{e.get('to')}"
+    for k in e:
+        if k not in EDGE_FIELDS:
+            problems.append(f"{where}: unknown field {k!r}")
+    if not isinstance(e.get("type"), str) or not REL_RE.match(e["type"]):
+        problems.append(f"{where}: type must be lower_snake_case")
+    for end in ("from", "to"):
+        if e.get(end) not in ids:
+            problems.append(f"{where}: {end} {e.get(end)!r} is not a node of this adventure")
+    if e.get("visibility", "gm") not in ("gm", "players"):
+        problems.append(f"{where}: an edge's visibility is gm or players")
+    if e.get("id") is not None and (not isinstance(e["id"], str) or not ID_RE.match(e["id"])):
+        problems.append(f"{where}: id must be like a node id")
+    for ns in ("data", "gm", "play"):
+        for key, v in (e.get(ns) or {}).items():
+            if not KEY_RE.match(key):
+                problems.append(f"{where}: {ns} key {key!r} must be [a-z][a-zA-Z0-9]*")
+            _check_value(f"{where}: {ns}.{key}", v, problems)
+
+
+def flatten_edge(e: dict) -> tuple[str, dict[str, Any]]:
+    e = normalise_edge(e)
+    props: dict[str, Any] = {"visibility": e["visibility"]}
+    if e.get("id"):
+        props["id"] = e["id"]
+    for ns, short in (("data", "d"), ("gm", "gm"), ("play", "play")):
+        _flat_fields(short, e.get(ns) or {}, props)
+    return rel_of(e["type"]), props
+
+
+def unflatten_edge(a: str, rtype: str, b: str, props: dict[str, Any]) -> dict:
+    e: dict[str, Any] = {"from": a, "type": rtype.lower(), "to": b, "visibility": props.get("visibility", "gm")}
+    if props.get("id"):
+        e["id"] = props["id"]
+    parts: dict[str, dict] = {"d": {}, "gm": {}, "play": {}}
+    for k, v in props.items():
+        ns, _, rest = k.partition("_")
+        if ns in parts and rest and v is not None:
+            _unflat_field(rest, v, parts[ns])
+    for ns, field in (("d", "data"), ("gm", "gm"), ("play", "play")):
+        if parts[ns]:
+            e[field] = parts[ns]
+    return normalise_edge(e)
+
+
+# ------------------------------------------------------------- document ----
+
+
+def validate_document(doc: dict) -> None:
+    """Raise :class:`ModelError` listing every problem in an ``ofm-adventure/1`` document."""
+    problems: list[str] = []
+    if doc.get("format") != FORMAT:
+        problems.append(f"format must be {FORMAT!r} (got {doc.get('format')!r})")
+    adv = doc.get("adventure") or {}
+    if not isinstance(adv.get("id"), str) or not ID_RE.match(adv["id"]):
+        problems.append("adventure.id must be a slug")
+    if not _is_localised(adv.get("title")):
+        problems.append("adventure.title must be localised text")
+    langs = adv.get("languages") or []
+    if not langs or not all(isinstance(x, str) and LANG_RE.match(x) for x in langs):
+        problems.append("adventure.languages lists two-letter language codes")
+    from .access import validate_sources
+    validate_sources(adv, doc.get("nodes", []), problems)
+    seen: set[str] = set()
+    for n in doc.get("nodes", []):
+        validate_node(n, problems)
+        if n.get("id") in seen:
+            problems.append(f"node {n.get('id')!r} appears twice")
+        seen.add(n.get("id"))
+    keys = set()
+    for e in doc.get("edges", []):
+        validate_edge(e, seen, problems)
+        k = edge_sort_key(e) if all(isinstance(e.get(x), str) for x in ("from", "type", "to")) else None
+        if k and k in keys:
+            problems.append(f"edge {k[0]}-{k[1]}->{k[2]} appears twice (give each an id)")
+        keys.add(k)
+    if problems:
+        raise ModelError(problems)
+
+
+def node_strings(n: dict, *, audience: str) -> list[str]:
+    """Every text of a node that the audience ('gm' or 'players') may read, in every language."""
+    out: list[str] = []
+
+    def add(v: Any) -> None:
+        if isinstance(v, str):
+            out.append(v)
+        elif isinstance(v, dict):
+            out.extend(x for x in v.values() if isinstance(x, str))
+        elif isinstance(v, list):
+            out.extend(x for x in v if isinstance(x, str))
+
+    add(n.get("name"))
+    add(n.get("text"))
+    for v in (n.get("data") or {}).values():
+        add(v)
+    if audience == "gm":
+        for ns in ("gm", "play"):
+            for v in (n.get(ns) or {}).values():
+                add(v)
+    return out
+
+
+def gm_only_strings(doc: dict) -> set[str]:
+    """Every string in the document that only the GM may read: GM-only nodes and edges in full,
+    and the ``gm`` and ``play`` fields of everything else. Used to prove a players' render clean."""
+    out: set[str] = set()
+    for n in doc["nodes"]:
+        if n.get("visibility", "gm") == "gm":
+            out.update(node_strings(n, audience="gm"))
+        else:
+            for ns in ("gm", "play"):
+                for v in (n.get(ns) or {}).values():
+                    out.update(node_strings({"name": {}, "data": {"x": v}}, audience="players"))
+    for e in doc["edges"]:
+        fields = ("data", "gm", "play") if e.get("visibility", "gm") == "gm" else ("gm", "play")
+        for ns in fields:
+            for v in (e.get(ns) or {}).values():
+                out.update(node_strings({"name": {}, "data": {"x": v}}, audience="players"))
+    return out

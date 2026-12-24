@@ -1,0 +1,247 @@
+# The adventure graph model (`ofm-adventure/1`)
+
+An adventure is saved **once**, as a graph: the preparation of a tabletop adventure, system-neutral, in
+one [Relate](https://github.com/relatedb/relate) file (`.rl`). Foundry, Obsidian, a Markdown folder, a
+PDF, AOTM's table and OpenIzakaya are ways of drawing it. What happens at the table is not in the
+file: it is the party's [Tabula](https://github.com/openfantasymap/table-protocol) log, whose entries
+cite the graph's node ids ([TABULA.md](TABULA.md)).
+
+- **The working file** is the `.rl` store: Cypher, transactions, checks and edits, as in
+  [Strata](https://github.com/openhistorymap/strata).
+- **The published interchange** is JSON, `ofm-adventure/1`, with a schema:
+  [`schemas/adventure-graph-1.schema.json`](../schemas/adventure-graph-1.schema.json). It round-trips
+  with the store: `.rl → JSON → .rl → JSON` gives the same bytes (`tests/test_interchange.py`).
+
+This document and the schema are CC BY 4.0. It is a first prototype: everything here is open for
+the user to change.
+
+## 1. A document
+
+```json
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": { "id": "crooked-milestone", "title": {"en": "The Crooked Milestone", "it": "Il Miliario Storto"},
+                "version": "1", "languages": ["en", "it"], "tier": "public", "licence": "CC-BY-4.0",
+                "credits": [...], "sources": [...], "systems": ["srd-5.2.1"] },
+ "nodes": [ { "id": "c_beast", "kind": "clue", "name": {...}, "text": {...}, "visibility": "players",
+              "disclosure": "revealed", "data": {"subject": "beast"},
+              "gm": {"truth": "false", "behind": {"en": "There is no beast...", "it": "..."}},
+              "provenance": {"origin": "openizakaya:crooked-milestone/data/notes.json#/notes/3",
+                             "source": "crooked-milestone"} } ],
+ "edges": [ { "from": "conv-courier-sefa", "type": "reveals", "to": "c_beast", "visibility": "players",
+              "data": {"line": "cm-cs-03"} } ],
+ "issues": [ ... ],   "edits": [ ... ]
+}
+```
+
+**Versioning.** `format` names the major version; `revision` is `1.<n>`. Revisions only add: new
+optional fields, new kinds, new relationship types. A reader of 1.x reads 1.y and treats an unknown
+kind or relationship type as a generic node or link. A breaking change is `ofm-adventure/2`.
+`adventure.version` is the adventure's own version (what a Tabula entry may pin, §6).
+
+## 2. Nodes
+
+Every node has:
+
+| Field | | |
+|---|---|---|
+| `id` | required | Stable, `[a-z0-9][a-z0-9._-]*`, unique in the adventure. Tabula entries cite it; never reuse one for something else. Imports keep the source's own ids (OpenIzakaya note ids, gm-central UUIDs). |
+| `kind` | required | One of the kinds below (§2.1). In the store: the labels `:Node:<Label>`. |
+| `name` | required | Localised text: `{"en": "...", "it": "..."}`. |
+| `text` | | Localised: the node's main text, as visible as the node. |
+| `visibility` | default `gm` | `gm` (only the GM), `players` (players may see it), `pcs` (only the characters in `visible_to`). |
+| `visible_to` | with `pcs` | Pregen (or character) ids. |
+| `disclosure` | default `revealed` | For players-visible nodes: `open` (players know it from the start: the inn, the menu, the credits) or `revealed` (they see it once the Tabula log says it reached them). |
+| `system` | system nodes | The rules system a system-specific node belongs to (§2.2). |
+| `tags` | | Free labels. |
+| `layout` | | `{x, y, w, h}` on a canvas (gm-central's positions; JSON Canvas). |
+| `data` | | Fields of the kind, **as visible as the node**. |
+| `gm` | | Fields **only the GM** ever sees, whatever the node's visibility: a clue's truth, an NPC's wants, a scene's GM notes. |
+| `play` | | A play-state snapshot imported from a tool that kept it with the prep (gm-central's status, clock and tracker values). It belongs in Tabula; renderers show it to the GM only. |
+| `provenance` | | Where the node came from (§5). |
+
+Field values (in `data`, `gm`, `play`) are text, numbers, booleans, lists of one of those, or
+localised text. Keys are `[a-z][a-zA-Z0-9]*`: no underscores, which is what makes the store's flat
+properties unambiguous (§4). A field ending in `Ref` (a string) or `Refs` (a list) names other nodes;
+the `dangling_ref` check follows it. Text may link nodes as `[[node-id]]` or `[[node-id|shown words]]`.
+
+### 2.1 Kinds
+
+| kind | Relate label | what it is | its usual fields |
+|---|---|---|---|
+| `act` | Act | a part of the adventure: an evening, a session, a chapter (gm-central's act) | data.n, data.start |
+| `scene` | Scene | a unit of play: a beat, an encounter, a conversation, an opening (gm-central's scene) | data.start, gm.notes |
+| `location` | Location | a place, at any scale | data.seats |
+| `npc` | NPC | a person (or creature) the GM plays | data.role, data.looks, data.offstage, gm.wants |
+| `faction` | Faction | a group | |
+| `clue` | Clue | something the players can learn | gm.truth (`true`, `half`, `false`), gm.behind |
+| `secret` | Secret | a truth to be discovered (players, revealed), or background (gm) | data.clueRule |
+| `item` | Item | a thing in the fiction | |
+| `handout` | Handout | something given to players: a letter, a map, the menu | data.to |
+| `map` | Map | a map or battle map | data.format (`ofm-scene/1`, `uvtt`), data.files, data.url |
+| `pregen` | Pregen | a pregenerated character | data.sheet (an AOTM sheet ref) |
+| `hook` | Hook | a lead out of the adventure, or into the next one | gm.text |
+| `lever` | Lever | what the place gives the party: a room, a job, a contact, a favour | data.lever, data.price, gm.condition |
+| `clock` | Clock | a progress clock (definition; its filled segments are play state) | data.totalSegments, data.clockType |
+| `tracker` | Tracker | a tracked number (definition; its value is play state) | data.max, data.icon |
+| `asset` | Asset | any other file attached to a node | data.url, data.fileType |
+
+### 2.2 System-specific content
+
+The graph is system-neutral. Rules live in **their own nodes**, each naming its system in `system`,
+so a table without rules (or with others) drops a subgraph and nothing else:
+
+| kind | Relate label | |
+|---|---|---|
+| `ruleset` | Ruleset | the rules system: its attribution, how its hints are meant (gm) |
+| `check` | Check | a suggested check: data.check (`Wisdom (Insight)`), data.dc; `at` a scene, `points_to` what it reveals, `in_rules` its ruleset |
+| `statblock` | Statblock | statistics an NPC uses: data.srdName (`Tough`), or a sheet; `(:NPC)-[:USES_STATS]->(:Statblock)` |
+
+The three clue rule counts checks, but says when a secret has three clues only with the optional
+rules (`three_clue_rule_rules`).
+
+## 3. Relationships
+
+Every edge has `from`, `type`, `to`, `visibility` (`gm` default, or `players`), and optionally `id`,
+`data`, `gm`. Players see an edge only if it is `players` and both its ends are visible to them.
+
+| type | from → to | means |
+|---|---|---|
+| `leads_to` | scene/act → scene/act; clue → scene; hook → anything | flow of play (data.flow: `linear`, `branch`, `optional`; gm.precondition); a clue opens a scene (data.join, data.ask) |
+| `reveals` | scene/check/npc/handout/item → clue/secret/... | where the players can learn it (data.line: the line that says it) |
+| `points_to` | clue/check/item/handout → secret | the clue leads to that conclusion (the three clue rule counts these) |
+| `knows` | npc/faction → clue/secret | who can tell it |
+| `hides` | npc/faction → secret | what they keep |
+| `is_in` | anything → location | where it is |
+| `appears_in` | npc/faction/item → scene/act | who is on stage |
+| `part_of` | scene → act/scene; secret → secret; location → location | containment (gm-central's parentActId) |
+| `member_of` | npc → faction | |
+| `offers` | npc/scene/act/location → hook/lever | |
+| `has` | npc/faction/location → item | |
+| `given_to` | handout/item → pregen | a handout's recipient |
+| `hands_out` | scene/act → handout | when it is given (data.to: `table`) |
+| `requires` | scene/hook → clue/item | what must be found first |
+| `depicts` | map/asset → location/scene | |
+| `uses_stats` | npc → statblock | |
+| `at` | check → scene | |
+| `in_rules` | check/statblock → ruleset | |
+| `attached_to` | clock/tracker/asset → node | gm-central's attached clocks, trackers, files |
+| `relates_to` | anything → anything | data.relation says how (overhears, feeds, against...) |
+
+## 4. In the store
+
+One `.rl` file per adventure. The schema is [`schema.cypher`](../adventure_graph/schema.cypher):
+
+```
+(:Adventure {id, version, title_<lang>, meta})               meta: the adventure record, as JSON
+(:Node:<Label> {id, kind, visibility, disclosure, ...})       every node
+(a:Node)-[:<TYPE> {visibility, id?, d_*, gm_*}]->(b:Node)
+(:Issue {id, kind, severity, detail, nodes})-[:INVOLVES {position}]->(:Node)
+(:Edit {id, ts, op, author, status, args, note})-[:TOUCHED]->(:Node)
+```
+
+Properties are flat, so Cypher reads them directly: `name_en`, `text_it`, `d_<key>` and
+`d_<key>_<lang>` (data), `gm_<key>[_<lang>]`, `play_<key>`, `prov_<key>`, `layout_x`. Because keys
+have no underscores, `d_role_it` can only be `data.role.it`. `adventure_graph.model.flatten_node` /
+`unflatten_node` are the two directions; `web/loader.js` repeats the first for the browser.
+
+## 5. Provenance, licences and sources
+
+**Per node**, `provenance` says where it came from:
+
+| field | |
+|---|---|
+| `origin` | the input it was converted from: a file and a JSON path (`openizakaya:crooked-milestone/data/people/oduya.json#/notes/1`), or `overlay.json` for design work added in the conversion |
+| `source` | the id of one of `adventure.sources`: the published work it derives from |
+| `page`, `pageEnd`, `pageLabel`, `section`, `chunk` | the passage: physical page index, printed page label, heading path (`Part 1 > The Lamp Room`), the OnToRag chunk |
+| `credit`, `licence`, `url`, `changes` | when they differ from the adventure's |
+
+`source` with the passage fields is an [`orp:Mention`](https://ontorag.org/provenance/) of the node
+in that source: `orp:attestedIn` the source, an `orp:PageSelector` (`orp:pageStart` = `page`,
+`orp:pageLabel`), an `orp:SectionSelector` (`orp:headingPath` = `section` split on ` > `), and
+`orp:inChunk`. The GM view links a node to its passage through the source's `packId`.
+
+**Per adventure**, `licence` and `credits` (CC BY attribution lines, the SRD's), and `sources`:
+
+```json
+{"id": "lantern", "platform": "drivethrurpg", "productId": "drivethrurpg:999001",
+ "packId": "fictive-lantern-heist", "title": "The Gilded Lantern Heist", "publisher": "Fictive Press",
+ "licence": "commercial", "dataset": "github:example-org/fictive-lantern-private", "datasetVisibility": "private"}
+```
+
+`platform` is `drivethrurpg`, `itchio`, `open` (an open licence: CC BY, CC0, an SRD) or `own`;
+`productId` is the marketplace's id, namespaced by platform; `packId` is the
+[OnToRag](https://github.com/openfantasymap/ontorag-mcp) pack built from it (one pack per source
+book); `dataset` and `datasetVisibility` say where that pack's dataset lives.
+
+## 6. Visibility tiers and entitlements
+
+| `adventure.tier` | who may open it |
+|---|---|
+| `public` | anyone. Open content only (The Crooked Milestone: CC BY 4.0). |
+| `private` | its `owner` only: the owner's own work. Nodes from a commercial source the owner does not hold are withheld. |
+| `entitled` | derived from a commercial product: only callers whose verified entitlements include **every** commercial source's `productId`. |
+
+The rules (`adventure_graph/access.py`):
+
+1. **A commercial-sourced graph is never public.** With a commercial source the tier defaults to
+   `entitled`; `tier: public` with one is a validation error.
+2. **`entitled` is personal use.** Marketplaces such as DriveThruRPG let a user's purchases be read
+   through their API for that user's own use, so a graph or an index derived from a purchased product
+   serves the user who bought it (`owner`, `sharing: personal`, the default). With
+   `sharing: verified-owners`, other users whose own purchase of every commercial source is verified
+   may open it too. Nothing is ever shared beyond verified owners.
+3. **Every read, render, export and MCP call takes the caller's entitlements** (`Caller(user,
+   products)`), supplied by the application in front (gm-central, the entitlement broker). Without
+   them the call is refused with `AccessDenied` (`missing`: the productIds lacking). A client never
+   chooses its own entitlements, and nothing is closed over a pack's `requires`: holding a supplement
+   does not grant its core book.
+4. **Commercial-sourced nodes** the caller does not hold are withheld from every result; the
+   adventure then opens read-only (an edit could not be checked against the whole graph).
+5. **Commercial content never reaches a public location.** It is never in a public JSON
+   interchange, never rendered or exported into a public place, never committed to a public repo.
+   `export(public=True)` refuses any non-public graph, and every write refuses a path under a tree
+   marked public (a `.adventure-graph-public` file, which this repository has at its root).
+6. **Commercial OnToRag datasets live only in private repositories.** Any graph or dataset reference
+   with `licence: commercial` points only to a private repo; the `commercial_dataset_public` check is
+   an error when a commercial source's `datasetVisibility` is `public` or unknown.
+
+Checks: `commercial_in_public` (a public graph with commercial-sourced text) and
+`commercial_dataset_public` are errors.
+
+## 7. Checks
+
+As Cypher, inside the store, results stored as `Issue` nodes (`adventure_graph/checks.py`):
+
+| kind | severity | |
+|---|---|---|
+| `three_clue_rule` | warning | a discoverable secret (players or pcs, with no parts of its own) has fewer than three distinct clues leading to it |
+| `three_clue_rule_rules` | info | it has three only by counting the optional rules checks |
+| `no_start` | warning | no act or scene has `data.start` |
+| `unreachable_scene` | warning | no path of play leads to it from a start (leads_to, reveals, offers, hands_out; a scene of an act is in the act; an act's entry scenes open with it) |
+| `npc_nowhere` | warning | an NPC in no scene or act |
+| `npc_offstage` | info | an NPC marked `data.offstage`, reached only through what links to it |
+| `handout_no_recipient` | warning | a handout nobody is given |
+| `clue_no_target` | warning | a clue with no `points_to` and no `leads_to` |
+| `requirement_unrevealable` | warning | a scene requires a clue that nothing reveals |
+| `dangling_ref` | error | a `[[link]]`, a `*Ref` field or `visible_to` names no node |
+| `gm_leak` | error | GM-only content reachable from a players-visible node: a players edge to a GM-only node, a `[[link]]` in players' text to one, GM-only text copied into an open node (or a node's own GM notes into its players' text) |
+| `commercial_in_public`, `commercial_dataset_public` | error | §6 |
+| `missing_translation` | info | a players-visible name or text lacks one of `adventure.languages` |
+
+Edges to nodes that do not exist never get that far: the document is refused on import.
+
+## 8. Edits
+
+Changes go through `propose_edit` (library, CLI-less, MCP): a list of operations (`add_node`,
+`update_node`, `remove_node`, `add_edge`, `remove_edge`) run in one transaction. The checks run before
+and after inside it; a new error, or a new warning unless `accept_warnings`, rolls it back and
+returns the new issues as evidence. An accepted edit commits with an `Edit` node holding the
+operations and what the touched nodes and edges were before, so `revert` can put them back.
+
+## 9. Play state
+
+Not in the file. See [TABULA.md](TABULA.md): Tabula entries cite `adv:<adventure>/<node>`, and a
+fold of the log gives each node's state for the table and for each seat. The players' view and the
+players' vault take that fold.
