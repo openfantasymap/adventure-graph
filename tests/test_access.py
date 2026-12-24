@@ -116,11 +116,25 @@ def test_itch_io_owned_keys_become_entitlements():
     products = ItchClient(t).products("token")
     assert [p.product_id for p in products] == ["itchio:501", "itchio:502", "itchio:503"]
     assert entitlements(products, purchased_only=True) == {"itchio:501", "itchio:503"}
-    assert [c[1]["page"] for c in t.calls] == [1, 2]       # a short page is the last one
+    assert [c[1]["page"] for c in t.calls] == [1, 2, 3]    # read until an empty page
     assert caller_from("u", products).products == {"itchio:501", "itchio:502", "itchio:503"}
     verifier, challenge = pkce_pair()
     url = ItchClient.authorize_url("cid", "http://127.0.0.1:5000/cb", "st", challenge)
     assert "scope=profile%3Aowned" in url and "code_challenge_method=S256" in url and verifier not in url
+
+
+def test_itch_io_short_pages_are_not_the_end():
+    # itch.io: "A page can contain fewer than per_page keys even when more pages follow."
+    t = StubTransport({ITCH_OWNED_KEYS: [
+        {"per_page": 50, "page": 1, "owned_keys": [{"game_id": 7, "purchase_id": None, "game": {"title": "Claimed"}}]},
+        {"per_page": 50, "page": 2, "owned_keys": [{"game_id": 8, "purchase_id": 4, "game": {"title": "Bought"}},
+                                                   {"game_id": 7, "purchase_id": 5, "game": {"title": "Claimed"}}]},
+        {"per_page": 50, "page": 3, "owned_keys": []},
+        {"per_page": 50, "page": 4, "owned_keys": [{"game_id": 9, "purchase_id": 6, "game": {"title": "Never read"}}]},
+    ]})
+    products = ItchClient(t).products("token")
+    assert [(p.product_id, p.purchased) for p in products] == [("itchio:7", True), ("itchio:8", True)]
+    assert [c[1]["page"] for c in t.calls] == [1, 2, 3]
 
 
 def test_drivethrurpg_client_is_an_interface_over_a_stub():

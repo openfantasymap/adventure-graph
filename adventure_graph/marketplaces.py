@@ -86,21 +86,27 @@ class ItchClient:
             "client_id": client_id, "scope": ITCH_SCOPE, "response_type": "code", "redirect_uri": redirect_uri,
             "state": state, "code_challenge": code_challenge, "code_challenge_method": "S256"})
 
-    def products(self, token: str, *, max_pages: int = 50) -> list[Product]:
-        out: list[Product] = []
+    def products(self, token: str, *, max_pages: int = 200, per_page: int = 500) -> list[Product]:
+        """Every owned key, page by page **until an empty page**: itch.io's documentation says "A
+        page can contain fewer than per_page keys even when more pages follow. Keep requesting
+        pages until one comes back empty." A user can own several keys of one game (a purchase
+        and a bundle claim): it is one product, bought if any of its keys was."""
+        best: dict[str, Product] = {}
         for page in range(1, max_pages + 1):
-            body = self.transport.get(ITCH_OWNED_KEYS, token=token, params={"page": page})
+            body = self.transport.get(ITCH_OWNED_KEYS, token=token, params={"page": page, "per_page": per_page})
             keys = body.get("owned_keys") or []
+            if not keys:
+                break
             for k in keys:
                 g = k.get("game") or {}
                 gid = k.get("game_id") or g.get("id")
                 if gid is None:
                     continue
-                out.append(Product("itchio", str(gid), g.get("title", ""), g.get("url", ""),
-                                   purchased=k.get("purchase_id") is not None))
-            if not keys or len(keys) < int(body.get("per_page") or len(keys) or 1):
-                break
-        return sorted(set(out), key=lambda p: p.product_id)
+                p = Product("itchio", str(gid), g.get("title", ""), g.get("url", ""),
+                            purchased=k.get("purchase_id") is not None)
+                if p.product_id not in best or (p.purchased and not best[p.product_id].purchased):
+                    best[p.product_id] = p
+        return [best[k] for k in sorted(best)]
 
 
 class DriveThruRPGClient:
