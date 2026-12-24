@@ -4,42 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adventure graph</title>
-<meta name="description" content="An adventure saved once as a Relate graph, viewed in the browser with Relate's WebAssembly build.">
+<meta name="description" content="A tabletop adventure saved once as a Relate graph, read in lenses (story, mystery, cast, places) for the GM or the players.">
 <link rel="stylesheet" href="style.css">
 <link rel="modulepreload" href="vendor/relate-wasm/relate.js">
 </head>
 <body>
-<header class="bar">
-  <div class="title">
+<header class="top">
+  <div class="brand">
     <h1 id="title">Adventure graph</h1>
-    <span class="chip" id="dataset" title="What is loaded">loading…</span>
   </div>
+  <nav class="lenses" role="tablist" aria-label="Lenses">
+    <button role="tab" data-lens="story" aria-selected="true" class="on">Story</button>
+    <button role="tab" data-lens="mystery" aria-selected="false">Mystery</button>
+    <button role="tab" data-lens="cast" aria-selected="false">Cast</button>
+    <button role="tab" data-lens="places" aria-selected="false">Places</button>
+  </nav>
   <div class="controls">
     <div class="seg" role="group" aria-label="Who is looking">
       <button id="as-gm" class="on" aria-pressed="true">GM</button>
       <button id="as-players" aria-pressed="false">Players</button>
     </div>
+    <select id="seat" aria-label="Which seat the players' view shows" hidden></select>
     <select id="lang" aria-label="Language"></select>
-    <input id="search" type="search" placeholder="Find a node" aria-label="Find a node">
+    <input id="search" type="search" placeholder="Find…" aria-label="Find a node by name" list="names" autocomplete="off">
+    <datalist id="names"></datalist>
+    <button id="theme" class="icon-btn" aria-label="Colour theme: automatic" title="Theme: automatic">◐</button>
   </div>
 </header>
-<div id="banner" class="banner" hidden></div>
+<div id="who" class="who" role="status"></div>
+<div class="lensbar">
+  <p id="lens-about" class="about"></p>
+  <div class="stage-tools" id="stage-tools"></div>
+  <button id="key-toggle" class="key-toggle" aria-expanded="false" aria-controls="legend">Key</button>
+  <div id="legend" class="legend" aria-label="Key"></div>
+</div>
 <main>
-  <section class="graph" aria-label="The graph">
-    <svg id="svg" role="img" aria-label="Nodes and relationships of the adventure"></svg>
-    <div class="legend" id="legend"></div>
-    <div class="zoom" role="group" aria-label="Zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit">Fit</button></div>
+  <section class="stage" id="stage" aria-label="The lens">
+    <div class="view" id="view" tabindex="-1"></div>
   </section>
-  <aside class="panel">
+  <aside class="panel" id="panel" aria-label="Details">
+    <div class="grab" aria-hidden="true"></div>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="node" class="on">Node</button>
+      <button role="tab" data-tab="node" class="on">Details</button>
       <button role="tab" data-tab="checks">Checks <span id="issue-count" class="count"></span></button>
       <button role="tab" data-tab="cypher">Cypher</button>
+      <button id="sheet-close" class="icon-btn sheet-only" aria-label="Close the details">✕</button>
     </nav>
-    <div id="tab-node" class="tab"><p class="hint">Click a node in the graph, or find one by name.</p></div>
+    <div id="tab-node" class="tab"><p class="hint">Pick anything in the lens, or find it by name, to see it here with everything it links to.</p></div>
     <div id="tab-checks" class="tab" hidden></div>
     <div id="tab-cypher" class="tab" hidden>
-      <textarea id="cypher" spellcheck="false" rows="5"></textarea>
+      <p class="hint" id="dataset">loading…</p>
+      <textarea id="cypher" spellcheck="false" rows="5" aria-label="Cypher query"></textarea>
       <div class="row"><button id="run">Run</button><select id="examples" aria-label="Example queries"></select></div>
       <div id="result" class="result"></div>
     </div>

@@ -1,21 +1,33 @@
-// The adventure graph viewer: an ofm-adventure/1 export loaded into Relate's WASM build, drawn as
-// the canvas layout, with a GM / players toggle, the checks, and a Cypher console.
+// The adventure graph viewer: an ofm-adventure/1 export loaded into Relate's WASM build, read in
+// four lenses (story, mystery, cast, places) for the GM or for the players, with the checks and a
+// Cypher console.
 //   ?data=<url of an ofm-adventure/1 file>   (default: data/<first dataset>.json)
+//   ?lens=story|mystery|cast|places  ?players  ?seat=s1  ?lang=it  ?node=<id>  ?theme=light|dark
+//   ?embed (no title bar)  ?lock (no GM / players switch)  ?origin=<parent origin> (postMessage API)
 import init, { RelateDb } from "./vendor/relate-wasm/relate.js";
 import { loadDocument } from "./loader.js";
 import { Q, EXAMPLES } from "./queries.js";
+import { readGraph, linkParts } from "./graph.js";
+import { storyModel, layoutStory, storyPositions, storySVG, storyOutline, STORY_EDGES, LOCK } from "./story.js";
+import { mysteryHTML, castHTML, placesHTML, empty } from "./lenses.js";
+import { esc, kindLabel, kindClass } from "./ui.js";
 
-const COLOURS = {
-  act: "#8a4b1f", scene: "#c07a2c", location: "#4f7a5a", npc: "#3d6c99", faction: "#5a4f99", clue: "#9a7f16",
-  secret: "#9b3b3b", hook: "#2e7a7a", lever: "#4f7a22", item: "#7a6a52", handout: "#7a6a2d", map: "#4f6670",
-  pregen: "#6b2c5a", clock: "#99503d", tracker: "#3d8a73", asset: "#6f6b62", ruleset: "#555", check: "#666", statblock: "#777",
-};
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const state = { db: null, doc: null, layout: null, fold: null, audience: "gm", lang: "en", sel: null, known: [] };
+const LENSES = ["story", "mystery", "cast", "places"];
+const HOME = { scene: "story", act: "story", secret: "mystery", clue: "mystery", check: "mystery", npc: "cast", faction: "cast", location: "places", map: "places", item: "places" };
+const params = new URLSearchParams(location.search);
+const phone = window.matchMedia("(max-width: 760px)");
+const HINT_GM = "Pick anything in the lens, or find it by name, to see it here with everything it links to.";
+const HINT_PLAYERS = "Pick anything in the lens to see what the players know about it.";
+const state = {
+  db: null, doc: null, fold: null, checks: [], audience: "gm", lang: "en", lens: "story", sel: null, seat: "s1",
+  known: [], G: null, model: null, layout: null, issues: [], issuesBy: new Map(), foldBy: new Map(),
+  show: { next: true, gated: true, opens: true }, storyView: null, zoom: null, theme: "auto",
+};
+let dragged = false;
 
-function q(cypher, params) {
-  const res = JSON.parse(state.db.execute(cypher, params ? JSON.stringify(params) : null));
+function q(cypher, p) {
+  const res = JSON.parse(state.db.execute(cypher, p ? JSON.stringify(p) : null));
   if (res.error) throw new Error(res.error);
   return res.rows;
 }
@@ -28,208 +40,478 @@ async function fetchJson(url) {
 
 async function start() {
   await init({ module_or_path: new URL("./vendor/relate-wasm/relate_bg.wasm", import.meta.url) });
-  const params = new URLSearchParams(location.search);
+  setTheme(params.get("theme") || readPref("theme") || "auto", false);
+  if (params.has("embed")) document.body.classList.add("embedded");
+  if (params.has("lock")) document.body.classList.add("locked");
   let url = params.get("data");
   if (!url) {
     const ds = await fetchJson("data/datasets.json");
     url = `data/${ds.datasets[0]}.json`;
   }
-  state.doc = await fetchJson(url);
+  const doc = await fetchJson(url);
+  const base = url.replace(/\.json$/, "");
+  const fold = await fetchJson(`${base}.fold.json`).catch(() => null);
+  state.checks = await fetchJson("data/checks.json").catch(() => []);
+  wire();
+  loadDoc(doc, fold);
+  const lens = params.get("lens");
+  if (LENSES.includes(lens)) state.lens = lens;
+  if (params.get("players") !== null || params.get("audience") === "players") state.audience = "players";
+  if (params.get("seat")) state.seat = params.get("seat");
+  setAudience(state.audience);
+  const pick = params.get("node") || decodeURIComponent(location.hash.slice(1));
+  if (pick) select(pick, { scroll: true });
+  window.__advgraph = { q, select, setAudience, setLens, setTheme, clearFocus, state };
+  document.body.dataset.ready = "1";
+  post({ advgraph: "ready", adventure: state.doc.adventure.id });
+}
+
+/** Load an ofm-adventure/1 document (and optionally a Tabula fold) into a fresh Relate database. */
+function loadDoc(doc, fold) {
   state.db = new RelateDb();
   const t = performance.now();
-  const counts = loadDocument(state.db, state.doc);
-  const base = url.replace(/\.json$/, "");
-  state.layout = await fetchJson(`${base}.layout.json`).catch(() => null);
-  state.fold = await fetchJson(`${base}.fold.json`).catch(() => null);
-  state.checks = await fetchJson("data/checks.json").catch(() => []);
-  const adv = state.doc.adventure;
-  state.lang = params.get("lang") || adv.languages[0];
-  $("lang").innerHTML = adv.languages.map((l) => `<option ${l === state.lang ? "selected" : ""}>${l}</option>`).join("");
-  $("title").textContent = adv.title[state.lang] || adv.title.en;
-  document.title = `${adv.title.en} · adventure graph`;
-  $("dataset").textContent = `${counts.nodes} nodes · ${counts.edges} edges · ${adv.tier || "public"} · Relate WASM ${Math.round(performance.now() - t)} ms`;
-  if (state.fold) state.known = [...new Set([...Object.keys(state.fold.table || {}), ...Object.keys((state.fold.seats || {}).s1 || {})])];
+  const counts = loadDocument(state.db, doc);
+  state.doc = doc;
+  state.fold = fold || null;
+  const adv = doc.adventure;
+  state.lang = params.get("lang") && adv.languages.includes(params.get("lang")) ? params.get("lang") : adv.languages[0];
+  $("lang").innerHTML = adv.languages.map((l) => `<option ${l === state.lang ? "selected" : ""}>${esc(l)}</option>`).join("");
+  $("lang").hidden = adv.languages.length < 2;
+  $("title").textContent = adv.title[state.lang] || adv.title.en || adv.id;
+  document.title = `${adv.title.en || adv.id} · adventure graph`;
+  $("dataset").textContent = `${counts.nodes} nodes, ${counts.edges} edges, ${counts.issues} stored check results; loaded into Relate's WebAssembly build in ${Math.round(performance.now() - t)} ms.`;
+  const seats = Object.keys((state.fold && state.fold.seats) || {}).sort();
+  if (!seats.includes(state.seat)) state.seat = seats[0] || null;
+  $("seat").innerHTML = seats.map((s) => `<option value="${esc(s)}" ${s === state.seat ? "selected" : ""}>seat ${esc(s)}</option>`).join("");
   $("examples").innerHTML = `<option value="">Example queries…</option>` + EXAMPLES.map(([l], i) => `<option value="${i}">${esc(l)}</option>`).join("");
   $("cypher").value = EXAMPLES[0][1];
-  wire();
-  draw();
-  renderChecks();
-  if (params.get("players") !== null) setAudience("players");
-  const pick = params.get("node") || location.hash.slice(1);
-  if (pick) select(decodeURIComponent(pick));
-  window.__advgraph = { q, select, setAudience, state };
-  document.body.dataset.ready = "1";
+  state.issues = q(Q.issues);
+  state.sel = null;
+  state.zoom = null;
 }
 
-function visible() {
-  const p = { lang: state.lang, known: state.known };
-  return state.audience === "gm"
-    ? { nodes: q(Q.nodesGM, p), edges: q(Q.edgesGM, p) }
-    : { nodes: q(Q.nodesPlayers, p), edges: q(Q.edgesPlayers, p) };
+function rebuild() {
+  const f = state.fold;
+  const seat = (f && state.seat && f.seats[state.seat]) || {};
+  state.known = f ? [...new Set([...Object.keys(f.table || {}), ...Object.keys(seat)])] : [];
+  state.G = readGraph(q, { audience: state.audience, lang: state.lang, known: state.known });
+  state.model = storyModel(state.G);
+  state.layout = layoutStory(state.G, state.model, { positions: storyPositions(state.G) });
+  const gm = state.audience === "gm";
+  state.issuesBy = new Map();
+  // an issue shows on the node it is about (the first it names); the rest are its evidence
+  if (gm) for (const i of state.issues) {
+    const n = (i.nodes || [])[0];
+    if (!n) continue;
+    if (!state.issuesBy.has(n)) state.issuesBy.set(n, []);
+    state.issuesBy.get(n).push(i);
+  }
+  state.foldBy = new Map();
+  if (f) for (const [id, v] of Object.entries({ ...(gm ? f.gm : {}), ...seat, ...(f.table || {}) })) if (state.G.has(id)) state.foldBy.set(id, v.state);
+  $("names").innerHTML = [...state.G.nodes.keys()].map((id) => `<option value="${esc(state.G.name(id))}">${esc(kindLabel(state.G.kind(id)))}</option>`).join("");
+  if (state.sel && !state.G.has(state.sel)) state.sel = null;
 }
 
-function draw() {
-  const svg = $("svg");
-  const { nodes, edges } = visible();
-  const L = state.layout || { nodes: {}, groups: [] };
-  const S = 0.5, W = 150, H = 48;
-  const pos = {};
-  let i = 0;
-  for (const n of nodes) {
-    const p = L.nodes[n.id] || [(i % 12) * 340, 4000 + Math.floor(i / 12) * 180];
-    pos[n.id] = [p[0] * S, p[1] * S];
-    i++;
+function ui() {
+  const G = state.G, m = state.model;
+  const near = new Set();
+  if (state.sel) {
+    for (const x of G.around(state.sel)) near.add(x);
+    for (const e of m.edges) { if (e.a === state.sel) near.add(e.b); if (e.b === state.sel) near.add(e.a); }
   }
-  const xs = Object.values(pos).map((p) => p[0]), ys = Object.values(pos).map((p) => p[1]);
-  const box = [Math.min(...xs) - 40, Math.min(...ys) - 60, Math.max(...xs) - Math.min(...xs) + W + 80, Math.max(...ys) - Math.min(...ys) + H + 100];
-  state.box = box;
-  if (!state.view) {
-    // start on the acts and scenes, readable; "Fit" shows everything
-    const svgEl = $("svg"), aspect = (svgEl.clientHeight || 600) / (svgEl.clientWidth || 800);
-    const w = Math.min(box[2], 900);
-    state.view = [box[0], box[1], w, w * aspect];
-  }
-  svg.setAttribute("viewBox", state.view.join(" "));
-  const shown = new Set(nodes.map((n) => n.id));
-  const groups = (L.groups || []).filter((g) => g.members.some((m) => shown.has(m)));
-  const out = [];
-  for (const g of groups) {
-    out.push(`<g class="group"><rect x="${g.x * S}" y="${g.y * S}" width="${g.w * S}" height="${g.h * S}" rx="10"/><text x="${g.x * S + 12}" y="${g.y * S - 8}">${esc(g.label)}</text></g>`);
-  }
-  for (const e of edges) {
-    if (!pos[e.a] || !pos[e.b]) continue;
-    const [ax, ay] = pos[e.a], [bx, by] = pos[e.b];
-    out.push(`<line class="edge" data-a="${esc(e.a)}" data-b="${esc(e.b)}" x1="${ax + W / 2}" y1="${ay + H / 2}" x2="${bx + W / 2}" y2="${by + H / 2}"/>`);
-  }
-  for (const n of nodes) {
-    const [x, y] = pos[n.id];
-    const gm = n.visibility === "gm";
-    const name = n.name.length > 22 ? n.name.slice(0, 21) + "…" : n.name;
-    out.push(`<g class="node${gm ? " gm" : ""}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.kind + ": " + n.name)}">` +
-      `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="${COLOURS[n.kind] || "#666"}"/>` +
-      `<text x="${x + 8}" y="${y + 19}">${esc(name)}</text>` +
-      `<text x="${x + 8}" y="${y + 37}" style="font-size:10px;opacity:.85">${esc(n.kind)}${gm ? " · GM" : ""}</text></g>`);
-  }
-  svg.innerHTML = out.join("");
-  const kinds = [...new Set(nodes.map((n) => n.kind))];
-  $("legend").innerHTML = kinds.map((k) => `<span style="background:${COLOURS[k] || "#666"}">${esc(k)}</span>`).join("") +
-    (state.audience === "gm" ? `<span class="gmkey">GM only</span>` : "");
-  if (state.sel && !shown.has(state.sel)) { state.sel = null; $("tab-node").innerHTML = `<p class="hint">That node is not visible to players.</p>`; }
-  if (state.sel) highlight(state.sel);
+  const sceneCol = new Map([...m.place].map(([id, p]) => [id, p.col]));
+  return { sel: state.sel, near, show: state.show, issues: state.issuesBy, fold: state.foldBy, gm: state.audience === "gm",
+    columns: m.columns, actCol: m.actCol, sceneCol };
 }
 
-function highlight(id) {
-  const svg = $("svg");
-  const near = new Set([id]);
-  svg.querySelectorAll(".edge").forEach((l) => {
-    const hot = l.dataset.a === id || l.dataset.b === id;
-    l.classList.toggle("hot", hot);
-    if (hot) { near.add(l.dataset.a); near.add(l.dataset.b); }
+// ------------------------------------------------------------- the lens --
+
+const ABOUT = {
+  story: {
+    gm: "The flow of play: acts left to right, a row per thread of scenes. Pick a scene to see what leads to it.",
+    players: "The scenes your table has played so far, act by act.",
+  },
+  mystery: {
+    gm: "Each secret, the clues that point to it, and where the players can find each clue.",
+    players: "What the players have found: the clues, and the secrets they know.",
+  },
+  cast: {
+    gm: "Who is in which scene, act by act, grouped by faction.",
+    players: "The people the players have met, and where.",
+  },
+  places: {
+    gm: "Every place, the places inside it, and who and what is there.",
+    players: "The places the players know, and who and what they found there.",
+  },
+};
+
+function render() {
+  const G = state.G, u = ui(), gm = state.audience === "gm";
+  const view = $("view");
+  const keep = [view.scrollLeft, view.scrollTop];
+  let about = ABOUT[state.lens][gm ? "gm" : "players"];
+  if (state.lens === "story" && gm && storyViewMode() === "outline") about = "The flow of play, act by act: each scene under the thread it belongs to, with the clues it needs. Pick one to see what leads to it.";
+  else if (state.lens === "story" && gm && state.layout.mode === "positions") about = "The flow of play, laid out where its author placed each act and scene. Pick a scene to see what leads to it.";
+  $("lens-about").textContent = about;
+  document.querySelectorAll(".lenses button").forEach((b) => {
+    const on = b.dataset.lens === state.lens;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on);
   });
-  svg.querySelectorAll(".node").forEach((g) => {
-    g.classList.toggle("sel", g.dataset.id === id);
-    g.classList.toggle("dim", !near.has(g.dataset.id));
-  });
+  document.body.dataset.lens = state.lens;
+  let html;
+  if (state.lens === "story") {
+    const outline = storyViewMode() === "outline";
+    if (!state.model.place.size && !state.model.acts.length) {
+      html = empty(gm ? "This adventure has no acts or scenes yet." : "The players have not played a scene yet.",
+        gm ? "Add act and scene nodes, part_of edges from scenes to acts and leads_to edges between scenes." : "Scenes appear here as the Tabula log records them.");
+    } else if (outline) html = storyOutline(G, state.model, u);
+    else html = storySVG(G, state.model, state.layout, u);
+    view.classList.toggle("diagram", !outline && state.model.place.size > 0);
+  } else {
+    view.classList.remove("diagram");
+    html = { mystery: mysteryHTML, cast: castHTML, places: placesHTML }[state.lens](G, u);
+  }
+  view.innerHTML = html;
+  view.classList.toggle("focus", !!state.sel);
+  if (state.sel && state.lens !== "story") {
+    // fade the cards that hold neither the selection nor its neighbours
+    view.querySelectorAll("[data-card]").forEach((c) => c.classList.toggle("faded", !c.querySelector(".sel, .near") && !c.matches(".sel, .near")));
+  }
+  applyZoom();
+  view.scrollLeft = keep[0];
+  view.scrollTop = keep[1];
+  renderTools();
+  renderLegend();
+}
+
+function storyViewMode() { return state.storyView || (phone.matches ? "outline" : "diagram"); }
+
+function renderTools() {
+  const t = $("stage-tools");
+  const parts = [];
+  if (state.lens === "story" && state.model.place.size) {
+    const mode = storyViewMode();
+    parts.push(`<div class="seg small" role="group" aria-label="Story as"><button data-view="diagram" class="${mode === "diagram" ? "on" : ""}" aria-pressed="${mode === "diagram"}">Diagram</button><button data-view="outline" class="${mode === "outline" ? "on" : ""}" aria-pressed="${mode === "outline"}">List</button></div>`);
+    if (mode === "diagram") parts.push(`<div class="seg small" role="group" aria-label="Zoom"><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="fit">Fit</button><button data-zoom="in" aria-label="Zoom in">+</button></div>`);
+  }
+  if (state.sel) parts.push(`<button class="clear" data-clear="1">Clear focus: ${esc(state.G.name(state.sel))} ✕</button>`);
+  t.innerHTML = parts.join("");
+  t.hidden = !parts.length;
+}
+
+function renderLegend() {
+  const gm = state.audience === "gm";
+  const kinds = { story: ["act", "scene"], mystery: ["secret", "clue", "check"], cast: ["faction", "npc", "scene"], places: ["location", "npc", "item", "map"] }[state.lens];
+  const present = kinds.filter((k) => state.G.ofKind(k).length);
+  const out = present.map((k) => `<span class="key ${kindClass(k)}"><span class="dot"></span>${esc(kindLabel(k))}</span>`);
+  if (state.lens === "story" && storyViewMode() === "diagram" && state.model.place.size) {
+    const drawn = new Set(state.layout.paths.map((p) => p.type));
+    if (drawn.size) out.push(`<span class="sep"></span>`);
+    for (const [k, label] of STORY_EDGES.filter(([k]) => drawn.has(k))) {
+      out.push(`<button class="key edge-toggle${state.show[k] ? " on" : ""}" data-edge="${k}" aria-pressed="${state.show[k]}" title="Show or hide these lines">` +
+        `<svg width="30" height="10" aria-hidden="true"><line class="edge e-${k}" x1="1" y1="5" x2="29" y2="5"/></svg>${esc(label)}</button>`);
+    }
+  }
+  if (state.lens === "story" && state.model.needs.size) out.push(`<span class="key"><svg class="lock" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">${LOCK}</svg>needs a clue</span>`);
+  if (state.lens === "mystery" && gm) out.push(`<span class="key"><span class="three three-ok"><b>3</b> clues</span> enough</span><span class="key"><span class="three three-short"><b>1/3</b> clue</span> too few: aim for three</span>`);
+  if (gm) out.push(`<span class="key"><span class="gm-mark">GM ONLY</span> players never see it</span>`);
+  if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span> a check found something (see Checks)</span>`);
+  if (state.foldBy.size) out.push(`<span class="key"><span class="fold-chip">✓ played</span> from the Tabula log</span>`);
+  $("legend").innerHTML = out.join("");
+}
+
+function applyZoom() {
+  const svg = $("view").querySelector("svg.story");
+  if (!svg) return;
+  const lay = state.layout;
+  if (state.zoom === null) state.zoom = fitZoom(true);
+  svg.setAttribute("width", Math.round(lay.width * state.zoom));
+  svg.setAttribute("height", Math.round(lay.height * state.zoom));
+}
+
+function fitZoom(widthOnly) {
+  const v = $("view"), lay = state.layout;
+  const w = (v.clientWidth || 900) - 8, h = (v.clientHeight || 600) - 8;
+  const z = widthOnly ? w / lay.width : Math.min(w / lay.width, h / lay.height);
+  return Math.max(widthOnly ? 0.8 : 0.3, Math.min(1, z));
+}
+
+// ------------------------------------------------------------ selection --
+
+function select(id, { scroll = false, from = "" } = {}) {
+  if (!state.G || !state.G.has(id)) return false;
+  state.sel = id;
+  render();
+  renderPanel(id);
+  showTab("node");
+  openSheet(true);
+  if (phone.matches && !scroll) {
+    // keep what was picked above the sheet
+    const el = $("view").querySelector(`[data-id="${CSS.escape(id)}"]`);
+    if (el && el.getBoundingClientRect().bottom > window.innerHeight * 0.4) el.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  if (scroll) {
+    const el = $("view").querySelector(`.sel[data-id="${CSS.escape(id)}"]`) || $("view").querySelector(`[data-id="${CSS.escape(id)}"]`);
+    if (el) el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+  }
+  if (from !== "message") post({ advgraph: "selected", id, kind: state.G.kind(id), name: state.G.name(id) });
+  return true;
+}
+
+function clearFocus() {
+  state.sel = null;
+  render();
+  $("tab-node").innerHTML = `<p class="hint">${state.audience === "gm" ? HINT_GM : HINT_PLAYERS}</p>`;
+  post({ advgraph: "selected", id: null });
+}
+
+const LINK_WORDS = {
+  leads_to: ["leads to", "comes after"], reveals: ["reveals", "revealed by"], points_to: ["points to", "pointed to by"],
+  knows: ["knows", "known by"], hides: ["keeps", "kept by"], is_in: ["is in", "holds"], appears_in: ["appears in", "has on stage"],
+  part_of: ["is part of", "has part"], member_of: ["member of", "has member"], offers: ["offers", "offered by"], has: ["has", "held by"],
+  given_to: ["given to", "receives"], hands_out: ["hands out", "handed out in"], requires: ["needs", "needed by"], depicts: ["shows", "shown on"],
+  uses_stats: ["uses stats", "stats of"], at: ["at", "rules checks here"], in_rules: ["in rules", "rules of"], attached_to: ["attached to", "has attached"],
+  relates_to: ["relates to", "related from"],
+};
+
+function richText(text) {
+  return linkParts(text).map((p) => (p.id && state.G.has(p.id) ? `<a data-go="${esc(p.id)}">${esc(p.text)}</a>` : esc(p.text))).join("");
 }
 
 function fieldRows(p, prefix) {
   const out = [];
-  for (const [k, v] of Object.entries(p)) {
+  for (const [k, v] of Object.entries(p).sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (!k.startsWith(prefix)) continue;
     const rest = k.slice(prefix.length);
     const m = rest.match(/^(.*)_([a-z]{2})$/);
     if (m && m[2] !== state.lang) continue;
-    out.push([m ? m[1] : rest, Array.isArray(v) ? v.join(", ") : v]);
+    out.push([m ? m[1] : rest, Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "yes" : "no") : v]);
   }
   return out;
 }
 
-function select(id) {
-  const rows = q(Q.node, { id });
-  if (!rows.length) return;
-  const p = rows[0].p;
-  if (state.audience === "players" && !(p.visibility === "players" && (p.disclosure === "open" || state.known.includes(id)))) return;
-  state.sel = id;
-  highlight(id);
-  const name = p[`name_${state.lang}`] || p.name_en || id;
+function renderPanel(id) {
+  const G = state.G, gm = state.audience === "gm";
+  const p = G.nodes.get(id).p;   // from the audience's graph: the players' rows hold nothing GM-only
   const text = p[`text_${state.lang}`] || p.text_en || "";
-  const gm = state.audience === "gm";
-  let links = q(Q.links, { id, lang: state.lang });
-  if (!gm) links = links.filter((l) => l.rvis === "players" && l.mvis === "players");
   const data = fieldRows(p, "d_");
   const gmRows = gm ? fieldRows(p, "gm_").concat(fieldRows(p, "play_").map(([k, v]) => [`play: ${k}`, v])) : [];
-  const issues = gm ? q(Q.nodeIssues, { id }) : [];
-  const fold = state.fold && (state.fold.table[id] || (state.fold.seats.s1 || {})[id]);
+  const issues = state.issuesBy.get(id) || [];
+  const fold = state.foldBy.get(id);
+  const groups = new Map();
+  const add = (k, v) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); };
+  for (const e of G.outs(id)) add(`${e.type}|out`, [e.b, e]);
+  for (const e of G.ins(id)) add(`${e.type}|in`, [e.a, e]);
+  const lenses = LENSES.filter((l) => l !== state.lens && appearsIn(l, id));
   $("tab-node").innerHTML =
-    `<div class="kind">${esc(p.kind)}${p.system ? " · " + esc(p.system) : ""}${p.visibility === "gm" ? `<span class="tag gm">GM only</span>` : ""}</div>` +
-    `<h2>${esc(name)}</h2>${text ? `<p>${esc(text)}</p>` : ""}` +
+    `<div class="kind ${kindClass(G.kind(id))}"><span class="dot"></span>${esc(kindLabel(G.kind(id)))}${p.system ? " · " + esc(p.system) : ""}${G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : ""}</div>` +
+    `<h2>${esc(G.name(id))}</h2>` +
+    issues.map((i) => `<div class="issue ${esc(i.severity)}"><b>${esc(i.kind)}</b> ${esc(i.detail)}</div>`).join("") +
+    (text ? `<p>${richText(text)}</p>` : "") +
     (data.length ? `<dl>${data.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
-    (gmRows.length ? `<div class="gmbox"><h3>For the GM</h3><dl>${gmRows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : "") +
-    (fold ? `<p class="hint">At the table (example evening): <b>${esc(fold.state)}</b></p>` : "") +
-    (links.length ? `<h3>Links</h3><ul class="links">${links.map((l) => `<li>${l.out ? esc(l.type.replace(/_/g, " ")) + " → " : "← " + esc(l.type.replace(/_/g, " ")) + " "}<a data-go="${esc(l.id)}">${esc(l.name)}</a>${gm && l.rvis === "gm" ? `<span class="tag gm">GM</span>` : ""}</li>`).join("")}</ul>` : "") +
-    (issues.length ? `<h3>Issues</h3>${issues.map((i) => `<div class="issue ${i.severity}"><b>${esc(i.kind)}</b> ${esc(i.detail)}</div>`).join("")}` : "") +
+    (gmRows.length ? `<div class="gmbox"><h3>For the GM only</h3><dl>${gmRows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${richText(String(v))}</dd>`).join("")}</dl></div>` : "") +
+    (fold ? `<p class="hint">At the table (example evening): <b>${esc(fold)}</b></p>` : "") +
+    (lenses.length ? `<p class="also">Also in: ${lenses.map((l) => `<button type="button" class="link" data-lens-go="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`).join(" · ")}</p>` : "") +
+    (groups.size ? `<h3>Links</h3>` + [...groups.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, list]) => {
+      const [type, dir] = k.split("|");
+      const w = (LINK_WORDS[type] || [type.replace(/_/g, " "), `← ${type.replace(/_/g, " ")}`])[dir === "out" ? 0 : 1];
+      return `<div class="lgroup"><span class="lword">${esc(w)}</span><ul class="links">${list.sort(([a], [b]) => (G.name(a) < G.name(b) ? -1 : 1)).map(([o, e]) =>
+        `<li><a data-go="${esc(o)}" class="${kindClass(G.kind(o))}"><span class="dot"></span>${esc(G.name(o))}</a>${gm && e.p.visibility === "gm" ? `<span class="gm-mark">GM</span>` : ""}</li>`).join("")}</ul></div>`;
+    }).join("") : "") +
     `<p class="cy">adv:${esc(state.doc.adventure.id)}/${esc(id)}</p>`;
-  showTab("node");
 }
 
+function appearsIn(lens, id) {
+  const k = state.G.kind(id);
+  if (lens === "story") return state.model.place.has(id) || k === "act";
+  if (lens === "mystery") return ["secret", "clue", "check"].includes(k);
+  if (lens === "cast") return ["npc", "faction"].includes(k);
+  if (lens === "places") return k === "location" || state.G.outs(id, "is_in").length > 0;
+  return false;
+}
+
+// --------------------------------------------------------------- checks --
+
 function renderChecks() {
-  const issues = q(Q.issues);
-  $("issue-count").textContent = issues.length ? `(${issues.length})` : "";
+  const issues = state.issues;
   const gm = state.audience === "gm";
-  $("tab-checks").innerHTML = gm
-    ? `<p class="hint">Stored in the file by <code>advgraph check</code>. Warnings are design feedback for the writer.</p>` +
-      issues.map((i) => `<div class="issue ${i.severity}"><b>${esc(i.kind)}</b> · ${esc(i.severity)}<br>${esc(i.detail)}</div>`).join("") +
-      `<h3>Run the Cypher checks here</h3><button class="runall" id="runall">Run in the browser</button><div id="live"></div>`
-    : `<p class="hint">The checks are the GM's: switch to GM to see them.</p>`;
-  const b = $("runall");
-  if (b) b.onclick = () => {
+  $("issue-count").textContent = gm && issues.length ? `(${issues.length})` : "";
+  if (!gm) { $("tab-checks").innerHTML = `<p class="hint">The checks are the GM's: switch to GM to see them.</p>`; return; }
+  const sev = { error: "Errors", warning: "Warnings: worth fixing", info: "Notes: by design, or for information" };
+  const out = [`<p class="hint">What <code>advgraph check</code> found in the file. Warnings are design feedback for the writer. Pick one to see it in its lens.</p>`];
+  if (!issues.length) out.push(`<p>No check found anything.</p>`);
+  for (const s of ["error", "warning", "info"]) {
+    const list = issues.filter((i) => i.severity === s);
+    if (!list.length) continue;
+    out.push(`<h3>${sev[s]} (${list.length})</h3>`);
+    for (const i of list) {
+      const names = (i.nodes || []).map((n) => (state.G.has(n) ? state.G.name(n) : n)).slice(0, 2).join(", ");
+      out.push(`<button type="button" class="issue ${s} jump" data-issue="${esc(i.id)}"><b>${esc(i.kind)}</b> ${esc(i.detail)}<span class="go">Show ${esc(names)} →</span></button>`);
+    }
+  }
+  out.push(`<h3>Run the Cypher checks here</h3><button class="runall" id="runall">Run in the browser</button><div id="live"></div>`);
+  $("tab-checks").innerHTML = out.join("");
+  $("runall").onclick = () => {
     $("live").innerHTML = state.checks.map((c) => {
-      let n = "error";
+      let n;
       try { n = q(c.cypher).length; } catch (e) { n = "error: " + e.message; }
-      return `<div class="issue ${c.severity}"><b>${esc(c.name)}</b>: ${esc(n)} row(s)<div class="cy">${esc(c.cypher)}</div></div>`;
+      return `<div class="issue ${esc(c.severity)}"><b>${esc(c.name)}</b>: ${esc(n)} row(s)<div class="cy">${esc(c.cypher)}</div></div>`;
     }).join("");
   };
 }
 
+function jumpToIssue(issueId) {
+  const i = state.issues.find((x) => x.id === issueId);
+  const id = i && (i.nodes || []).find((n) => state.G.has(n));
+  if (!id) return;
+  const home = HOME[state.G.kind(id)];
+  if (home) state.lens = home;
+  $("view").scrollTo(0, 0);
+  select(id, { scroll: true });
+}
+
 function showTab(t) {
-  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
   for (const x of ["node", "checks", "cypher"]) $(`tab-${x}`).hidden = x !== t;
 }
 
-function setAudience(a) {
-  state.audience = a;
-  $("as-gm").classList.toggle("on", a === "gm");
-  $("as-players").classList.toggle("on", a === "players");
-  $("as-gm").setAttribute("aria-pressed", a === "gm");
-  $("as-players").setAttribute("aria-pressed", a === "players");
-  const b = $("banner");
-  b.hidden = false;
-  b.className = "banner" + (a === "gm" ? " gm" : "");
-  b.textContent = a === "gm"
-    ? "GM view: everything, GM-only nodes outlined in red."
-    : state.fold
-      ? `Players’ view: open nodes, and what seat s1 and the table know after the example evening (Tabula log, through entry ${state.fold.through}).`
-      : "Players’ view: open nodes only.";
-  $("tab-cypher").hidden = true;
-  document.querySelector('[data-tab="cypher"]').hidden = a !== "gm";
-  draw();
-  renderChecks();
-  if (state.sel) select(state.sel); else showTab("node");
+function openSheet(open) {
+  $("panel").classList.toggle("open", open);
+  document.body.classList.toggle("sheet-open", open);
 }
+
+// ------------------------------------------------------- who is looking --
+
+function setAudience(a, seat) {
+  state.audience = a === "players" ? "players" : "gm";
+  if (seat && state.fold && state.fold.seats[seat]) state.seat = seat;
+  const gm = state.audience === "gm";
+  $("as-gm").classList.toggle("on", gm);
+  $("as-players").classList.toggle("on", !gm);
+  $("as-gm").setAttribute("aria-pressed", gm);
+  $("as-players").setAttribute("aria-pressed", !gm);
+  $("seat").hidden = gm || !$("seat").options.length;
+  $("seat").value = state.seat || "";
+  document.body.dataset.audience = state.audience;
+  const w = $("who");
+  w.className = "who " + (gm ? "is-gm" : "is-players");
+  w.innerHTML = gm
+    ? `<b>GM view:</b> everything, including what only the GM knows (marked <span class="gm-mark">GM ONLY</span>). Don't show this screen to the players.`
+    : state.fold
+      ? `<b>Players' view, seat ${esc(state.seat)}:</b> only what is open to everyone, and what the table and seat ${esc(state.seat)} have found so far (the Tabula log, through entry ${esc(state.fold.through)}).`
+      : `<b>Players' view:</b> only what is open to everyone.`;
+  document.querySelector('[data-tab="cypher"]').hidden = !gm;
+  if (!gm && !$("tab-cypher").hidden) showTab("node");
+  rebuild();
+  render();
+  renderChecks();
+  if (state.sel) renderPanel(state.sel);
+  else $("tab-node").innerHTML = `<p class="hint">${gm ? HINT_GM : HINT_PLAYERS}</p>`;
+}
+
+function setLens(l) {
+  if (!LENSES.includes(l)) return;
+  state.lens = l;
+  $("view").scrollTo(0, 0);
+  render();
+}
+
+function setTheme(t, save = true) {
+  state.theme = ["light", "dark"].includes(t) ? t : "auto";
+  if (state.theme === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = state.theme;
+  const label = { auto: "automatic", light: "light", dark: "dark" }[state.theme];
+  $("theme").setAttribute("aria-label", `Colour theme: ${label}. Change it`);
+  $("theme").title = `Theme: ${label}`;
+  $("theme").textContent = { auto: "◐", light: "☀", dark: "☾" }[state.theme];
+  if (save) writePref("theme", state.theme);
+}
+
+function readPref(k) { try { return localStorage.getItem(`advgraph.${k}`); } catch { return null; } }
+function writePref(k, v) { try { localStorage.setItem(`advgraph.${k}`, v); } catch { /* private window */ } }
+
+// ------------------------------------------------- the embedding page --
+// An embedding page (gm-central, AOTM) talks to the viewer with postMessage:
+//   {advgraph: "select", id} | {advgraph: "lens", lens} | {advgraph: "audience", audience, seat}
+//   {advgraph: "theme", theme} | {advgraph: "load", doc, fold}
+// and hears {advgraph: "ready"} and {advgraph: "selected", id, kind, name}. Messages are taken only
+// from the parent window at ?origin (or this page's own origin), and sent only there.
+const ORIGIN = params.get("origin") || location.origin;
+function post(msg) { if (window.parent !== window) window.parent.postMessage(msg, ORIGIN); }
+window.addEventListener("message", (e) => {
+  if (window.parent === window || e.source !== window.parent || e.origin !== ORIGIN) return;
+  const m = e.data;
+  if (!m || typeof m !== "object" || typeof m.advgraph !== "string" || !state.db) return;
+  if (m.advgraph === "select") select(String(m.id), { scroll: true, from: "message" });
+  else if (m.advgraph === "lens") setLens(m.lens);
+  else if (m.advgraph === "audience") setAudience(m.audience, m.seat);
+  else if (m.advgraph === "theme") setTheme(m.theme, false);
+  else if (m.advgraph === "load" && m.doc) { loadDoc(m.doc, m.fold); setAudience(state.audience); post({ advgraph: "ready", adventure: m.doc.adventure.id }); }
+});
+
+// ---------------------------------------------------------------- wiring --
 
 function wire() {
   $("as-gm").onclick = () => setAudience("gm");
   $("as-players").onclick = () => setAudience("players");
-  $("lang").onchange = (e) => { state.lang = e.target.value; $("title").textContent = state.doc.adventure.title[state.lang]; draw(); if (state.sel) select(state.sel); };
-  document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
-  $("svg").addEventListener("click", (e) => { const g = e.target.closest(".node"); if (g) select(g.dataset.id); });
-  $("svg").addEventListener("keydown", (e) => { const g = e.target.closest(".node"); if (g && (e.key === "Enter" || e.key === " ")) select(g.dataset.id); });
-  $("tab-node").addEventListener("click", (e) => { const a = e.target.closest("[data-go]"); if (a) select(a.dataset.go); });
-  $("search").addEventListener("change", (e) => {
-    const s = e.target.value.trim().toLowerCase();
-    const n = visible().nodes.find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
-    if (n) select(n.id);
+  $("seat").onchange = (e) => setAudience("players", e.target.value);
+  $("lang").onchange = (e) => {
+    state.lang = e.target.value;
+    $("title").textContent = state.doc.adventure.title[state.lang] || state.doc.adventure.title.en;
+    setAudience(state.audience);
+  };
+  $("theme").onclick = () => setTheme({ auto: "light", light: "dark", dark: "auto" }[state.theme]);
+  document.querySelectorAll(".lenses button").forEach((b) => (b.onclick = () => setLens(b.dataset.lens)));
+  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => (b.onclick = () => { showTab(b.dataset.tab); openSheet(true); }));
+  $("sheet-close").onclick = () => openSheet(false);
+  $("key-toggle").onclick = () => {
+    const open = !document.body.classList.contains("key-open");
+    document.body.classList.toggle("key-open", open);
+    $("key-toggle").setAttribute("aria-expanded", open);
+  };
+  const view = $("view");
+  view.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-sel], svg .node[data-id]");
+    if (t) { select(t.dataset.sel || t.dataset.id); return; }
+    if (state.sel && !dragged && (e.target === view || e.target.matches("svg.story, .lane-bg"))) clearFocus();
   });
+  view.addEventListener("keydown", (e) => {
+    const g = e.target.closest("svg .node[data-id]");
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(g.dataset.id); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.sel && e.target.tagName !== "INPUT") clearFocus(); });
+  $("stage-tools").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.view) { state.storyView = b.dataset.view; render(); }
+    if (b.dataset.zoom) {
+      state.zoom = b.dataset.zoom === "fit" ? fitZoom(false) : Math.max(0.3, Math.min(2, state.zoom * (b.dataset.zoom === "in" ? 1.25 : 0.8)));
+      applyZoom();
+    }
+    if (b.dataset.clear) clearFocus();
+  });
+  $("legend").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-edge]");
+    if (b) { state.show[b.dataset.edge] = !state.show[b.dataset.edge]; render(); }
+  });
+  $("tab-node").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-go]");
+    if (a) { select(a.dataset.go, { scroll: true }); return; }
+    const l = e.target.closest("[data-lens-go]");
+    if (l) { state.lens = l.dataset.lensGo; $("view").scrollTo(0, 0); select(state.sel, { scroll: true }); }
+  });
+  $("tab-checks").addEventListener("click", (e) => { const b = e.target.closest("[data-issue]"); if (b) jumpToIssue(b.dataset.issue); });
+  const find = () => {
+    const s = $("search").value.trim().toLowerCase();
+    if (!s) return;
+    const G = state.G;
+    const ids = [...G.nodes.keys()];
+    const hit = ids.find((id) => G.name(id).toLowerCase() === s) || ids.find((id) => G.name(id).toLowerCase().includes(s)) || ids.find((id) => id.includes(s));
+    if (hit) select(hit, { scroll: true });
+  };
+  $("search").addEventListener("change", find);
+  $("search").addEventListener("keydown", (e) => { if (e.key === "Enter") find(); });
   $("examples").onchange = (e) => { if (e.target.value !== "") $("cypher").value = EXAMPLES[+e.target.value][1]; };
   $("run").onclick = () => {
     try {
@@ -239,43 +521,25 @@ function wire() {
         rows.slice(0, 200).map((r) => `<tr>${cols.map((c) => `<td>${esc(typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c])}</td>`).join("")}</tr>`).join("") + "</table>";
     } catch (err) { $("result").textContent = err.message; }
   };
-  // pan and zoom
-  const svg = $("svg");
-  const zoom = (f) => {
-    const [x, y, w, h] = state.view;
-    state.view = [x + (w - w * f) / 2, y + (h - h * f) / 2, w * f, h * f];
-    svg.setAttribute("viewBox", state.view.join(" "));
-  };
-  $("zoom-in").onclick = () => zoom(1 / 1.4);
-  $("zoom-out").onclick = () => zoom(1.4);
-  $("zoom-fit").onclick = () => {
-    const aspect = svg.clientHeight / svg.clientWidth, [x, y, w, h] = state.box;
-    const W = Math.max(w, h / aspect);
-    state.view = [x, y, W, W * aspect];
-    svg.setAttribute("viewBox", state.view.join(" "));
-  };
+  // drag the diagram with the mouse; touch scrolls natively
   let drag = null;
-  svg.addEventListener("pointerdown", (e) => { if (e.target.closest(".node")) return; drag = [e.clientX, e.clientY, [...state.view]]; svg.setPointerCapture(e.pointerId); });
-  svg.addEventListener("pointermove", (e) => {
-    if (!drag) return;
-    const k = state.view[2] / svg.clientWidth;
-    state.view = [drag[2][0] - (e.clientX - drag[0]) * k, drag[2][1] - (e.clientY - drag[1]) * k, drag[2][2], drag[2][3]];
-    svg.setAttribute("viewBox", state.view.join(" "));
+  view.addEventListener("pointerdown", (e) => {
+    dragged = false;
+    if (e.pointerType !== "mouse" || !view.classList.contains("diagram") || e.target.closest(".node")) return;
+    drag = [e.clientX, e.clientY, view.scrollLeft, view.scrollTop];
   });
-  svg.addEventListener("pointerup", () => (drag = null));
-  svg.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    const f = e.deltaY > 0 ? 1.15 : 1 / 1.15;
-    const r = svg.getBoundingClientRect();
-    const [x, y, w, h] = state.view;
-    const px = x + ((e.clientX - r.left) / r.width) * w, py = y + ((e.clientY - r.top) / r.height) * h;
-    state.view = [px - (px - x) * f, py - (py - y) * f, w * f, h * f];
-    svg.setAttribute("viewBox", state.view.join(" "));
-  }, { passive: false });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag[0]) + Math.abs(e.clientY - drag[1]) > 4) { dragged = true; view.classList.add("dragging"); }
+    view.scrollLeft = drag[2] - (e.clientX - drag[0]);
+    view.scrollTop = drag[3] - (e.clientY - drag[1]);
+  });
+  window.addEventListener("pointerup", () => { drag = null; view.classList.remove("dragging"); setTimeout(() => (dragged = false), 0); });
+  phone.addEventListener("change", () => { if (!state.storyView) render(); });
 }
 
 start().catch((err) => {
-  $("dataset").textContent = "failed";
-  $("tab-node").innerHTML = `<p class="issue error">${esc(err.message)}</p>`;
+  console.error(err);
+  $("view").innerHTML = `<div class="empty-state"><p class="empty-title">The adventure could not be loaded.</p><p class="issue error">${esc(err.message)}</p></div>`;
   document.body.dataset.ready = "failed";
 });

@@ -5,7 +5,7 @@ rendered anywhere: Foundry, Obsidian, a Markdown vault, a players' view, AOTM's 
 VTTs are renderers: the adventure lives in the graph, play state lives in the party's
 [Tabula](https://github.com/openfantasymap/table-protocol) log, which cites the graph's node ids.
 
-![The viewer: The Crooked Milestone's graph in Relate's WASM build, GM view, with a secret selected](docs/screenshots/desktop-gm.png)
+![The viewer, Story lens: The Crooked Milestone act by act, one row per regular, with a scene in focus](docs/screenshots/desktop-gm.png)
 
 First prototype. The first adventure in it is **[The Crooked Milestone](adventures/crooked-milestone/)**
 (CC BY 4.0, by Marco Montanari), converted from its OpenIzakaya module. Its check results are in
@@ -100,18 +100,44 @@ claude mcp add adventure -- uv run --directory "$PWD" advgraph mcp --store adven
 
 ## In the browser
 
-`web/` is a small viewer on Relate's WASM build (vendored, unmodified, from Strata): the graph drawn
-on the canvas layout, a **GM / Players** toggle (players see the open nodes and what seat s1 learned in
-the example evening), the stored checks and the same Cypher checks run in the browser, and a Cypher
-console.
+`web/` is a small viewer on Relate's WASM build (vendored, unmodified, from Strata). It reads the
+adventure in four **lenses** instead of one picture of everything:
+
+- **Story**: acts left to right, a row per thread of scenes (`data.thread` or `data.regular`, else a
+  chain of `leads_to`, else a shared flag such as `opening`), only the flow of play: what comes next,
+  which scenes open only once a clue is found (a lock), and dotted lines from the scene where that
+  clue is found. A graph whose acts and scenes carry `layout` x/y (gm-central's) is drawn at those
+  positions instead. On a phone it is a list.
+- **Mystery**: each secret with the clues that point to it and where each one is found, and the three
+  clue count (amber below three).
+- **Cast**: who is in which scene, act by act, grouped by faction.
+- **Places**: the places nested by `is_in`, with who and what is in each.
+
+Picking anything focuses it: its neighbours light up, the rest fades, and the lines between them get
+their labels. The layout is hand-rolled (layered, with orthogonal routing through the gaps between
+rows and columns: `web/story.js`), deterministic and the same on every load. The check results are
+marked on the nodes they concern, and the Checks tab jumps to them. **GM / Players**: the players'
+view shows only what is open and what a seat and the table have found by the example evening's
+Tabula log; its rows never carry a GM-only property, and the browser test scans the whole page for
+every GM-only string. Light and dark themes; a Cypher console for the GM.
 
 ```bash
 uv run advgraph export-web adventures/crooked-milestone/crooked-milestone.rl
 python3 -m http.server 8843 --bind 127.0.0.1 -d web      # http://127.0.0.1:8843/
-docker run --rm -v "$PWD":/app -w /app node:22-slim node tests/web_smoke.mjs    # the WASM build under Node
+docker run --rm -v "$PWD":/app -w /app node:22-slim node tests/web_smoke.mjs    # the WASM build and the layout under Node
 ```
 
+URL parameters: `?lens=story|mystery|cast|places`, `?players`, `?seat=s2`, `?lang=it`, `?node=<id>`,
+`?theme=light|dark`, `?data=<an ofm-adventure/1 file>`; `?embed` drops the title, `?lock` the GM /
+players switch. An embedding page (gm-central, AOTM) can drive it with `postMessage`
+(`{advgraph: "select", id}`, `"lens"`, `"audience"`, `"theme"`, `"load"` with a document) and hears
+`{advgraph: "ready"}` and `{advgraph: "selected", id}`; messages are taken from, and sent to, the parent
+at `?origin` only. The page holds the whole document it is given: for a players' screen, give it the
+players' export (`advgraph render json --audience players`), not the GM's file.
+
 It is meant to be served locally; nothing is deployed.
+
+![The Mystery lens: each secret, its clues and where they are found](docs/screenshots/desktop-mystery.png)
 
 ![The viewer at 390 px, players' view](docs/screenshots/phone-players.png)
 

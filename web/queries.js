@@ -12,6 +12,15 @@ export const Q = {
   edgesPlayers: "MATCH (a:Node)-[r]->(b:Node) WHERE r.visibility = 'players' AND a.visibility = 'players' AND b.visibility = 'players' " +
     "AND (a.disclosure = 'open' OR a.id IN $known) AND (b.disclosure = 'open' OR b.id IN $known) " +
     "RETURN a.id AS a, toLower(type(r)) AS type, b.id AS b, r.visibility AS visibility",
+  // the lenses' graph (graph.js). The players' rows hold no gm_* or play_* property at all.
+  graphNodesGM: "MATCH (n:Node) RETURN properties(n) AS p ORDER BY n.id",
+  graphNodesPlayers: "MATCH (n:Node) WHERE n.visibility = 'players' AND (n.disclosure = 'open' OR n.id IN $known) " +
+    "RETURN n.id AS id, [k IN keys(n) WHERE NOT (k STARTS WITH 'gm_' OR k STARTS WITH 'play_') | [k, n[k]]] AS kv ORDER BY n.id",
+  graphEdgesGM: "MATCH (a:Node)-[r]->(b:Node) RETURN a.id AS a, toLower(type(r)) AS type, b.id AS b, properties(r) AS p ORDER BY a, type, b",
+  graphEdgesPlayers: "MATCH (a:Node)-[r]->(b:Node) WHERE r.visibility = 'players' AND a.visibility = 'players' AND b.visibility = 'players' " +
+    "AND (a.disclosure = 'open' OR a.id IN $known) AND (b.disclosure = 'open' OR b.id IN $known) " +
+    "RETURN a.id AS a, toLower(type(r)) AS type, b.id AS b, [k IN keys(r) WHERE NOT (k STARTS WITH 'gm_' OR k STARTS WITH 'play_') | [k, r[k]]] AS kv " +
+    "ORDER BY a, type, b",
   node: "MATCH (n:Node {id: $id}) RETURN properties(n) AS p",
   links: "MATCH (n:Node {id: $id})-[r]-(m:Node) RETURN startNode(r) = n AS out, toLower(type(r)) AS type, m.id AS id, " +
     "coalesce(m['name_' + $lang], m.name_en, m.id) AS name, m.visibility AS mvis, r.visibility AS rvis ORDER BY type, id",
