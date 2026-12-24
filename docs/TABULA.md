@@ -2,9 +2,14 @@
 
 The adventure file is the preparation, reusable by another group. What happened at **this** table
 lives in the party's Tabula log (the table protocol, `openfantasymap/table-protocol`, SPEC.md). This
-page says how log entries cite adventure nodes and how the log folds into play state. It is a
-**proposal for the Tabula spec**: two small additions, written here so they can be reviewed and
-moved into SPEC.md. Nothing in the table-protocol repository has been changed.
+page says how log entries cite adventure nodes and how the log folds into play state, from this
+repository's side.
+
+**The normative text is Tabula 0.2, SPEC.md §21 "Adventures"** (table-protocol; the integration,
+with AOTM's panel, the players' view and Foundry, is its `integrations/adventure-graph.md`). This
+page started as the proposal that became §21; where the two differ, SPEC §21 is right. An entry
+that uses a reference, `adventure.attach` or `adventure.mark` is a `tabula/0.2` entry; a
+sequencer that knows only 0.1 refuses it.
 
 ## 1. The reference
 
@@ -14,40 +19,85 @@ adv:<adventure-id>@<version>/<node-id>      pinned to adventure.version, when it
 ```
 
 - `<adventure-id>` is `adventure.id`; `<node-id>` a node's stable `id` (MODEL.md §2).
+- Both are `[a-z0-9][a-z0-9._-]*` (table-protocol `common.schema.json#/$defs/advRef`).
 - Ids never change meaning. A node that is removed leaves its id unused; a reference to it folds
-  into nothing (and a viewer may say "no longer in the adventure").
+  like any other (and a viewer may say "no longer in the adventure"). A pinned version is for
+  readers: the fold matches nodes by id.
 - For an OpenIzakaya module turned into a graph, node ids are the module's own ids: a clue's id is
   the note id the tavern's notebook already sends (`k_lease`, `o_ninth_pier`), so the tavern needs no
   change to be cited.
 
-## 2. Proposed additions to Tabula
+## 2. What Tabula 0.2 adds (SPEC §21)
 
-### 2.1 `refs` on the envelope (SPEC §5.1)
+### 2.1 `refs` on the envelope (SPEC §21.1)
 
-An OPTIONAL field on any entry: `refs`, at most 32 references, what the entry is about.
+An OPTIONAL field on an entry: `refs`, at most 32 references, each once, what the entry is about.
+Not on `party.sync`, `key.publish`, `accept`, `reject`, `receipt`, `adventure.attach` or
+`adventure.mark`, and not on a sealed `handout.send`.
 
 ```json
-{"type": "handout.send", "to": ["table"], "refs": ["adv:crooked-milestone/handout-credits"],
+{"v": "tabula/0.2", "type": "handout.send", "to": ["table"], "refs": ["adv:crooked-milestone/handout-credits"],
  "body": {"title": "The Crooked Milestone — credits", "public": {"text": "..."}}}
 ```
 
 - `handout.send` with refs **reveals** them to its recipients.
-- Any other entry with refs (a `chat.message`, a `roll.request` citing a check node, an
-  `event.raise`) makes them **seen** by its recipients.
+- Any other entry with refs (a `chat.message`, an `event.raise`) makes them **seen** by its
+  recipients.
 - The sequencer reads the envelope, so `refs` tell it which nodes an entry is about. For a sealed
   handout, put the refs **inside the sealed content** (`content.refs`): only its readers learn them.
+- **Nothing GM-only reaches a player** (SPEC §21.3). A node with `visibility: gm` (the default) is
+  cited only in entries addressed to `master` alone; a `pcs` node only in entries to the seats that
+  hold those characters. **Check nodes are GM-only** (the skill and the DC are the master's), so a
+  `roll.request` to the table does not cite its check node. The master's client sends the request
+  without the check's ref (it may cite a players-visible node, such as the scene) and, to track
+  the check, cites it in a mark to `master` alone. The request to the table, citing the scene
+  `oduya-1` (`visibility: players`):
 
-### 2.2 `adventure.attach` and `adventure.mark` (SPEC §6)
+```json
+{"v": "tabula/0.2", "type": "roll.request", "to": ["table"], "refs": ["adv:crooked-milestone/oduya-1"],
+ "body": {"check": {"slot": "roll.insight", "label": "Wisdom (Insight)"}}}
+```
+
+  and the master's own note that the check was asked (`check-odu-insight`, `visibility: gm`):
+
+```json
+{"v": "tabula/0.2", "type": "adventure.mark", "to": ["master"],
+ "body": {"refs": ["adv:crooked-milestone/check-odu-insight"], "state": "seen", "why": "asked for it"}}
+```
+
+  The skill and the DC stay in the graph and in the master's mark. A graph that wants a check
+  shown to players makes that check node `players`; then a request to the table may cite it.
+
+### 2.2 `adventure.attach` and `adventure.mark` (SPEC §21.2)
 
 | Type | Body | Sent by | Folds into |
 |---|---|---|---|
-| `adventure.attach` | `adventure` {id, version, format, uri, hash} | master | the party plays this adventure; refs to it are resolved against it |
-| `adventure.mark` | `refs[]`, `state` (seen, revealed, resolved), `seats[]`?, `current`?, `why`? | master; a player proposes for their own seat | node states |
+| `adventure.attach` | `adventure` {`id`, `version`, `format`, `uri`, `hash`, `sources[]` {`id`?, `productId`}} | master | the party plays this adventure; refs to it are resolved against it |
+| `adventure.mark` | `refs[]`, `state` (seen, revealed, resolved), `seats[]`?, `current`?, `why`? | master; a player proposes for their own seats | node states |
 
-- `to` says for whom: `table` (master and players), `seat:<id>`, or `master` only (the GM's own
-  tracking: "I know they are close to this secret"). `seats` narrows a mark to some seats.
+```json
+{"v": "tabula/0.2", "type": "adventure.attach", "to": ["table"],
+ "body": {"adventure": {"id": "crooked-milestone", "version": "1", "format": "ofm-adventure/1",
+   "uri": "https://example.org/adventures/crooked-milestone/adventure.json", "hash": "<sha-256 of that file>"}}}
+```
+
+- `version` is `adventure.version`, `format` `ofm-adventure/1`, `uri` where the graph is read and
+  `hash` the SHA-256 of that file.
+- **A commercial adventure** names each product it derives from in `sources[]`, by `productId`
+  (`drivethrurpg:999001`) and optionally the source's `id` in the graph (`adventure.sources`), and
+  by nothing else: no title, no text (the schema allows no other field). `uri` is then the service
+  that serves the graph to callers whose purchases it verified (gm-central), never a copy:
+  `"sources": [{"id": "lantern", "productId": "drivethrurpg:999001"}]`.
+- `to` says who reads a mark and, without `seats`, for whom it is: `table` (or `*`), `seat:<id>`,
+  or `master` only (the GM's own tracking: "I know they are close to this secret").
+- `seats` narrows whose knowledge the mark is. **Every seat in `seats` must read the mark** (`to`
+  has `table` or `*`, or that `seat:<id>`), so each seat's own fold agrees with the master's; a
+  sequencer refuses a mark that breaks this. To keep a mark between the master and s2, address it
+  to `master` and `seat:s2`.
 - `current: true` marks the scene or act being played now; `current: false` closes it.
-- A player's mark is a proposal and takes effect at the master's `accept`, as every proposal does.
+- A player **proposes** a mark whose `seats` name only their own seats, addressed to `master` and
+  those seats; it takes effect at the master's `accept`, as every proposal does. A player does not
+  mark for the table, another seat, or the master.
 
 ## 3. The fold
 
