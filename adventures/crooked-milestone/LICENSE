@@ -1,0 +1,8 @@
+The Crooked Milestone, as an adventure graph (adventure.json, crooked-milestone.rl, overlay.json,
+maps/, examples/, renders/, CHECKS.md and CREDITS.md in this folder) is licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+(full text: ../../LICENSES/CC-BY-4.0.txt).
+
+Credit: "The Crooked Milestone, by Marco Montanari, CC BY 4.0", with a link to
+https://github.com/sirmmo/openizakaya, and say that it was converted to an adventure graph.
+Its optional rules hints use the SRD 5.2.1, also CC BY 4.0: see CREDITS.md for the attribution.

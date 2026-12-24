@@ -1,0 +1,5260 @@
+{
+ "nodes": [
+  {
+   "id": "703e46d2a9a02214",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "width": 420,
+   "height": 1560,
+   "label": "The eve of the market",
+   "color": "#8a4b1f"
+  },
+  {
+   "id": "c4e2ac1306fcf12b",
+   "type": "group",
+   "x": 500,
+   "y": 0,
+   "width": 420,
+   "height": 1740,
+   "label": "The storm",
+   "color": "#8a4b1f"
+  },
+  {
+   "id": "594a22348cb9eedf",
+   "type": "group",
+   "x": 1000,
+   "y": 0,
+   "width": 420,
+   "height": 1740,
+   "label": "The Lantern Fair",
+   "color": "#8a4b1f"
+  },
+  {
+   "id": "80df21f7b6e08f01",
+   "type": "group",
+   "x": 1500,
+   "y": 0,
+   "width": 420,
+   "height": 1380,
+   "label": "Charter Night",
+   "color": "#8a4b1f"
+  },
+  {
+   "id": "43f7aaad97e0ab3a",
+   "type": "group",
+   "x": 2000,
+   "y": 0,
+   "width": 420,
+   "height": 300,
+   "label": "Scenes",
+   "color": "#8a4b1f"
+  },
+  {
+   "id": "0e7df9e231951fce",
+   "type": "group",
+   "x": 0,
+   "y": 1860,
+   "width": 1440,
+   "height": 980,
+   "label": "Locations",
+   "color": "#4f7a5a"
+  },
+  {
+   "id": "519147ebf77c7fc1",
+   "type": "group",
+   "x": 1520,
+   "y": 1860,
+   "width": 1440,
+   "height": 1160,
+   "label": "NPCs",
+   "color": "#3d6c99"
+  },
+  {
+   "id": "147d28416bc3413d",
+   "type": "group",
+   "x": 3040,
+   "y": 1860,
+   "width": 1440,
+   "height": 440,
+   "label": "Factions",
+   "color": "#5a4f99"
+  },
+  {
+   "id": "86ee8d30dfe9f651",
+   "type": "group",
+   "x": 0,
+   "y": 3140,
+   "width": 1440,
+   "height": 1520,
+   "label": "Clues",
+   "color": "#b89b2e"
+  },
+  {
+   "id": "f7d689ff066eca91",
+   "type": "group",
+   "x": 1520,
+   "y": 3140,
+   "width": 1440,
+   "height": 800,
+   "label": "Secrets",
+   "color": "#9b3b3b"
+  },
+  {
+   "id": "17e52472c4a624cd",
+   "type": "group",
+   "x": 3040,
+   "y": 3140,
+   "width": 1440,
+   "height": 440,
+   "label": "Hooks",
+   "color": "#2e8a8a"
+  },
+  {
+   "id": "6ceb788e4409a292",
+   "type": "group",
+   "x": 0,
+   "y": 4780,
+   "width": 1440,
+   "height": 440,
+   "label": "Levers",
+   "color": "#5d8a2e"
+  },
+  {
+   "id": "d36cca0f5c174540",
+   "type": "group",
+   "x": 1520,
+   "y": 4780,
+   "width": 1440,
+   "height": 440,
+   "label": "Items",
+   "color": "#7a6a52"
+  },
+  {
+   "id": "71be9536a9eb5ece",
+   "type": "group",
+   "x": 3040,
+   "y": 4780,
+   "width": 1100,
+   "height": 260,
+   "label": "Handouts",
+   "color": "#8a7a3d"
+  },
+  {
+   "id": "9b74e521f58947a3",
+   "type": "group",
+   "x": 4220,
+   "y": 4780,
+   "width": 420,
+   "height": 260,
+   "label": "Maps",
+   "color": "#4f6670"
+  },
+  {
+   "id": "50f964664f5b69cc",
+   "type": "group",
+   "x": 4720,
+   "y": 4780,
+   "width": 420,
+   "height": 260,
+   "label": "Rules",
+   "color": "#555555"
+  },
+  {
+   "id": "44fd5d5308008fa7",
+   "type": "group",
+   "x": 0,
+   "y": 5340,
+   "width": 1440,
+   "height": 620,
+   "label": "Checks",
+   "color": "#666666"
+  },
+  {
+   "id": "54446a529b943046",
+   "type": "group",
+   "x": 1520,
+   "y": 5340,
+   "width": 760,
+   "height": 260,
+   "label": "Statblocks",
+   "color": "#777777"
+  },
+  {
+   "id": "23d079e7f648a310",
+   "x": 60,
+   "y": 60,
+   "width": 300,
+   "height": 140,
+   "color": "#8a4b1f",
+   "type": "text",
+   "text": "**The eve of the market**\n\n*act*\n\nCarts in the square, wool and sheep; a caravan factor at the long table."
+  },
+  {
+   "id": "91489a54fd8988cf",
+   "x": 560,
+   "y": 60,
+   "width": 300,
+   "height": 140,
+   "color": "#8a4b1f",
+   "type": "text",
+   "text": "**The storm**\n\n*act*\n\nThe road patrol and a courier shelter from the storm; people stay late."
+  },
+  {
+   "id": "dac86092e51ab997",
+   "x": 1060,
+   "y": 60,
+   "width": 300,
+   "height": 140,
+   "color": "#8a4b1f",
+   "type": "text",
+   "text": "**The Lantern Fair**\n\n*act*\n\nLanterns in the yard; pilgrims and a minstrel; every regular comes."
+  },
+  {
+   "id": "eb925d602d942833",
+   "x": 1560,
+   "y": 60,
+   "width": 300,
+   "height": 140,
+   "color": "#8a4b1f",
+   "type": "text",
+   "text": "**Charter Night**\n\n*act*\n\nThe charter is read at midnight. The toll-house’s men are about."
+  },
+  {
+   "id": "111a846a6e950a92",
+   "x": 2060,
+   "y": 60,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Finale**\n\n*scene*"
+  },
+  {
+   "id": "0b030efb4aae62bf",
+   "x": 60,
+   "y": 240,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Opening: The eve of the market**\n\n*scene*\n\nCarts in the square, wool and sheep; a caravan factor at the long table."
+  },
+  {
+   "id": "64c2fc4d41899434",
+   "x": 560,
+   "y": 240,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Opening: The storm**\n\n*scene*\n\nThe road patrol and a courier shelter from the storm; people stay late."
+  },
+  {
+   "id": "90a698a0263230ae",
+   "x": 1060,
+   "y": 240,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Opening: The Lantern Fair**\n\n*scene*\n\nLanterns in the yard; pilgrims and a minstrel; every regular comes."
+  },
+  {
+   "id": "225a90e590dd3683",
+   "x": 1560,
+   "y": 240,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Opening: Charter Night**\n\n*scene*\n\nThe charter is read at midnight. The toll-house’s men are about."
+  },
+  {
+   "id": "19407481ea75dee8",
+   "x": 60,
+   "y": 420,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Caravan factor and Brannoc**\n\n*scene*\n\n“…a third more, after the charter…”"
+  },
+  {
+   "id": "afe71a696995b088",
+   "x": 560,
+   "y": 420,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Courier and Sefa**\n\n*scene*\n\n“…went down, never came back up…”"
+  },
+  {
+   "id": "2fc01957e79b8c13",
+   "x": 1060,
+   "y": 420,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Minstrel and Pell**\n\n*scene*\n\n“…count nine for the drowned…”"
+  },
+  {
+   "id": "03cc1dc686373b0a",
+   "x": 1560,
+   "y": 420,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The kitchen key**\n\n*scene*\n\nGreyroot and a witness, before the charter is read."
+  },
+  {
+   "id": "58a6690f04a34b7a",
+   "x": 60,
+   "y": 600,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Old wet stone**\n\n*scene*\n\nHer patron needs greyroot, and there is none in town."
+  },
+  {
+   "id": "e4ccadfe6b61e210",
+   "x": 560,
+   "y": 600,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Road warden and Young warden**\n\n*scene*\n\n“…turn them back, for the beast…”"
+  },
+  {
+   "id": "020212fe7c2b3df5",
+   "x": 1060,
+   "y": 600,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Elder pilgrim and Young pilgrim**\n\n*scene*\n\n“…lights on the drowned bridge…”"
+  },
+  {
+   "id": "746f3a9ef74ca949",
+   "x": 1560,
+   "y": 600,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Not in here**\n\n*scene*\n\nHe brings the lease on Charter Night, and the house’s men come with him."
+  },
+  {
+   "id": "91d8493274d19dc9",
+   "x": 60,
+   "y": 780,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Someone’s slate**\n\n*scene*\n\nHe brings the lease letter, and pays a family’s debt himself."
+  },
+  {
+   "id": "840503320f13b68e",
+   "x": 560,
+   "y": 780,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**A witness**\n\n*scene*\n\nThe widow wants someone to write down what she has to say."
+  },
+  {
+   "id": "849bcd4e2a352f56",
+   "x": 1060,
+   "y": 780,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The ninth, Aldous**\n\n*scene*\n\nGreyroot on the drowned arches, and the words of the widow’s fever."
+  },
+  {
+   "id": "0e6a4f1fb50d73a1",
+   "x": 1560,
+   "y": 780,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**First light**\n\n*scene*\n\nShe will walk the Low Road again, and asks who comes."
+  },
+  {
+   "id": "e02016cd07a09105",
+   "x": 60,
+   "y": 960,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The smooth face**\n\n*scene*\n\nShe reads the milestone’s distances, and the face that says nothing."
+  },
+  {
+   "id": "c2805de94ded7325",
+   "x": 560,
+   "y": 960,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Behind the binding**\n\n*scene*\n\nA page thirty years old: paid in full, for the ninth."
+  },
+  {
+   "id": "445b6e20ef2a1787",
+   "x": 1060,
+   "y": 960,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The hand that was paid**\n\n*scene*\n\nHe knows where the rest of the ledger is."
+  },
+  {
+   "id": "9acac16cf578dcfd",
+   "x": 1560,
+   "y": 960,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**A true copy**\n\n*scene*\n\nHe brings the Low Road on paper, and asks who will walk it."
+  },
+  {
+   "id": "166193e386e0e50d",
+   "x": 60,
+   "y": 1140,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**A crowded sheet**\n\n*scene*\n\nHe copies a survey, and the clerk wants a road left off."
+  },
+  {
+   "id": "f2ed200b74066e0c",
+   "x": 560,
+   "y": 1140,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**A line on a map**\n\n*scene*\n\nPell asks her about a road the stone doesn’t count."
+  },
+  {
+   "id": "49b26a669050baf1",
+   "x": 1060,
+   "y": 1140,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The second watch**\n\n*scene*\n\nWhat she saw at the ninth pier, the night before the bridge fell."
+  },
+  {
+   "id": "20d46d4ebf43066b",
+   "x": 1560,
+   "y": 1140,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**This end**\n\n*scene*\n\nShe is done waiting, and goes down the Low Road at dawn."
+  },
+  {
+   "id": "af9f2e29c766ad73",
+   "x": 60,
+   "y": 1320,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Two cups**\n\n*scene*\n\nShe waits in the Nook for someone who is late."
+  },
+  {
+   "id": "a83ba9cb8673f749",
+   "x": 560,
+   "y": 1320,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**A hook on every r**\n\n*scene*\n\nSefa reads her brother’s hand on Pell’s sheet."
+  },
+  {
+   "id": "44f013733962fc2a",
+   "x": 1060,
+   "y": 1320,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The margin**\n\n*scene*\n\nThe surveyor’s note: a ford, and a warning about the toll-house."
+  },
+  {
+   "id": "3c9e45db0b408d31",
+   "x": 560,
+   "y": 1500,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**The letter**\n\n*scene*\n\nHer brother’s last letter: the river road, and one family very poor."
+  },
+  {
+   "id": "925c6f09e8a1dd21",
+   "x": 1060,
+   "y": 1500,
+   "width": 300,
+   "height": 140,
+   "color": "#c07a2c",
+   "type": "text",
+   "text": "**Smoked tea**\n\n*scene*\n\nA cup for the empty seat, and where he meant to stop."
+  },
+  {
+   "id": "103262a8baf74f42",
+   "x": 60,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The coast towns**\n\n*location*\n\nTwo days down the Low Road, or many more by the toll bridge. Rename them to fit your world."
+  },
+  {
+   "id": "63ddafc1f7417835",
+   "x": 400,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the counter**\n\n*location*\n\nthree stools; the end stool (12) backs onto the Nook’s thin wall"
+  },
+  {
+   "id": "269ce0cf72f0b16d",
+   "x": 740,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The counting room**\n\n*location*\n\nThe toll-house’s counting room; a strongbox lies under its floor."
+  },
+  {
+   "id": "5f5d951f8a994f3e",
+   "x": 1080,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the Crooked Milestone**\n\n*location*"
+  },
+  {
+   "id": "a8d781050717079b",
+   "x": 1580,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Aldous Varrow**\n\n*npc*\n\nEdda’s husband, who built the toll bridge. Dead."
+  },
+  {
+   "id": "554f093565755797",
+   "x": 1920,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Ama Sorrel**\n\n*npc*\n\nherbalist, fifty-five, smells of camphor"
+  },
+  {
+   "id": "bd48b38e3ddf96af",
+   "x": 2260,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Brannoc Hale**\n\n*npc*\n\ncollects debts for the toll-house, forty-six, apologises to doors"
+  },
+  {
+   "id": "8d9a4b81ed2ab255",
+   "x": 2600,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Caravan factor**\n\n*npc*\n\nkeeps the accounts of a wool caravan, in town for the market"
+  },
+  {
+   "id": "dd884c15af385535",
+   "x": 3100,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The coast towns’ guild**\n\n*faction*\n\nThe towns that sent a surveyor up the river."
+  },
+  {
+   "id": "cf69f6c84166ea89",
+   "x": 3440,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The reed-cutters**\n\n*faction*\n\nGood people by the ninth arch."
+  },
+  {
+   "id": "233ee6b37e063384",
+   "x": 3780,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The reeve’s office**\n\n*faction*\n\nThe town’s officials."
+  },
+  {
+   "id": "0e7087c73bbe25e3",
+   "x": 4120,
+   "y": 1920,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The road wardens**\n\n*faction*\n\nThe road patrol, under orders sealed at the toll-house."
+  },
+  {
+   "id": "f194e91ef76fc72d",
+   "x": 60,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the gallery**\n\n*location*\n\na balcony over the long table: you hear the table below without being part of it"
+  },
+  {
+   "id": "145ab9b695d13147",
+   "x": 400,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the hearth bench**\n\n*location*\n\nwarm, by the milestone; seat 3 is at the long table’s end"
+  },
+  {
+   "id": "cde9d15221d20420",
+   "x": 740,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the long table**\n\n*location*\n\nsix places, three facing three; the gallery looks down on it"
+  },
+  {
+   "id": "7c78ced61eaaeace",
+   "x": 1080,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The Low Road**\n\n*location*\n\nThe old road down the river to the coast, closed since the Ninefold Bridge fell."
+  },
+  {
+   "id": "3034202edc878383",
+   "x": 1580,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Corin Varrow**\n\n*npc*"
+  },
+  {
+   "id": "7d8e9ad1f3f20306",
+   "x": 1920,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Courier**\n\n*npc*\n\na relay rider with a satchel of letters, caught by the storm"
+  },
+  {
+   "id": "586064cb4a5f8c75",
+   "x": 2260,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Drover**\n\n*npc*\n\nbrought forty sheep down the North Road for the market"
+  },
+  {
+   "id": "95e13ce32312c7b4",
+   "x": 2600,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Edda Varrow**\n\n*npc*"
+  },
+  {
+   "id": "52774ded3b906c1f",
+   "x": 3100,
+   "y": 2100,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The Varrows of the toll-house**\n\n*faction*\n\nThe family that keeps the toll, and the men it pays."
+  },
+  {
+   "id": "02cac8219de9f99a",
+   "x": 60,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The Low Road gate**\n\n*location*\n\nWhere the road wardens turn travellers back."
+  },
+  {
+   "id": "fa758b4522b120d8",
+   "x": 400,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The milestone**\n\n*location*\n\nThe old stone the inn is built around. Three faces give the distances to the North Road, the Salt Road and the Mill Road; the fourth is smooth."
+  },
+  {
+   "id": "754d16ea4421e4f5",
+   "x": 740,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The Ninefold Bridge**\n\n*location*\n\nThe old bridge downstream; most of its arches still stand in the river."
+  },
+  {
+   "id": "e109e74fc00faefb",
+   "x": 1080,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The ninth arch**\n\n*location*\n\nThe broken arch, by the ford."
+  },
+  {
+   "id": "042df73a47173df8",
+   "x": 1580,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Elder pilgrim**\n\n*npc*\n\nwalking to the spring at the river’s head, for the ninth year"
+  },
+  {
+   "id": "8b913bbfb0c26854",
+   "x": 1920,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Joss Merrow**\n\n*npc*\n\ncook and cellarman, says little"
+  },
+  {
+   "id": "40c2d85c9cc8e8f9",
+   "x": 2260,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Kit Ashby**\n\n*npc*\n\nfourteen, runs the plates and every errand"
+  },
+  {
+   "id": "1f7f61e193aae357",
+   "x": 2600,
+   "y": 2280,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Minstrel**\n\n*npc*\n\ncollects old songs from every town on the river"
+  },
+  {
+   "id": "ed72853a9b5cdc33",
+   "x": 60,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the Nook**\n\n*location*\n\na booth for two, quiet; heard only from inside, or from the counter’s end stool"
+  },
+  {
+   "id": "4bf5bdd12e52441b",
+   "x": 400,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The old ford station**\n\n*location*\n\nA way station on the Low Road, where they make smoked tea."
+  },
+  {
+   "id": "dda254d186543cba",
+   "x": 740,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The reed-cutters’ hut**\n\n*location*\n\nBy the ninth arch."
+  },
+  {
+   "id": "6d289f030081a7bc",
+   "x": 1080,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the Snug**\n\n*location*\n\na booth by the yard door, quiet and draughty"
+  },
+  {
+   "id": "ad475b2e09061b5b",
+   "x": 1580,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Oduya Fenn**\n\n*npc*\n\nretired caravan guard, sixty-one, counts everything"
+  },
+  {
+   "id": "fcdc233e25aedbdb",
+   "x": 1920,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Pell Quillan**\n\n*npc*\n\nscribe, thirty-four, ink to the knuckles"
+  },
+  {
+   "id": "7774f1223d0573c6",
+   "x": 2260,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Reeve Haskett**\n\n*npc*"
+  },
+  {
+   "id": "ceb3dd395af20082",
+   "x": 2600,
+   "y": 2460,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Road warden**\n\n*npc*\n\na sergeant of the road patrol, twenty years on the Toll Road"
+  },
+  {
+   "id": "3c4bb067012c4811",
+   "x": 60,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The toll bridge**\n\n*location*\n\nThe only bridge over the river within a day’s ride, as far as anyone in town will say."
+  },
+  {
+   "id": "1cd2724ba789c228",
+   "x": 400,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The toll-house**\n\n*location*\n\nThe Varrows’ house by the toll bridge, where the toll is kept."
+  },
+  {
+   "id": "53817682d2738e32",
+   "x": 740,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the yard**\n\n*location*\n\noutside, by the stable door: the mounting block and the trough; where pipes are smoked"
+  },
+  {
+   "id": "9c2e6858d39bfce4",
+   "x": 1080,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**Wendle Cross**\n\n*location*\n\nA market town at a crossroads on the river Wendle. Rename it to fit your world."
+  },
+  {
+   "id": "45b1360cf42ed148",
+   "x": 1580,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Sefa Ilun**\n\n*npc*\n\nglassmaker from the coast towns, twenty-eight, waiting for someone"
+  },
+  {
+   "id": "f996721fcfa9b0c8",
+   "x": 1920,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Teodor Ilun**\n\n*npc*"
+  },
+  {
+   "id": "9503919300a95fbb",
+   "x": 2260,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**The reeve’s clerk**\n\n*npc*\n\nWants one road left off Pell’s copy."
+  },
+  {
+   "id": "447693b7042efa64",
+   "x": 2600,
+   "y": 2640,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Tinker**\n\n*npc*\n\nmends pots and buckles, and knows every inn on three roads"
+  },
+  {
+   "id": "3455462a57173b48",
+   "x": 1580,
+   "y": 2820,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Two toll-house men**\n\n*npc*\n\nMen in grey coats, behind Brannoc on Charter Night."
+  },
+  {
+   "id": "951ea1ccf45aebb4",
+   "x": 1920,
+   "y": 2820,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Wenna Tarrow**\n\n*npc*\n\nwho keeps the Crooked Milestone"
+  },
+  {
+   "id": "8ef42311f2f911b0",
+   "x": 2260,
+   "y": 2820,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Young pilgrim**\n\n*npc*\n\non her first pilgrimage, with blisters"
+  },
+  {
+   "id": "404a77e5bf50502c",
+   "x": 2600,
+   "y": 2820,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Young warden**\n\n*npc*\n\nthree months in the patrol, asks too many questions"
+  },
+  {
+   "id": "5102171fda3b9e43",
+   "x": 60,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The beast in the river (Courier)**\n\n*clue*\n\nThere is talk of a beast in the drowned bridge that took a pedlar last spring."
+  },
+  {
+   "id": "ac451982f1966be2",
+   "x": 400,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The beast in the river (Road warden)**\n\n*clue*\n\nThe road wardens turn travellers back at the Low Road gate, “for the beast”, on orders sealed at the toll-house."
+  },
+  {
+   "id": "b6281af2f2fd5b08",
+   "x": 740,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The drowned arches (Ama)**\n\n*clue*\n\nGreyroot would ease Ama’s patron; it grows only on old wet stone, where water runs over it all year."
+  },
+  {
+   "id": "d39cf123fa18c08e",
+   "x": 1080,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The drowned arches (Caravan factor)**\n\n*clue*\n\nFrom the hill road you can see the old Ninefold Bridge: most of its arches still stand in the river."
+  },
+  {
+   "id": "dd94113eb68d784d",
+   "x": 1580,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Ama’s secret**\n\n*secret*\n\nShe has guessed what the widow wants to confess, and is afraid of what Corin will do."
+  },
+  {
+   "id": "88cd2762d136180f",
+   "x": 1920,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Brannoc’s secret**\n\n*secret*\n\nHe has the old ledger page in his coat and could open the strongbox with a borrowed key."
+  },
+  {
+   "id": "d676bf263b7eeff2",
+   "x": 2260,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Edda Varrow knew**\n\n*secret*\n\nThe widow has known for thirty years what her husband paid for. She is dying, and means to confess before the charter is renewed."
+  },
+  {
+   "id": "a95eb8de74702db1",
+   "x": 2600,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Oduya’s secret**\n\n*secret*\n\nShe saw the sabotage at nineteen and has told herself for thirty years that she misremembered."
+  },
+  {
+   "id": "5ce10c2f3d7c0abf",
+   "x": 3100,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**A true copy**\n\n*hook*\n\nPell has a true copy of the survey, with the ford, and wants it carried somewhere it will be believed."
+  },
+  {
+   "id": "d322f044c2269888",
+   "x": 3440,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**Down the Low Road**\n\n*hook*\n\nOduya will guide anyone who comes down the Low Road to the ninth arch, two days, from first light."
+  },
+  {
+   "id": "dc3a6eb6a5cb3d60",
+   "x": 3780,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**Find Teodor**\n\n*hook*\n\nSefa is going down the Low Road at dawn to find her brother, and will pay in coast silver for company."
+  },
+  {
+   "id": "106a753bd9066d6e",
+   "x": 4120,
+   "y": 3200,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**Greyroot and a witness**\n\n*hook*\n\nAma asks for greyroot from the drowned arches, and someone to witness and write down what Widow Varrow says."
+  },
+  {
+   "id": "2813b222e1b9a6a7",
+   "x": 60,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The drowned arches (Young pilgrim)**\n\n*clue*\n\nA pilgrim saw lanterns moving at night on the river, down where the old bridge is."
+  },
+  {
+   "id": "c8472a7de07a6c10",
+   "x": 400,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The inn’s lease (Wenna)**\n\n*clue*\n\nThe toll-house owns the ground the inn stands on; after Charter Night the rent doubles."
+  },
+  {
+   "id": "17881bb8b00c980a",
+   "x": 740,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The Low Road (Oduya)**\n\n*clue*\n\nOduya drove the last wagons over the Ninefold Bridge on the Low Road, the spring it fell."
+  },
+  {
+   "id": "94bc0bf82abf1501",
+   "x": 1080,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The Low Road (Pell)**\n\n*clue*\n\nPell’s survey sheet, four weeks old, marks the old Low Road along the river as passable, with a ford."
+  },
+  {
+   "id": "c18fad96e955a146",
+   "x": 1580,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Pell’s secret**\n\n*secret*\n\nHe is being paid to falsify the copy, and is too honest to do it well."
+  },
+  {
+   "id": "b64315c9ec36bc50",
+   "x": 1920,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Sefa’s secret**\n\n*secret*\n\nHer brother’s letter warned her off the toll-house; she has told no one in town who she is."
+  },
+  {
+   "id": "4df4c973dd5179ed",
+   "x": 2260,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**Teodor Ilun is alive**\n\n*secret*\n\nHurt on the road by Varrow riders four weeks ago, the surveyor lies with a broken leg in the reed-cutters’ hut by the ninth arch."
+  },
+  {
+   "id": "6765847f73765381",
+   "x": 2600,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The charter holds only while no other road crosses**\n\n*secret*\n\nThe toll charter holds “while no other road crosses the river within a day’s ride”. Proved passable before Charter Night, the Low Road ends the toll."
+  },
+  {
+   "id": "23e5c1b2fb388b99",
+   "x": 3100,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**Not in here**\n\n*hook*\n\nTwo toll-house men mean to take Brannoc into the yard on Charter Night."
+  },
+  {
+   "id": "613d139f434c712e",
+   "x": 3440,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**The strongbox**\n\n*hook*\n\nThe rest of the old ledger lies in the toll-house strongbox, under the counting-room floor."
+  },
+  {
+   "id": "aca559f4b30506bc",
+   "x": 3780,
+   "y": 3380,
+   "width": 300,
+   "height": 140,
+   "color": "#2e8a8a",
+   "type": "text",
+   "text": "**Whose ground?**\n\n*hook*\n\nWenna would like to know whose ground the inn stands on before she signs anything."
+  },
+  {
+   "id": "9637b270508567f8",
+   "x": 60,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The milestone (Kit)**\n\n*clue*\n\nJoss says a hundred years of rain wore the milestone’s fourth face smooth."
+  },
+  {
+   "id": "931ce7c2533d8327",
+   "x": 400,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The milestone (Wenna)**\n\n*clue*\n\nAunt Bet’s old tally of the roads counts five: the fifth is “Low Road, seven leagues, to the coast”."
+  },
+  {
+   "id": "9d272e90144d63b2",
+   "x": 740,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The ninth pier (Ama)**\n\n*clue*\n\nIn her fever the widow keeps saying: “the ninth pier, Aldous, the ninth.” Aldous was her husband, who built the toll."
+  },
+  {
+   "id": "1f79f04458217397",
+   "x": 1080,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The ninth pier (Brannoc)**\n\n*clue*\n\nBrannoc found an old toll-house page: “Spring of the flood. To the pier men, for the ninth: paid in full.”"
+  },
+  {
+   "id": "7d2d44de094543b5",
+   "x": 1580,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The fourth face was chiselled off**\n\n*secret*\n\nThe milestone’s fourth face did not wear smooth: it was cut away on Aldous Varrow’s orders, so the stone would stop counting the Low Road."
+  },
+  {
+   "id": "b1fd9e247959f757",
+   "x": 1920,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The inn’s ground was never sold**\n\n*secret*\n\nThe stone’s ground was never sold to the toll-house: if the charter falls, its claim on the inn’s ground falls with it."
+  },
+  {
+   "id": "3199065adf0830de",
+   "x": 2260,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The ledger names the pier men**\n\n*secret*\n\nThe strongbox under the counting-room floor holds the rest of that year’s ledger: the men, the sum and the date."
+  },
+  {
+   "id": "d634425fac4354a2",
+   "x": 2600,
+   "y": 3560,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The Low Road is passable**\n\n*secret*\n\nOn foot and by light cart at summer’s end, by the ford at the ninth arch: two days to the coast."
+  },
+  {
+   "id": "5a2ec2563efbb463",
+   "x": 60,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The ninth pier (Kit)**\n\n*clue*\n\nKit hums an old ferry song: “…nine for the drowned, and one for the stone, and one for the hand that was paid…”"
+  },
+  {
+   "id": "6e470e0b64bf5036",
+   "x": 400,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The ninth pier (Minstrel)**\n\n*clue*\n\nThe ferrymen’s song: “Count nine for the drowned, and one for the stone, and one for the hand that was paid”; its last verse came after the bridge fell."
+  },
+  {
+   "id": "666038748e965cff",
+   "x": 740,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The ninth pier (Oduya)**\n\n*clue*\n\nThe night before the bridge fell, Oduya saw men with picks and a shuttered lantern at its ninth pier."
+  },
+  {
+   "id": "d80eae7ebd86ed1d",
+   "x": 1080,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The old woman at the toll-house (Ama)**\n\n*clue*\n\nAma nurses an old woman at the toll-house who coughs all night; her grandson pays well and listens badly."
+  },
+  {
+   "id": "e043f74ea8b4d045",
+   "x": 1580,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The ninth pier was undermined**\n\n*secret*\n\nThirty years ago Aldous Varrow paid men to undermine the Ninefold Bridge’s ninth pier. The spring flood did the rest."
+  },
+  {
+   "id": "995e1d0f3375409f",
+   "x": 1920,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**The survey is to be falsified**\n\n*secret*\n\nThe reeve’s clerk is paid by the toll-house to have the Low Road left off the survey; the reeve looks away."
+  },
+  {
+   "id": "ed81d1e4d658d9cf",
+   "x": 2260,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**The undercurrent**\n\n*secret*"
+  },
+  {
+   "id": "36e80b33b3a5a7e4",
+   "x": 2600,
+   "y": 3740,
+   "width": 300,
+   "height": 140,
+   "color": "#9b3b3b",
+   "type": "text",
+   "text": "**There is no beast**\n\n*secret*\n\nThe toll-house started the story of the beast; the road wardens close the Low Road gate on its sealed orders."
+  },
+  {
+   "id": "633e3e93c614c505",
+   "x": 60,
+   "y": 3920,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The old woman at the toll-house (Ama)**\n\n*clue*\n\nWidow Varrow wants a witness before Charter Night: someone who can write down what she says, and isn’t family."
+  },
+  {
+   "id": "3510199b40dded01",
+   "x": 400,
+   "y": 3920,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The old woman at the toll-house (Young pilgrim)**\n\n*clue*\n\nThey say at the well that the toll-house widow is cursed, and screams about the river at night."
+  },
+  {
+   "id": "b98f22fd9eb37b2a",
+   "x": 740,
+   "y": 3920,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The reeve and the clerk (Pell)**\n\n*clue*\n\nThe reeve’s clerk wants one road left off Pell’s copy of the survey: “the sheet is too crowded”."
+  },
+  {
+   "id": "d9ba80c4188c9b59",
+   "x": 1080,
+   "y": 3920,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The reeve and the clerk (Road warden)**\n\n*clue*\n\nThe reeve dines at the toll-house every week."
+  },
+  {
+   "id": "3ea074f1cfb7a271",
+   "x": 60,
+   "y": 4100,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The survey (Pell)**\n\n*clue*\n\nIn the survey’s margin: “Ford by the ninth arch, knee-deep at summer’s end. Tell no one at the toll-house.”"
+  },
+  {
+   "id": "d30a486d80c45916",
+   "x": 400,
+   "y": 4100,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The survey (Pell)**\n\n*clue*\n\nPell is copying the roads survey for the reeve’s office, from the surveyor’s own sheets."
+  },
+  {
+   "id": "ad69718d6f9627ee",
+   "x": 740,
+   "y": 4100,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The survey (Sefa)**\n\n*clue*\n\nSefa’s brother Teodor Ilun drew the survey Pell is copying; he went down the river road to finish it and hasn’t come back."
+  },
+  {
+   "id": "c96ba4b4ccd2d020",
+   "x": 1080,
+   "y": 4100,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The surveyor (Courier)**\n\n*clue*\n\nAt the old ford station on the Low Road, the surveyor drank smoked tea, went down the river, and never came back up."
+  },
+  {
+   "id": "cbe78f02460415d4",
+   "x": 60,
+   "y": 4280,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The surveyor (Sefa)**\n\n*clue*\n\nTeodor’s last page: “reed-cutters by the ninth arch, good people, smoked tea.”"
+  },
+  {
+   "id": "61722979f3aad18c",
+   "x": 400,
+   "y": 4280,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The surveyor (Sefa)**\n\n*clue*\n\nTeodor’s letter: something on the river road will make the coast towns rich and one family very poor; avoid the toll-house."
+  },
+  {
+   "id": "cddbb7e9afecacb3",
+   "x": 740,
+   "y": 4280,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The surveyor (Sefa)**\n\n*clue*\n\nEvery evening Sefa orders two cups of hearth tea in the Nook and leaves one for someone who doesn’t come."
+  },
+  {
+   "id": "79071081bab655cf",
+   "x": 1080,
+   "y": 4280,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The toll (Brannoc)**\n\n*clue*\n\nBrannoc Hale collects debts for the Varrow toll-house, and doesn’t drink on the house’s time."
+  },
+  {
+   "id": "e5b99eeadc7425f9",
+   "x": 60,
+   "y": 4460,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The toll (Brannoc)**\n\n*clue*\n\nBrannoc pays some carters’ debts to the toll-house out of his own purse, and the house mustn’t know."
+  },
+  {
+   "id": "fed3f541b767fadb",
+   "x": 400,
+   "y": 4460,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The toll (Brannoc)**\n\n*clue*\n\nThe rest of that year’s toll-house ledger is in a strongbox under the counting-room floor; Corin Varrow has the key."
+  },
+  {
+   "id": "57c0b33951f796c3",
+   "x": 740,
+   "y": 4460,
+   "width": 300,
+   "height": 140,
+   "color": "#b89b2e",
+   "type": "text",
+   "text": "**The toll (Caravan factor)**\n\n*clue*\n\nAfter Charter Night the toll goes up by a third on every wagon: it’s in the new schedule."
+  },
+  {
+   "id": "cf751cd34d5deda8",
+   "x": 60,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**A room for the night**\n\n*lever*\n\nThe back room over the kitchen, warm, two beds: 5 sp a night; the common loft, 1 sp."
+  },
+  {
+   "id": "27fa772a041b0135",
+   "x": 400,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**A sergeant with doubts**\n\n*lever*\n\nThe road warden doesn’t believe in the beast; treated straight, she looks the other way at the Low Road gate once."
+  },
+  {
+   "id": "3865dadb078631d9",
+   "x": 740,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**Aunt Bet’s tally**\n\n*lever*\n\nWenna lends the old tally of the roads: proof in wood that the Low Road was counted, seven leagues."
+  },
+  {
+   "id": "5a0a8e44ffd55718",
+   "x": 1080,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**Carry a letter**\n\n*lever*\n\nWenna needs a letter carried to the coast towns’ guild, quietly: 3 sp and a meal."
+  },
+  {
+   "id": "b534a8b387080d5c",
+   "x": 1580,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Aunt Bet’s deed**\n\n*item*\n\nAn old deed in the inn’s attic."
+  },
+  {
+   "id": "e122e756ecd7a6f1",
+   "x": 1920,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**Aunt Bet’s tally**\n\n*item*\n\nAn old tally of the roads, in wood."
+  },
+  {
+   "id": "9a226c5ece9aabae",
+   "x": 2260,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**Greyroot**\n\n*item*\n\nA herb that grows only on old wet stone."
+  },
+  {
+   "id": "f04647b3bd413e9e",
+   "x": 2600,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**Pell’s copy of the survey**\n\n*item*\n\nThe roads survey, copied for the reeve’s office."
+  },
+  {
+   "id": "e01269eba224ed95",
+   "x": 3100,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#8a7a3d",
+   "type": "text",
+   "text": "**Credits**\n\n*handout*\n\nThe Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya) This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed un…"
+  },
+  {
+   "id": "4d5c77cda881b895",
+   "x": 3440,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#8a7a3d",
+   "type": "text",
+   "text": "**The board**\n\n*handout*\n\n- Small beer — thin and weak, for thirst: 2 cp\n- Ale — brown, brewed in the yard: 4 cp\n- Cider — from the orchards on the Mill Road: 4 cp\n- Mead — heather honey, a small cup: 1 sp\n- Apple must — pressed apples, no alcohol: 3 cp\n- Hearth tea — black and smoky, no alcohol: 2 cp\n…"
+  },
+  {
+   "id": "09061dbfddce330a",
+   "x": 3780,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#8a7a3d",
+   "type": "text",
+   "text": "**Where to sit**\n\n*handout*\n\n- the hearth bench (seats 1, 2, 3): warm, by the milestone; seat 3 is at the long table’s end\n- the long table (seats 4, 5, 6, 7, 8, 9): six places, three facing three; the gallery looks down on it\n- the counter (seats 10, 11, 12): three stools; the end stool (12) backs onto t…"
+  },
+  {
+   "id": "621c3f06b9df60d1",
+   "x": 4280,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#4f6670",
+   "type": "text",
+   "text": "**The Crooked Milestone: the floor plan**\n\n*map*"
+  },
+  {
+   "id": "9f5468b62c75dbe0",
+   "x": 4780,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#555555",
+   "type": "text",
+   "text": "**SRD 5.2.1**\n\n*ruleset*\n\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creative…"
+  },
+  {
+   "id": "644064dc0826528f",
+   "x": 60,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**Stabling**\n\n*lever*\n\nA dry stall and oats: 1 sp a night a horse. Kit will brush it for a copper."
+  },
+  {
+   "id": "ce3543b28e801f77",
+   "x": 400,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**Take it to the yard**\n\n*lever*\n\nTrouble inside goes out to the yard: Wenna will bar the door behind it and send Kit for the wardens."
+  },
+  {
+   "id": "888d0e42643e7d88",
+   "x": 740,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**The cellar door**\n\n*lever*\n\nJoss says something gnaws at the cellar’s old drain, and offers supper for a look."
+  },
+  {
+   "id": "5e48415d967548f9",
+   "x": 1080,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**The tinker knows every inn**\n\n*lever*\n\nFor a cider, the tinker names an inn on any road and who keeps it."
+  },
+  {
+   "id": "41f7fb946cef45c4",
+   "x": 1580,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**Teodor’s last letter**\n\n*item*\n\nSefa carries it."
+  },
+  {
+   "id": "8ee055ac2f7121fd",
+   "x": 1920,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**The lease letter**\n\n*item*\n\nThe toll-house’s letter about the inn’s lease, which Brannoc brings."
+  },
+  {
+   "id": "a1962b35e7bf0123",
+   "x": 2260,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**The old ledger page**\n\n*item*\n\nA toll-house page thirty years old."
+  },
+  {
+   "id": "e57bd040f19e58f2",
+   "x": 2600,
+   "y": 5020,
+   "width": 300,
+   "height": 140,
+   "color": "#7a6a52",
+   "type": "text",
+   "text": "**The strongbox ledger**\n\n*item*\n\nThe rest of that year’s toll-house ledger."
+  },
+  {
+   "id": "5a94bfa09c5ecc9e",
+   "x": 60,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Charisma (Intimidation), DC 15**\n\n*check*\n\nFaced down in front of the room, both men step back to the door, and wait for the yard."
+  },
+  {
+   "id": "990315029b9d47a7",
+   "x": 400,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Charisma (Persuasion), DC 13**\n\n*check*\n\nTalked to plainly, one of the grey men lets go of the chair: he owes Brannoc a slate."
+  },
+  {
+   "id": "5af2b87db6cb0478",
+   "x": 740,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Intelligence (History), DC 14**\n\n*check*\n\nThe year on the page is the spring the bridge fell; the hand matches Aldous Varrow’s on the toll charter."
+  },
+  {
+   "id": "c6f151691518dc57",
+   "x": 1080,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Intelligence (Investigation), DC 12**\n\n*check*\n\nFaint pencil on Pell’s copy, in another hand: the river road ruled through, “omit”."
+  },
+  {
+   "id": "d83069ef0d793ba6",
+   "x": 1580,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Guard**\n\n*statblock*"
+  },
+  {
+   "id": "8534e43e71a78576",
+   "x": 1920,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Tough**\n\n*statblock*"
+  },
+  {
+   "id": "14e396dab50acdff",
+   "x": 60,
+   "y": 5580,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Intelligence (Investigation), DC 13**\n\n*check*\n\nThe smooth face shows a chisel’s straight strokes under the soot: cut, not worn."
+  },
+  {
+   "id": "35f7855ddff74ecf",
+   "x": 400,
+   "y": 5580,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Wisdom (Insight), DC 10**\n\n*check*\n\nShe is waiting for family, and is afraid for him, not for herself."
+  },
+  {
+   "id": "a0eb510963170771",
+   "x": 740,
+   "y": 5580,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Wisdom (Insight), DC 12**\n\n*check*\n\nShe is not misremembering anything; she is afraid of that road, not of its distance."
+  },
+  {
+   "id": "6a567d170ae82c16",
+   "x": 1080,
+   "y": 5580,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Wisdom (Insight), DC 12**\n\n*check*\n\nThe sergeant doesn’t believe in the beast, and is ashamed of the orders."
+  },
+  {
+   "id": "3d2bb91dc11cd5e1",
+   "x": 60,
+   "y": 5760,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Wisdom (Medicine), DC 12**\n\n*check*\n\nA wasting cough: greyroot would ease it, not cure it. The patient has weeks."
+  },
+  {
+   "id": "738f5f2a28c95961",
+   "x": 400,
+   "y": 5760,
+   "width": 300,
+   "height": 140,
+   "color": "1",
+   "type": "text",
+   "text": "**[GM only]**\n\n**Wisdom (Perception), DC 13**\n\n*check*\n\nMud on the courier’s boots: the grey clay of the river bank, fresh. She came by the Low Road gate, not the toll."
+  }
+ ],
+ "edges": [
+  {
+   "id": "018342177b5ef235",
+   "fromNode": "990315029b9d47a7",
+   "fromSide": "top",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "0420133d9a9ceac1",
+   "fromNode": "554f093565755797",
+   "fromSide": "right",
+   "toNode": "106a753bd9066d6e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "048a02e5c9b874f6",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "left",
+   "toNode": "af9f2e29c766ad73",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "04f354231c94c78f",
+   "fromNode": "6e470e0b64bf5036",
+   "fromSide": "right",
+   "toNode": "e043f74ea8b4d045",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "0565030adc25691f",
+   "fromNode": "5a2ec2563efbb463",
+   "fromSide": "top",
+   "toNode": "445b6e20ef2a1787",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "05a3536c47076563",
+   "fromNode": "9637b270508567f8",
+   "fromSide": "right",
+   "toNode": "7d2d44de094543b5",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "05d71c85df324f6a",
+   "fromNode": "af9f2e29c766ad73",
+   "fromSide": "right",
+   "toNode": "3c9e45db0b408d31",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "0608cc16402e54e6",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "top",
+   "toNode": "2fc01957e79b8c13",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "0673b00aeb77e18f",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "bottom",
+   "toNode": "61722979f3aad18c",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "068a83445108b1f2",
+   "fromNode": "738f5f2a28c95961",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "06a063f88ddfa0dd",
+   "fromNode": "c6f151691518dc57",
+   "fromSide": "top",
+   "toNode": "44f013733962fc2a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "072da03c1ed00f78",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "e5b99eeadc7425f9",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "09eed266a04ddf77",
+   "fromNode": "e4ccadfe6b61e210",
+   "fromSide": "top",
+   "toNode": "dac86092e51ab997",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "0a32460c6ef51f09",
+   "fromNode": "ac451982f1966be2",
+   "fromSide": "right",
+   "toNode": "36e80b33b3a5a7e4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "0aa50b6324814ad8",
+   "fromNode": "dda254d186543cba",
+   "fromSide": "right",
+   "toNode": "e109e74fc00faefb",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "0b7c13ed2df8a3be",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "left",
+   "toNode": "3ea074f1cfb7a271",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "0c156011ccc624bc",
+   "fromNode": "a83ba9cb8673f749",
+   "fromSide": "right",
+   "toNode": "44f013733962fc2a",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "0c8c3e302dc69d12",
+   "fromNode": "58a6690f04a34b7a",
+   "fromSide": "bottom",
+   "toNode": "b6281af2f2fd5b08",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "0d3d4b350734193b",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "1f79f04458217397",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "0e314e86bee51de2",
+   "fromNode": "020212fe7c2b3df5",
+   "fromSide": "bottom",
+   "toNode": "2813b222e1b9a6a7",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "0e5a0fb5bf65027f",
+   "fromNode": "1f7f61e193aae357",
+   "fromSide": "left",
+   "toNode": "6e470e0b64bf5036",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "1149a1791b58fd7c",
+   "fromNode": "3d2bb91dc11cd5e1",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "1166c14e8881f67c",
+   "fromNode": "f2ed200b74066e0c",
+   "fromSide": "top",
+   "toNode": "dac86092e51ab997",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "129803a0528b6193",
+   "fromNode": "91d8493274d19dc9",
+   "fromSide": "right",
+   "toNode": "c2805de94ded7325",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "13d4e661c92bbf66",
+   "fromNode": "52774ded3b906c1f",
+   "fromSide": "right",
+   "toNode": "233ee6b37e063384",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "1511c7f274b30e65",
+   "fromNode": "931ce7c2533d8327",
+   "fromSide": "right",
+   "toNode": "6765847f73765381",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "159a8f7f959553a2",
+   "fromNode": "746f3a9ef74ca949",
+   "fromSide": "bottom",
+   "toNode": "23e5c1b2fb388b99",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "15fea2c2e0b34d64",
+   "fromNode": "840503320f13b68e",
+   "fromSide": "right",
+   "toNode": "849bcd4e2a352f56",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "16116641ed891b3a",
+   "fromNode": "3455462a57173b48",
+   "fromSide": "right",
+   "toNode": "52774ded3b906c1f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "16190f43cfa2540c",
+   "fromNode": "554f093565755797",
+   "fromSide": "left",
+   "toNode": "cde9d15221d20420",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "161c61346938bbf1",
+   "fromNode": "8ee055ac2f7121fd",
+   "fromSide": "top",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "16983408c972bb58",
+   "fromNode": "445b6e20ef2a1787",
+   "fromSide": "bottom",
+   "toNode": "5a2ec2563efbb463",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "17c860f24f615aa6",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "0b030efb4aae62bf",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "17ecc4df75c20086",
+   "fromNode": "1cd2724ba789c228",
+   "fromSide": "right",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "18a8dc16011478d8",
+   "fromNode": "41f7fb946cef45c4",
+   "fromSide": "top",
+   "toNode": "3c9e45db0b408d31",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "18b9fa823e568879",
+   "fromNode": "8d9a4b81ed2ab255",
+   "fromSide": "left",
+   "toNode": "d39cf123fa18c08e",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "1a47b6a53d9bfdb9",
+   "fromNode": "4df4c973dd5179ed",
+   "fromSide": "bottom",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "1b89c55a7f5e4dcf",
+   "fromNode": "e5b99eeadc7425f9",
+   "fromSide": "right",
+   "toNode": "88cd2762d136180f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "1e8cd50ce2a5df14",
+   "fromNode": "91d8493274d19dc9",
+   "fromSide": "top",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "1f12945e60069a01",
+   "fromNode": "02cac8219de9f99a",
+   "fromSide": "right",
+   "toNode": "7c78ced61eaaeace",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "2020da2dbf6cc72d",
+   "fromNode": "1f79f04458217397",
+   "fromSide": "top",
+   "toNode": "445b6e20ef2a1787",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "217cece9735f3491",
+   "fromNode": "166193e386e0e50d",
+   "fromSide": "bottom",
+   "toNode": "d30a486d80c45916",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "22004e57dba2b9df",
+   "fromNode": "23d079e7f648a310",
+   "fromSide": "bottom",
+   "toNode": "e01269eba224ed95",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hands out"
+  },
+  {
+   "id": "2211f1fcbac00d18",
+   "fromNode": "dc3a6eb6a5cb3d60",
+   "fromSide": "left",
+   "toNode": "f996721fcfa9b0c8",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "22487127f116ddf8",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "bottom",
+   "toNode": "cbe78f02460415d4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "231b87784974313a",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "left",
+   "toNode": "a83ba9cb8673f749",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "2342635a7a7c205a",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "top",
+   "toNode": "a83ba9cb8673f749",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "23457d05bf9435c5",
+   "fromNode": "6d289f030081a7bc",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "238c33936f602745",
+   "fromNode": "2fc01957e79b8c13",
+   "fromSide": "bottom",
+   "toNode": "6e470e0b64bf5036",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "23de205e8fda1eb8",
+   "fromNode": "6a567d170ae82c16",
+   "fromSide": "top",
+   "toNode": "36e80b33b3a5a7e4",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "23e129aa00efba2b",
+   "fromNode": "3d2bb91dc11cd5e1",
+   "fromSide": "top",
+   "toNode": "d676bf263b7eeff2",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "263a8e86c9554954",
+   "fromNode": "d30a486d80c45916",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "2852455f339f6bfe",
+   "fromNode": "ceb3dd395af20082",
+   "fromSide": "left",
+   "toNode": "e4ccadfe6b61e210",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "287ec966448c2e59",
+   "fromNode": "6765847f73765381",
+   "fromSide": "bottom",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "28b1e40a73f2f28d",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "top",
+   "toNode": "0e6a4f1fb50d73a1",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "291bcc2dd9144e8b",
+   "fromNode": "a83ba9cb8673f749",
+   "fromSide": "top",
+   "toNode": "dac86092e51ab997",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "296cc0c0dcf86d56",
+   "fromNode": "ceb3dd395af20082",
+   "fromSide": "bottom",
+   "toNode": "d83069ef0d793ba6",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "uses stats"
+  },
+  {
+   "id": "2ad72d7df9183471",
+   "fromNode": "2fc01957e79b8c13",
+   "fromSide": "right",
+   "toNode": "eb925d602d942833",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "2ae69cd1b7a7efce",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "bottom",
+   "toNode": "5a0a8e44ffd55718",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "2d05c2f60a584286",
+   "fromNode": "d9ba80c4188c9b59",
+   "fromSide": "top",
+   "toNode": "44f013733962fc2a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "2e2dccd4ede2e0d2",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "8ee055ac2f7121fd",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "has"
+  },
+  {
+   "id": "2e5b4bb37f56a178",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "left",
+   "toNode": "f2ed200b74066e0c",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "2f62a33f5a39bd39",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "left",
+   "toNode": "91d8493274d19dc9",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "2f781c3f7442df5f",
+   "fromNode": "58a6690f04a34b7a",
+   "fromSide": "bottom",
+   "toNode": "d80eae7ebd86ed1d",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "2fc240df7167a69e",
+   "fromNode": "554f093565755797",
+   "fromSide": "bottom",
+   "toNode": "b6281af2f2fd5b08",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "2fecdfb2c3cd6c9c",
+   "fromNode": "621c3f06b9df60d1",
+   "fromSide": "left",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "depicts"
+  },
+  {
+   "id": "31b2dc6bedaaa180",
+   "fromNode": "6d289f030081a7bc",
+   "fromSide": "left",
+   "toNode": "53817682d2738e32",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "3312923a3aa8006f",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "left",
+   "toNode": "145ab9b695d13147",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "35f1d7f96fcd5cc6",
+   "fromNode": "63ddafc1f7417835",
+   "fromSide": "bottom",
+   "toNode": "ed72853a9b5cdc33",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "3738dee0fc4f23f6",
+   "fromNode": "ceb3dd395af20082",
+   "fromSide": "right",
+   "toNode": "0e7087c73bbe25e3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "373d3c3c5eefb802",
+   "fromNode": "d322f044c2269888",
+   "fromSide": "left",
+   "toNode": "e109e74fc00faefb",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "37716e14037994f7",
+   "fromNode": "ed72853a9b5cdc33",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "37aefd35682a8e2c",
+   "fromNode": "554f093565755797",
+   "fromSide": "left",
+   "toNode": "840503320f13b68e",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "38d8266031e38105",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "90a698a0263230ae",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "39711e9a2d0536f1",
+   "fromNode": "cbe78f02460415d4",
+   "fromSide": "right",
+   "toNode": "4df4c973dd5179ed",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "39c96da2685336a6",
+   "fromNode": "64c2fc4d41899434",
+   "fromSide": "bottom",
+   "toNode": "5a2ec2563efbb463",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "39d67023929643c7",
+   "fromNode": "8d9a4b81ed2ab255",
+   "fromSide": "left",
+   "toNode": "19407481ea75dee8",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "39e3545f45c158f3",
+   "fromNode": "3d2bb91dc11cd5e1",
+   "fromSide": "top",
+   "toNode": "58a6690f04a34b7a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "3c56c073dd6671cd",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "58a6690f04a34b7a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "3debe3a5dfd0e63c",
+   "fromNode": "554f093565755797",
+   "fromSide": "bottom",
+   "toNode": "633e3e93c614c505",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "3ef4eb6c1620490e",
+   "fromNode": "14e396dab50acdff",
+   "fromSide": "top",
+   "toNode": "64c2fc4d41899434",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "40127671c64593c7",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "left",
+   "toNode": "c2805de94ded7325",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "41b066c2223772a0",
+   "fromNode": "afe71a696995b088",
+   "fromSide": "bottom",
+   "toNode": "5102171fda3b9e43",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "421ec126aa8c3278",
+   "fromNode": "f2ed200b74066e0c",
+   "fromSide": "bottom",
+   "toNode": "94bc0bf82abf1501",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "423dfab9970e306a",
+   "fromNode": "738f5f2a28c95961",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "42a63d179d047a37",
+   "fromNode": "9a226c5ece9aabae",
+   "fromSide": "top",
+   "toNode": "e109e74fc00faefb",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "444bdb4ebaff11e4",
+   "fromNode": "35f7855ddff74ecf",
+   "fromSide": "top",
+   "toNode": "af9f2e29c766ad73",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "44e1acf2abfbd4cc",
+   "fromNode": "8ef42311f2f911b0",
+   "fromSide": "left",
+   "toNode": "2813b222e1b9a6a7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "45190571fe024085",
+   "fromNode": "49b26a669050baf1",
+   "fromSide": "bottom",
+   "toNode": "94bc0bf82abf1501",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "479a972f17c2c180",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "left",
+   "toNode": "63ddafc1f7417835",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "4946bb77edd71c5e",
+   "fromNode": "3455462a57173b48",
+   "fromSide": "top",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "498cd016bd834d30",
+   "fromNode": "554f093565755797",
+   "fromSide": "top",
+   "toNode": "03cc1dc686373b0a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "4a32e60b3adb2362",
+   "fromNode": "7d8e9ad1f3f20306",
+   "fromSide": "bottom",
+   "toNode": "c96ba4b4ccd2d020",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "4b0c1bbf69352137",
+   "fromNode": "7d2d44de094543b5",
+   "fromSide": "right",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "4b8dfba59907a56d",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "right",
+   "toNode": "aca559f4b30506bc",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "4c327c62fd2df241",
+   "fromNode": "8b913bbfb0c26854",
+   "fromSide": "top",
+   "toNode": "225a90e590dd3683",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "4c70f605cb038bd0",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "bottom",
+   "toNode": "ce3543b28e801f77",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "4e3fd3631e38f1aa",
+   "fromNode": "a0eb510963170771",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "4e9c71aa2eab5992",
+   "fromNode": "91489a54fd8988cf",
+   "fromSide": "right",
+   "toNode": "dac86092e51ab997",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "4ea397fa29102e1e",
+   "fromNode": "c6f151691518dc57",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "4f75f783a370dc6a",
+   "fromNode": "106a753bd9066d6e",
+   "fromSide": "left",
+   "toNode": "9a226c5ece9aabae",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "50a86b0b8efcb506",
+   "fromNode": "49b26a669050baf1",
+   "fromSide": "bottom",
+   "toNode": "17881bb8b00c980a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "53040d691697f07c",
+   "fromNode": "8ef42311f2f911b0",
+   "fromSide": "left",
+   "toNode": "3510199b40dded01",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "5377266d910922fe",
+   "fromNode": "3510199b40dded01",
+   "fromSide": "right",
+   "toNode": "d676bf263b7eeff2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "537fd46a268d1443",
+   "fromNode": "afe71a696995b088",
+   "fromSide": "bottom",
+   "toNode": "c96ba4b4ccd2d020",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "53eae096ae5085d4",
+   "fromNode": "e4ccadfe6b61e210",
+   "fromSide": "bottom",
+   "toNode": "27fa772a041b0135",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "54c3ae1782d37bb1",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "right",
+   "toNode": "dd884c15af385535",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "54dc6e7240becc82",
+   "fromNode": "925c6f09e8a1dd21",
+   "fromSide": "bottom",
+   "toNode": "cddbb7e9afecacb3",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "54f1434233d388f1",
+   "fromNode": "849bcd4e2a352f56",
+   "fromSide": "right",
+   "toNode": "03cc1dc686373b0a",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "563f0d2de47b6064",
+   "fromNode": "5ce10c2f3d7c0abf",
+   "fromSide": "bottom",
+   "toNode": "f04647b3bd413e9e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "569bda1bed995e92",
+   "fromNode": "d634425fac4354a2",
+   "fromSide": "left",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "570e237d8b9e9c91",
+   "fromNode": "d39cf123fa18c08e",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "5730721902de5fe2",
+   "fromNode": "23d079e7f648a310",
+   "fromSide": "bottom",
+   "toNode": "4d5c77cda881b895",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hands out"
+  },
+  {
+   "id": "578443c499e49ffa",
+   "fromNode": "9acac16cf578dcfd",
+   "fromSide": "bottom",
+   "toNode": "6765847f73765381",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "57956d830c4f4ec0",
+   "fromNode": "c2805de94ded7325",
+   "fromSide": "top",
+   "toNode": "dac86092e51ab997",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "58e46660f0769925",
+   "fromNode": "8534e43e71a78576",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "59ca46a6ce634214",
+   "fromNode": "c6f151691518dc57",
+   "fromSide": "top",
+   "toNode": "995e1d0f3375409f",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "59dfe5a4ea333d27",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "5b148b8de71533ec",
+   "fromNode": "eb925d602d942833",
+   "fromSide": "right",
+   "toNode": "111a846a6e950a92",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "5bb63365723d06ce",
+   "fromNode": "8ee055ac2f7121fd",
+   "fromSide": "top",
+   "toNode": "91d8493274d19dc9",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "5c14e5d59d310f59",
+   "fromNode": "19407481ea75dee8",
+   "fromSide": "bottom",
+   "toNode": "d39cf123fa18c08e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "5e46308db3f40a7d",
+   "fromNode": "925c6f09e8a1dd21",
+   "fromSide": "right",
+   "toNode": "20d46d4ebf43066b",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "5f1aee24c70367e7",
+   "fromNode": "445b6e20ef2a1787",
+   "fromSide": "right",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "5f542e8dc5ba9b3e",
+   "fromNode": "447693b7042efa64",
+   "fromSide": "bottom",
+   "toNode": "5e48415d967548f9",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "6021da82e2ab6963",
+   "fromNode": "404a77e5bf50502c",
+   "fromSide": "right",
+   "toNode": "0e7087c73bbe25e3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "604e4c5b9b61acc6",
+   "fromNode": "e02016cd07a09105",
+   "fromSide": "top",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "6074a3fddf832d57",
+   "fromNode": "4bf5bdd12e52441b",
+   "fromSide": "right",
+   "toNode": "7c78ced61eaaeace",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "617f9f63eac73cfc",
+   "fromNode": "633e3e93c614c505",
+   "fromSide": "right",
+   "toNode": "dd94113eb68d784d",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "61d5190d4b890091",
+   "fromNode": "849bcd4e2a352f56",
+   "fromSide": "bottom",
+   "toNode": "d39cf123fa18c08e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "62d6513d7ebe3cbe",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "top",
+   "toNode": "f2ed200b74066e0c",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "6306a4584a8764ba",
+   "fromNode": "c96ba4b4ccd2d020",
+   "fromSide": "right",
+   "toNode": "4df4c973dd5179ed",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "6311c5563bfd64f7",
+   "fromNode": "166193e386e0e50d",
+   "fromSide": "top",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "63874f6db7cd253f",
+   "fromNode": "3ea074f1cfb7a271",
+   "fromSide": "right",
+   "toNode": "995e1d0f3375409f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "64e449d4266c9c14",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "right",
+   "toNode": "a95eb8de74702db1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "hides",
+   "color": "6"
+  },
+  {
+   "id": "6506af5846682dfd",
+   "fromNode": "44f013733962fc2a",
+   "fromSide": "bottom",
+   "toNode": "d9ba80c4188c9b59",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "65a06bf51a2ebac1",
+   "fromNode": "738f5f2a28c95961",
+   "fromSide": "top",
+   "toNode": "afe71a696995b088",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "65b145aee987c2be",
+   "fromNode": "c96ba4b4ccd2d020",
+   "fromSide": "top",
+   "toNode": "925c6f09e8a1dd21",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "65b9eabd1aa019eb",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "79071081bab655cf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "66bf5278c416acfe",
+   "fromNode": "5af2b87db6cb0478",
+   "fromSide": "top",
+   "toNode": "e043f74ea8b4d045",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "66fbb417fab32d5d",
+   "fromNode": "52774ded3b906c1f",
+   "fromSide": "left",
+   "toNode": "1cd2724ba789c228",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "675af56d5ff1028e",
+   "fromNode": "af9f2e29c766ad73",
+   "fromSide": "top",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "695d84efcfa84a50",
+   "fromNode": "dc3a6eb6a5cb3d60",
+   "fromSide": "left",
+   "toNode": "dda254d186543cba",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "696fdc1360d055bf",
+   "fromNode": "17881bb8b00c980a",
+   "fromSide": "top",
+   "toNode": "49b26a669050baf1",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "69fef78b8ce45e3d",
+   "fromNode": "5a94bfa09c5ecc9e",
+   "fromSide": "top",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "6aebd8a2249d235c",
+   "fromNode": "dac86092e51ab997",
+   "fromSide": "bottom",
+   "toNode": "3865dadb078631d9",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "6c139a17c9b492ed",
+   "fromNode": "5a2ec2563efbb463",
+   "fromSide": "right",
+   "toNode": "e043f74ea8b4d045",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "6c4768cd3874eafd",
+   "fromNode": "7774f1223d0573c6",
+   "fromSide": "right",
+   "toNode": "233ee6b37e063384",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "6c794acd6d400400",
+   "fromNode": "e4ccadfe6b61e210",
+   "fromSide": "bottom",
+   "toNode": "d9ba80c4188c9b59",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "6ca54eea8c84b8f2",
+   "fromNode": "e4ccadfe6b61e210",
+   "fromSide": "bottom",
+   "toNode": "ac451982f1966be2",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "6d9fb743595ce15e",
+   "fromNode": "404a77e5bf50502c",
+   "fromSide": "bottom",
+   "toNode": "d83069ef0d793ba6",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "uses stats"
+  },
+  {
+   "id": "6e362e0f1e4b4c43",
+   "fromNode": "1f79f04458217397",
+   "fromSide": "right",
+   "toNode": "88cd2762d136180f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "6f86268eeda1fc95",
+   "fromNode": "925c6f09e8a1dd21",
+   "fromSide": "bottom",
+   "toNode": "cbe78f02460415d4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "6fbff40821f59224",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "top",
+   "toNode": "44f013733962fc2a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "701d03619e1e6a72",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "fed3f541b767fadb",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "722c17eaf9981c07",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "925c6f09e8a1dd21",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "72874d7823250a10",
+   "fromNode": "cddbb7e9afecacb3",
+   "fromSide": "top",
+   "toNode": "925c6f09e8a1dd21",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "72dc267a8764ad5d",
+   "fromNode": "dac86092e51ab997",
+   "fromSide": "right",
+   "toNode": "eb925d602d942833",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "7314a7464325e0e8",
+   "fromNode": "f194e91ef76fc72d",
+   "fromSide": "right",
+   "toNode": "cde9d15221d20420",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "7429aa52009bf17e",
+   "fromNode": "6a567d170ae82c16",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "752eabcaf6179c1b",
+   "fromNode": "0b030efb4aae62bf",
+   "fromSide": "bottom",
+   "toNode": "c8472a7de07a6c10",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "7530b09f9a33380a",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "bottom",
+   "toNode": "ad69718d6f9627ee",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "75a6180ea7242cbd",
+   "fromNode": "020212fe7c2b3df5",
+   "fromSide": "bottom",
+   "toNode": "3510199b40dded01",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "7681a8ab39a0ab35",
+   "fromNode": "61722979f3aad18c",
+   "fromSide": "right",
+   "toNode": "4df4c973dd5179ed",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "76ecc9b8befa3b2c",
+   "fromNode": "7d8e9ad1f3f20306",
+   "fromSide": "top",
+   "toNode": "afe71a696995b088",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "78a7f1bafff46b6c",
+   "fromNode": "840503320f13b68e",
+   "fromSide": "top",
+   "toNode": "dac86092e51ab997",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "78feb76a5bf5acd5",
+   "fromNode": "f996721fcfa9b0c8",
+   "fromSide": "left",
+   "toNode": "dda254d186543cba",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "7a55b10ff5920b69",
+   "fromNode": "61722979f3aad18c",
+   "fromSide": "right",
+   "toNode": "b64315c9ec36bc50",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "7c29b5289b6d44a2",
+   "fromNode": "95e13ce32312c7b4",
+   "fromSide": "right",
+   "toNode": "52774ded3b906c1f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "7d18f517121020e2",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "left",
+   "toNode": "ed72853a9b5cdc33",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "7d1a6af2e873e7f1",
+   "fromNode": "a1962b35e7bf0123",
+   "fromSide": "top",
+   "toNode": "c2805de94ded7325",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "7e18324cb30f4e67",
+   "fromNode": "d9ba80c4188c9b59",
+   "fromSide": "right",
+   "toNode": "995e1d0f3375409f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "7e5034637abb54a3",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "bottom",
+   "toNode": "3865dadb078631d9",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "7f0568553d583b2f",
+   "fromNode": "49b26a669050baf1",
+   "fromSide": "right",
+   "toNode": "0e6a4f1fb50d73a1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "824219f97086a22c",
+   "fromNode": "1f79f04458217397",
+   "fromSide": "right",
+   "toNode": "3199065adf0830de",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "8262616ce930304f",
+   "fromNode": "554f093565755797",
+   "fromSide": "bottom",
+   "toNode": "dd94113eb68d784d",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hides",
+   "color": "6"
+  },
+  {
+   "id": "830e81eb97bfa7d3",
+   "fromNode": "5a94bfa09c5ecc9e",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "83188800f1f648b2",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "right",
+   "toNode": "dc3a6eb6a5cb3d60",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "8344c9c0662488b9",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "left",
+   "toNode": "e02016cd07a09105",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "840e9446e88858b0",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "bottom",
+   "toNode": "17881bb8b00c980a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "844ac2a831a976bc",
+   "fromNode": "445b6e20ef2a1787",
+   "fromSide": "bottom",
+   "toNode": "fed3f541b767fadb",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "84643bd43eb749f6",
+   "fromNode": "3455462a57173b48",
+   "fromSide": "bottom",
+   "toNode": "8534e43e71a78576",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "uses stats"
+  },
+  {
+   "id": "848be8ea75b5811c",
+   "fromNode": "e57bd040f19e58f2",
+   "fromSide": "top",
+   "toNode": "269ce0cf72f0b16d",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "850c5b4e549232d4",
+   "fromNode": "106a753bd9066d6e",
+   "fromSide": "left",
+   "toNode": "95e13ce32312c7b4",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "850d8a11c3d8a1c5",
+   "fromNode": "f194e91ef76fc72d",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "85a56589bd40fe06",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "top",
+   "toNode": "20d46d4ebf43066b",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "872c7ec54df1315e",
+   "fromNode": "3034202edc878383",
+   "fromSide": "right",
+   "toNode": "52774ded3b906c1f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "87f1915f62571059",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "left",
+   "toNode": "166193e386e0e50d",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "88003959659a2d54",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "bottom",
+   "toNode": "666038748e965cff",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "88782bd85c3e92d1",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "bottom",
+   "toNode": "f04647b3bd413e9e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "has"
+  },
+  {
+   "id": "88e0881fa1ae15ff",
+   "fromNode": "3c9e45db0b408d31",
+   "fromSide": "bottom",
+   "toNode": "61722979f3aad18c",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "8913f7761dba95e1",
+   "fromNode": "58a6690f04a34b7a",
+   "fromSide": "top",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "89760d796a5ba939",
+   "fromNode": "990315029b9d47a7",
+   "fromSide": "top",
+   "toNode": "3455462a57173b48",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "8b49310a5b74760d",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "top",
+   "toNode": "3c9e45db0b408d31",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "8b645b46fbe7143c",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "bottom",
+   "toNode": "644064dc0826528f",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "8b9c3b4ded395de8",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "88cd2762d136180f",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hides",
+   "color": "6"
+  },
+  {
+   "id": "8ba72c269ab3c803",
+   "fromNode": "fed3f541b767fadb",
+   "fromSide": "right",
+   "toNode": "3199065adf0830de",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "8bf0ac07479cb8f4",
+   "fromNode": "166193e386e0e50d",
+   "fromSide": "right",
+   "toNode": "a83ba9cb8673f749",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "8dbb1a5de51b9778",
+   "fromNode": "44f013733962fc2a",
+   "fromSide": "bottom",
+   "toNode": "3ea074f1cfb7a271",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "8e06e524b5ec66ff",
+   "fromNode": "9d272e90144d63b2",
+   "fromSide": "right",
+   "toNode": "e043f74ea8b4d045",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "8f9fdf0d16ccb095",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "bottom",
+   "toNode": "cf751cd34d5deda8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "900c3fa84a161b73",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "bottom",
+   "toNode": "cddbb7e9afecacb3",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "90ee62d5c1bec62d",
+   "fromNode": "f996721fcfa9b0c8",
+   "fromSide": "right",
+   "toNode": "dd884c15af385535",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "9105a6de9039dc8f",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "left",
+   "toNode": "e02016cd07a09105",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "917a9a758d31f513",
+   "fromNode": "f04647b3bd413e9e",
+   "fromSide": "top",
+   "toNode": "9acac16cf578dcfd",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "918d7d4d03bf9ebd",
+   "fromNode": "3034202edc878383",
+   "fromSide": "left",
+   "toNode": "1cd2724ba789c228",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "92092e05f114e326",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "left",
+   "toNode": "6d289f030081a7bc",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "92620fd5fafbc924",
+   "fromNode": "d39cf123fa18c08e",
+   "fromSide": "top",
+   "toNode": "849bcd4e2a352f56",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "92ef212072891e44",
+   "fromNode": "63ddafc1f7417835",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "939516c92e8753c0",
+   "fromNode": "e043f74ea8b4d045",
+   "fromSide": "right",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "93d96da04ac356f8",
+   "fromNode": "931ce7c2533d8327",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "94177516b1fea8aa",
+   "fromNode": "5af2b87db6cb0478",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "95aefdccdc739175",
+   "fromNode": "849bcd4e2a352f56",
+   "fromSide": "bottom",
+   "toNode": "b6281af2f2fd5b08",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "95d5d15aca002112",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "left",
+   "toNode": "19407481ea75dee8",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "960e8aa322bd3041",
+   "fromNode": "754d16ea4421e4f5",
+   "fromSide": "right",
+   "toNode": "7c78ced61eaaeace",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "96476774ba449e47",
+   "fromNode": "94bc0bf82abf1501",
+   "fromSide": "top",
+   "toNode": "49b26a669050baf1",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "9858464a607fa994",
+   "fromNode": "fa758b4522b120d8",
+   "fromSide": "top",
+   "toNode": "145ab9b695d13147",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "9871738765a60184",
+   "fromNode": "58a6690f04a34b7a",
+   "fromSide": "right",
+   "toNode": "840503320f13b68e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "98936e1612c40d09",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "c2805de94ded7325",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "98f4389091f123fc",
+   "fromNode": "ad69718d6f9627ee",
+   "fromSide": "right",
+   "toNode": "4df4c973dd5179ed",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "993cd44bc32d5419",
+   "fromNode": "9acac16cf578dcfd",
+   "fromSide": "bottom",
+   "toNode": "5ce10c2f3d7c0abf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "9945a60351af0aa1",
+   "fromNode": "b1fd9e247959f757",
+   "fromSide": "right",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "997dcd571669b379",
+   "fromNode": "8d9a4b81ed2ab255",
+   "fromSide": "bottom",
+   "toNode": "57c0b33951f796c3",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "9aae1f3e20ee02bc",
+   "fromNode": "990315029b9d47a7",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "9ac13cc1f05bdc31",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "top",
+   "toNode": "49b26a669050baf1",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "9b08e5f773ef8533",
+   "fromNode": "49b26a669050baf1",
+   "fromSide": "bottom",
+   "toNode": "666038748e965cff",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "9da04ef9275e4eba",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "top",
+   "toNode": "9acac16cf578dcfd",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "a02c611cf18cd6ef",
+   "fromNode": "cf69f6c84166ea89",
+   "fromSide": "left",
+   "toNode": "dda254d186543cba",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "a15c55f9780b0a17",
+   "fromNode": "19407481ea75dee8",
+   "fromSide": "bottom",
+   "toNode": "57c0b33951f796c3",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "a189d0f215f2e9fd",
+   "fromNode": "19407481ea75dee8",
+   "fromSide": "right",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "a302428109a7f1b7",
+   "fromNode": "8ef42311f2f911b0",
+   "fromSide": "top",
+   "toNode": "020212fe7c2b3df5",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "a3e79f39470c0da6",
+   "fromNode": "3ea074f1cfb7a271",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "a3fa38fd7800b80e",
+   "fromNode": "91d8493274d19dc9",
+   "fromSide": "bottom",
+   "toNode": "79071081bab655cf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "a528b1d8398f07e9",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "a1962b35e7bf0123",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "has"
+  },
+  {
+   "id": "a5db7d2e2b761e8e",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "225a90e590dd3683",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "a6d6f761de5c3d5f",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "right",
+   "toNode": "5ce10c2f3d7c0abf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "a71ee226302b71bc",
+   "fromNode": "aca559f4b30506bc",
+   "fromSide": "left",
+   "toNode": "b534a8b387080d5c",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "a7778ba68b1c61eb",
+   "fromNode": "40c2d85c9cc8e8f9",
+   "fromSide": "left",
+   "toNode": "9637b270508567f8",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "a8af2984c083d8cc",
+   "fromNode": "9503919300a95fbb",
+   "fromSide": "right",
+   "toNode": "233ee6b37e063384",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "a8b5e827b7bb9a05",
+   "fromNode": "d676bf263b7eeff2",
+   "fromSide": "bottom",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "aa091181a00dbea1",
+   "fromNode": "166193e386e0e50d",
+   "fromSide": "bottom",
+   "toNode": "b98f22fd9eb37b2a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "ab6209acaa6736cb",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "64c2fc4d41899434",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "aba28f1c75a54662",
+   "fromNode": "1f79f04458217397",
+   "fromSide": "right",
+   "toNode": "e043f74ea8b4d045",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "acaaf3c57854e465",
+   "fromNode": "269ce0cf72f0b16d",
+   "fromSide": "bottom",
+   "toNode": "1cd2724ba789c228",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "ada071bced8f96df",
+   "fromNode": "840503320f13b68e",
+   "fromSide": "bottom",
+   "toNode": "e5b99eeadc7425f9",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "ae1c15c36544a558",
+   "fromNode": "2813b222e1b9a6a7",
+   "fromSide": "right",
+   "toNode": "4df4c973dd5179ed",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "aee47842a8f4f750",
+   "fromNode": "03cc1dc686373b0a",
+   "fromSide": "bottom",
+   "toNode": "106a753bd9066d6e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "af223b7ae517b665",
+   "fromNode": "d80eae7ebd86ed1d",
+   "fromSide": "right",
+   "toNode": "d676bf263b7eeff2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "b19a307f510cd0a5",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "top",
+   "toNode": "746f3a9ef74ca949",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "b2baf20796eeb034",
+   "fromNode": "64c2fc4d41899434",
+   "fromSide": "bottom",
+   "toNode": "5a0a8e44ffd55718",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "b30b3e9143d6e25b",
+   "fromNode": "a8d781050717079b",
+   "fromSide": "right",
+   "toNode": "52774ded3b906c1f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "b3781dedabed1f16",
+   "fromNode": "7d8e9ad1f3f20306",
+   "fromSide": "left",
+   "toNode": "5102171fda3b9e43",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "b3a90b88e9a1b86b",
+   "fromNode": "d83069ef0d793ba6",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "b43ddda88742f352",
+   "fromNode": "0b030efb4aae62bf",
+   "fromSide": "bottom",
+   "toNode": "b1fd9e247959f757",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "b51034366d6de58d",
+   "fromNode": "e02016cd07a09105",
+   "fromSide": "bottom",
+   "toNode": "17881bb8b00c980a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "b59730fb43879bbd",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "91d8493274d19dc9",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "b676fb66242cfe8e",
+   "fromNode": "53817682d2738e32",
+   "fromSide": "right",
+   "toNode": "6d289f030081a7bc",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "b6c0db2706511877",
+   "fromNode": "5a94bfa09c5ecc9e",
+   "fromSide": "top",
+   "toNode": "3455462a57173b48",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
+   "id": "b7502cd2e61baa11",
+   "fromNode": "40c2d85c9cc8e8f9",
+   "fromSide": "left",
+   "toNode": "5a2ec2563efbb463",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "b85c931dbdbd81ac",
+   "fromNode": "79071081bab655cf",
+   "fromSide": "top",
+   "toNode": "88cd2762d136180f",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "b8cd40321276d730",
+   "fromNode": "a0eb510963170771",
+   "fromSide": "top",
+   "toNode": "e02016cd07a09105",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "ba9c0c47fcadae6e",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "left",
+   "toNode": "166193e386e0e50d",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "bb03583815403937",
+   "fromNode": "042df73a47173df8",
+   "fromSide": "top",
+   "toNode": "020212fe7c2b3df5",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "bb54ea08c158236b",
+   "fromNode": "445b6e20ef2a1787",
+   "fromSide": "bottom",
+   "toNode": "613d139f434c712e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "bc682f145a1dc00d",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "bottom",
+   "toNode": "b98f22fd9eb37b2a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "bc74324d6b799d9b",
+   "fromNode": "0e6a4f1fb50d73a1",
+   "fromSide": "bottom",
+   "toNode": "d322f044c2269888",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "bcc1c42853583037",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "bottom",
+   "toNode": "d30a486d80c45916",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "beb3ca9db9d521fd",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "right",
+   "toNode": "52774ded3b906c1f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "member of"
+  },
+  {
+   "id": "bf52ce703a30a634",
+   "fromNode": "20d46d4ebf43066b",
+   "fromSide": "right",
+   "toNode": "dc3a6eb6a5cb3d60",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "c02a47ad49af47ae",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "left",
+   "toNode": "c8472a7de07a6c10",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "c060985b8f1bb7cc",
+   "fromNode": "95e13ce32312c7b4",
+   "fromSide": "left",
+   "toNode": "1cd2724ba789c228",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "c0afcc330f1c8f83",
+   "fromNode": "53817682d2738e32",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "c2042db5eec79ecf",
+   "fromNode": "3199065adf0830de",
+   "fromSide": "bottom",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "c2c0e3ce2e587e03",
+   "fromNode": "cddbb7e9afecacb3",
+   "fromSide": "right",
+   "toNode": "b64315c9ec36bc50",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "c32c15d3e361d4b4",
+   "fromNode": "3c9e45db0b408d31",
+   "fromSide": "top",
+   "toNode": "dac86092e51ab997",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "c39c2de486351be2",
+   "fromNode": "1f7f61e193aae357",
+   "fromSide": "top",
+   "toNode": "2fc01957e79b8c13",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "c41bdb54b000d907",
+   "fromNode": "925c6f09e8a1dd21",
+   "fromSide": "bottom",
+   "toNode": "c96ba4b4ccd2d020",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "c492c8cb738f1b67",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "left",
+   "toNode": "445b6e20ef2a1787",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "c4af5895b3457451",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "top",
+   "toNode": "afe71a696995b088",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "c4d7474e679bb545",
+   "fromNode": "145ab9b695d13147",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "c4edba2971726fe5",
+   "fromNode": "17881bb8b00c980a",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "c5415b610f1f62a5",
+   "fromNode": "23d079e7f648a310",
+   "fromSide": "bottom",
+   "toNode": "09061dbfddce330a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hands out"
+  },
+  {
+   "id": "c58e75925a460618",
+   "fromNode": "44f013733962fc2a",
+   "fromSide": "bottom",
+   "toNode": "b98f22fd9eb37b2a",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "c74fe774270a5fc7",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "bottom",
+   "toNode": "e122e756ecd7a6f1",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "has"
+  },
+  {
+   "id": "c81187a4c4c564c2",
+   "fromNode": "666038748e965cff",
+   "fromSide": "right",
+   "toNode": "a95eb8de74702db1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "c88fa158f10b53dd",
+   "fromNode": "44f013733962fc2a",
+   "fromSide": "right",
+   "toNode": "9acac16cf578dcfd",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "c9e62251a8df5acf",
+   "fromNode": "14e396dab50acdff",
+   "fromSide": "top",
+   "toNode": "7d2d44de094543b5",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "caaac25af81c4996",
+   "fromNode": "b98f22fd9eb37b2a",
+   "fromSide": "top",
+   "toNode": "44f013733962fc2a",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "cabe2075e2422410",
+   "fromNode": "64c2fc4d41899434",
+   "fromSide": "bottom",
+   "toNode": "9637b270508567f8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "cc5a2680a3576614",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "bottom",
+   "toNode": "b64315c9ec36bc50",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hides",
+   "color": "6"
+  },
+  {
+   "id": "cd70b2283a480e82",
+   "fromNode": "3c9e45db0b408d31",
+   "fromSide": "right",
+   "toNode": "925c6f09e8a1dd21",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "cd7c77a2dbc16f17",
+   "fromNode": "c2805de94ded7325",
+   "fromSide": "right",
+   "toNode": "445b6e20ef2a1787",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "cd86188e1184bc1d",
+   "fromNode": "b534a8b387080d5c",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "cd8e78830740a7c8",
+   "fromNode": "c2805de94ded7325",
+   "fromSide": "bottom",
+   "toNode": "1f79f04458217397",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "cdf1f02a7fb3703e",
+   "fromNode": "f2ed200b74066e0c",
+   "fromSide": "right",
+   "toNode": "49b26a669050baf1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "ce237c349099dfef",
+   "fromNode": "a83ba9cb8673f749",
+   "fromSide": "bottom",
+   "toNode": "ad69718d6f9627ee",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "cf37bd4f6c2ee34a",
+   "fromNode": "5af2b87db6cb0478",
+   "fromSide": "top",
+   "toNode": "c2805de94ded7325",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "d0a5479dda5dde58",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "613d139f434c712e",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "d2d9a46ad86a2dad",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "bottom",
+   "toNode": "94bc0bf82abf1501",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "d4fc85aac715a352",
+   "fromNode": "8b913bbfb0c26854",
+   "fromSide": "bottom",
+   "toNode": "888d0e42643e7d88",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "d515b3dd670ae9d8",
+   "fromNode": "9d272e90144d63b2",
+   "fromSide": "right",
+   "toNode": "d676bf263b7eeff2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "d5c8ea749851f8d6",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "bottom",
+   "toNode": "41f7fb946cef45c4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "has"
+  },
+  {
+   "id": "d616ca260310f9f5",
+   "fromNode": "23e5c1b2fb388b99",
+   "fromSide": "left",
+   "toNode": "53817682d2738e32",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "d6f2d3b88dcb0ca0",
+   "fromNode": "404a77e5bf50502c",
+   "fromSide": "top",
+   "toNode": "e4ccadfe6b61e210",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "d779aa20b91c0095",
+   "fromNode": "40c2d85c9cc8e8f9",
+   "fromSide": "top",
+   "toNode": "90a698a0263230ae",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "d83ac5a032de9f56",
+   "fromNode": "e02016cd07a09105",
+   "fromSide": "right",
+   "toNode": "f2ed200b74066e0c",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "d8416ccab695da01",
+   "fromNode": "633e3e93c614c505",
+   "fromSide": "right",
+   "toNode": "d676bf263b7eeff2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "da257d3180a4f711",
+   "fromNode": "3c4bb067012c4811",
+   "fromSide": "right",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "da2d1389aa7f0d03",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "left",
+   "toNode": "af9f2e29c766ad73",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "da968b7bf0e1d556",
+   "fromNode": "840503320f13b68e",
+   "fromSide": "bottom",
+   "toNode": "633e3e93c614c505",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "daae1138df6c5ce2",
+   "fromNode": "b6281af2f2fd5b08",
+   "fromSide": "top",
+   "toNode": "849bcd4e2a352f56",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "dc841f53d9fe0458",
+   "fromNode": "cde9d15221d20420",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "dc9bd05a408263d1",
+   "fromNode": "35f7855ddff74ecf",
+   "fromSide": "top",
+   "toNode": "b64315c9ec36bc50",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "dce64a98b5b75521",
+   "fromNode": "7774f1223d0573c6",
+   "fromSide": "left",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "dcf168e58cf2c3bc",
+   "fromNode": "ad475b2e09061b5b",
+   "fromSide": "right",
+   "toNode": "d322f044c2269888",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "dead31c23df99ae1",
+   "fromNode": "554f093565755797",
+   "fromSide": "left",
+   "toNode": "58a6690f04a34b7a",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "e051545f7f7abf4c",
+   "fromNode": "64c2fc4d41899434",
+   "fromSide": "bottom",
+   "toNode": "7d2d44de094543b5",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "e0c52549dadc97de",
+   "fromNode": "445b6e20ef2a1787",
+   "fromSide": "bottom",
+   "toNode": "1f79f04458217397",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "requires",
+   "color": "2"
+  },
+  {
+   "id": "e15827776cd93668",
+   "fromNode": "35f7855ddff74ecf",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "e28ddb6fa52bbac8",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "left",
+   "toNode": "931ce7c2533d8327",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "e29feac59679b120",
+   "fromNode": "94bc0bf82abf1501",
+   "fromSide": "right",
+   "toNode": "d634425fac4354a2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "e388647683889a98",
+   "fromNode": "666038748e965cff",
+   "fromSide": "right",
+   "toNode": "e043f74ea8b4d045",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "e3bdc2cdd142d01b",
+   "fromNode": "613d139f434c712e",
+   "fromSide": "bottom",
+   "toNode": "e57bd040f19e58f2",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "e497695545ca9ff1",
+   "fromNode": "ceb3dd395af20082",
+   "fromSide": "left",
+   "toNode": "d9ba80c4188c9b59",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "e536444fb07741dd",
+   "fromNode": "6a567d170ae82c16",
+   "fromSide": "top",
+   "toNode": "e4ccadfe6b61e210",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "at"
+  },
+  {
+   "id": "e7ea4384d1c08db2",
+   "fromNode": "554f093565755797",
+   "fromSide": "top",
+   "toNode": "849bcd4e2a352f56",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "e89675eb4f36b4df",
+   "fromNode": "36e80b33b3a5a7e4",
+   "fromSide": "left",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "e8a9d4bf9385044b",
+   "fromNode": "14e396dab50acdff",
+   "fromSide": "right",
+   "toNode": "9f5468b62c75dbe0",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "in rules"
+  },
+  {
+   "id": "e8f574aeaf5b3e3e",
+   "fromNode": "af9f2e29c766ad73",
+   "fromSide": "bottom",
+   "toNode": "cddbb7e9afecacb3",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "e91f5a8ea0e2649e",
+   "fromNode": "b534a8b387080d5c",
+   "fromSide": "top",
+   "toNode": "b1fd9e247959f757",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "e9e862ba445ad7ca",
+   "fromNode": "ceb3dd395af20082",
+   "fromSide": "left",
+   "toNode": "ac451982f1966be2",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "ea20bc342231ee12",
+   "fromNode": "931ce7c2533d8327",
+   "fromSide": "right",
+   "toNode": "7d2d44de094543b5",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "eb5fc90490eb47d0",
+   "fromNode": "40c2d85c9cc8e8f9",
+   "fromSide": "top",
+   "toNode": "64c2fc4d41899434",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "ebe4b840fef15e1b",
+   "fromNode": "17881bb8b00c980a",
+   "fromSide": "right",
+   "toNode": "a95eb8de74702db1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "ecef22387e51f015",
+   "fromNode": "f04647b3bd413e9e",
+   "fromSide": "top",
+   "toNode": "166193e386e0e50d",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "ee02f0e472b61e36",
+   "fromNode": "e4ccadfe6b61e210",
+   "fromSide": "right",
+   "toNode": "eb925d602d942833",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "ee871aa13446b35c",
+   "fromNode": "554f093565755797",
+   "fromSide": "bottom",
+   "toNode": "9d272e90144d63b2",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "f03b7886ec13db88",
+   "fromNode": "5f5d951f8a994f3e",
+   "fromSide": "bottom",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "f13aeac531877930",
+   "fromNode": "b98f22fd9eb37b2a",
+   "fromSide": "right",
+   "toNode": "995e1d0f3375409f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "f3c13978d0a0aa03",
+   "fromNode": "ad69718d6f9627ee",
+   "fromSide": "right",
+   "toNode": "b64315c9ec36bc50",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "f493a266bfe5a1c8",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "top",
+   "toNode": "111a846a6e950a92",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "f53fdecdc847bc1f",
+   "fromNode": "e109e74fc00faefb",
+   "fromSide": "left",
+   "toNode": "754d16ea4421e4f5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "f67c9ec4a77b87a7",
+   "fromNode": "5102171fda3b9e43",
+   "fromSide": "right",
+   "toNode": "36e80b33b3a5a7e4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "f832eefef853bbdb",
+   "fromNode": "90a698a0263230ae",
+   "fromSide": "bottom",
+   "toNode": "931ce7c2533d8327",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "fa03735199b24fd4",
+   "fromNode": "a0eb510963170771",
+   "fromSide": "top",
+   "toNode": "a95eb8de74702db1",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "fa19deba2e83fb08",
+   "fromNode": "afe71a696995b088",
+   "fromSide": "right",
+   "toNode": "dac86092e51ab997",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "fae34ab7b478ef4b",
+   "fromNode": "554f093565755797",
+   "fromSide": "bottom",
+   "toNode": "d80eae7ebd86ed1d",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "knows"
+  },
+  {
+   "id": "fc45457bc5ddb454",
+   "fromNode": "23d079e7f648a310",
+   "fromSide": "right",
+   "toNode": "91489a54fd8988cf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "leads to",
+   "color": "4"
+  },
+  {
+   "id": "fcdf28802770a53a",
+   "fromNode": "ceb3dd395af20082",
+   "fromSide": "bottom",
+   "toNode": "27fa772a041b0135",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "fd204772cf3e0fc2",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "bottom",
+   "toNode": "23e5c1b2fb388b99",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "fdb6d51219a30910",
+   "fromNode": "fcdc233e25aedbdb",
+   "fromSide": "bottom",
+   "toNode": "c18fad96e955a146",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "hides",
+   "color": "6"
+  },
+  {
+   "id": "fde60c3fc2afbd74",
+   "fromNode": "40c2d85c9cc8e8f9",
+   "fromSide": "left",
+   "toNode": "0b030efb4aae62bf",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "fdfe32e739badb83",
+   "fromNode": "995e1d0f3375409f",
+   "fromSide": "right",
+   "toNode": "ed81d1e4d658d9cf",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "part of"
+  },
+  {
+   "id": "fe0c9b5debce0b44",
+   "fromNode": "c8472a7de07a6c10",
+   "fromSide": "right",
+   "toNode": "b1fd9e247959f757",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "fe0daef236e23bce",
+   "fromNode": "b98f22fd9eb37b2a",
+   "fromSide": "right",
+   "toNode": "c18fad96e955a146",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "points to",
+   "color": "1"
+  },
+  {
+   "id": "fe6ceda483c407c0",
+   "fromNode": "bd48b38e3ddf96af",
+   "fromSide": "left",
+   "toNode": "840503320f13b68e",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "appears in"
+  },
+  {
+   "id": "ff487a02f4a6f999",
+   "fromNode": "849bcd4e2a352f56",
+   "fromSide": "bottom",
+   "toNode": "9d272e90144d63b2",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "reveals",
+   "color": "3"
+  },
+  {
+   "id": "ff9aec220606449a",
+   "fromNode": "45b1360cf42ed148",
+   "fromSide": "top",
+   "toNode": "925c6f09e8a1dd21",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "appears in"
+  }
+ ]
+}

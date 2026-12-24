@@ -1,0 +1,650 @@
+{
+ "format": "ofm-adventure-players/1",
+ "adventure": {
+  "id": "crooked-milestone",
+  "title": "The Crooked Milestone",
+  "credits": [
+   "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya)",
+   "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+  ]
+ },
+ "lang": "en",
+ "seat": "s1",
+ "through": 14,
+ "nodes": [
+  {
+   "id": "evening-1",
+   "ref": "adv:crooked-milestone/evening-1",
+   "kind": "act",
+   "name": "The eve of the market",
+   "text": "Carts in the square, wool and sheep; a caravan factor at the long table.",
+   "data": {
+    "event": "market",
+    "n": 1,
+    "start": true,
+    "weather": "clear"
+   },
+   "state": "resolved"
+  },
+  {
+   "id": "keeper-1",
+   "ref": "adv:crooked-milestone/keeper-1",
+   "kind": "scene",
+   "name": "Opening: The eve of the market",
+   "text": "Carts in the square, wool and sheep; a caravan factor at the long table.",
+   "data": {
+    "files": [
+     "keeper-1"
+    ],
+    "opening": true
+   },
+   "state": "resolved"
+  },
+  {
+   "id": "oduya-1",
+   "ref": "adv:crooked-milestone/oduya-1",
+   "kind": "scene",
+   "name": "The smooth face",
+   "text": "She reads the milestone’s distances, and the face that says nothing.",
+   "data": {
+    "beat": 1,
+    "files": [
+     "oduya-1-door",
+     "oduya-1-served"
+    ],
+    "regular": "oduya",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "state": "resolved"
+  },
+  {
+   "id": "coast-towns",
+   "ref": "adv:crooked-milestone/coast-towns",
+   "kind": "location",
+   "name": "The coast towns",
+   "text": "Two days down the Low Road, or many more by the toll bridge. Rename them to fit your world.",
+   "state": "open"
+  },
+  {
+   "id": "area-counter",
+   "ref": "adv:crooked-milestone/area-counter",
+   "kind": "location",
+   "name": "the counter",
+   "text": "three stools; the end stool (12) backs onto the Nook’s thin wall",
+   "data": {
+    "seats": [
+     10,
+     11,
+     12
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "venue",
+   "ref": "adv:crooked-milestone/venue",
+   "kind": "location",
+   "name": "the Crooked Milestone",
+   "data": {
+    "seats": 20,
+    "sign": "Inn"
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-gallery",
+   "ref": "adv:crooked-milestone/area-gallery",
+   "kind": "location",
+   "name": "the gallery",
+   "text": "a balcony over the long table: you hear the table below without being part of it",
+   "data": {
+    "seats": [
+     17,
+     18
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-hearth",
+   "ref": "adv:crooked-milestone/area-hearth",
+   "kind": "location",
+   "name": "the hearth bench",
+   "text": "warm, by the milestone; seat 3 is at the long table’s end",
+   "data": {
+    "seats": [
+     1,
+     2,
+     3
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-table",
+   "ref": "adv:crooked-milestone/area-table",
+   "kind": "location",
+   "name": "the long table",
+   "text": "six places, three facing three; the gallery looks down on it",
+   "data": {
+    "seats": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "low-road",
+   "ref": "adv:crooked-milestone/low-road",
+   "kind": "location",
+   "name": "The Low Road",
+   "text": "The old road down the river to the coast, closed since the Ninefold Bridge fell.",
+   "state": "open"
+  },
+  {
+   "id": "low-road-gate",
+   "ref": "adv:crooked-milestone/low-road-gate",
+   "kind": "location",
+   "name": "The Low Road gate",
+   "text": "Where the road wardens turn travellers back.",
+   "state": "open"
+  },
+  {
+   "id": "milestone",
+   "ref": "adv:crooked-milestone/milestone",
+   "kind": "location",
+   "name": "The milestone",
+   "text": "The old stone the inn is built around. Three faces give the distances to the North Road, the Salt Road and the Mill Road; the fourth is smooth.",
+   "state": "seen"
+  },
+  {
+   "id": "ninefold-bridge",
+   "ref": "adv:crooked-milestone/ninefold-bridge",
+   "kind": "location",
+   "name": "The Ninefold Bridge",
+   "text": "The old bridge downstream; most of its arches still stand in the river.",
+   "state": "open"
+  },
+  {
+   "id": "area-nook",
+   "ref": "adv:crooked-milestone/area-nook",
+   "kind": "location",
+   "name": "the Nook",
+   "text": "a booth for two, quiet; heard only from inside, or from the counter’s end stool",
+   "data": {
+    "quiet": true,
+    "seats": [
+     13,
+     14
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-snug",
+   "ref": "adv:crooked-milestone/area-snug",
+   "kind": "location",
+   "name": "the Snug",
+   "text": "a booth by the yard door, quiet and draughty",
+   "data": {
+    "quiet": true,
+    "seats": [
+     15,
+     16
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "toll-bridge",
+   "ref": "adv:crooked-milestone/toll-bridge",
+   "kind": "location",
+   "name": "The toll bridge",
+   "text": "The only bridge over the river within a day’s ride, as far as anyone in town will say.",
+   "state": "open"
+  },
+  {
+   "id": "toll-house",
+   "ref": "adv:crooked-milestone/toll-house",
+   "kind": "location",
+   "name": "The toll-house",
+   "text": "The Varrows’ house by the toll bridge, where the toll is kept.",
+   "state": "open"
+  },
+  {
+   "id": "area-yard",
+   "ref": "adv:crooked-milestone/area-yard",
+   "kind": "location",
+   "name": "the yard",
+   "text": "outside, by the stable door: the mounting block and the trough; where pipes are smoked",
+   "data": {
+    "outside": true,
+    "seats": [
+     19,
+     20
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "wendle-cross",
+   "ref": "adv:crooked-milestone/wendle-cross",
+   "kind": "location",
+   "name": "Wendle Cross",
+   "text": "A market town at a crossroads on the river Wendle. Rename it to fit your world.",
+   "state": "open"
+  },
+  {
+   "id": "brannoc",
+   "ref": "adv:crooked-milestone/brannoc",
+   "kind": "npc",
+   "name": "Brannoc Hale",
+   "text": "collects debts for the toll-house, forty-six, apologises to doors",
+   "data": {
+    "cast": "regular",
+    "looks": "a very big man in a grey coat who apologises to the door frame",
+    "role": "collects debts for the toll-house, forty-six, apologises to doors",
+    "seat": 15
+   },
+   "state": "seen"
+  },
+  {
+   "id": "joss",
+   "ref": "adv:crooked-milestone/joss",
+   "kind": "npc",
+   "name": "Joss Merrow",
+   "text": "cook and cellarman, says little",
+   "data": {
+    "cast": "voice",
+    "role": "cook and cellarman, says little"
+   },
+   "state": "open"
+  },
+  {
+   "id": "kit",
+   "ref": "adv:crooked-milestone/kit",
+   "kind": "npc",
+   "name": "Kit Ashby",
+   "text": "fourteen, runs the plates and every errand",
+   "data": {
+    "cast": "voice",
+    "role": "fourteen, runs the plates and every errand"
+   },
+   "state": "seen"
+  },
+  {
+   "id": "oduya",
+   "ref": "adv:crooked-milestone/oduya",
+   "kind": "npc",
+   "name": "Oduya Fenn",
+   "text": "retired caravan guard, sixty-one, counts everything",
+   "data": {
+    "cast": "regular",
+    "looks": "a tall woman in a salt-white scarf, sixty or so, who counts her steps",
+    "role": "retired caravan guard, sixty-one, counts everything",
+    "seat": 1
+   },
+   "state": "seen"
+  },
+  {
+   "id": "wenna",
+   "ref": "adv:crooked-milestone/wenna",
+   "kind": "npc",
+   "name": "Wenna Tarrow",
+   "text": "who keeps the Crooked Milestone",
+   "data": {
+    "cast": "host",
+    "role": "who keeps the Crooked Milestone"
+   },
+   "state": "seen"
+  },
+  {
+   "id": "faction-reeve",
+   "ref": "adv:crooked-milestone/faction-reeve",
+   "kind": "faction",
+   "name": "The reeve’s office",
+   "text": "The town’s officials.",
+   "state": "open"
+  },
+  {
+   "id": "faction-wardens",
+   "ref": "adv:crooked-milestone/faction-wardens",
+   "kind": "faction",
+   "name": "The road wardens",
+   "text": "The road patrol, under orders sealed at the toll-house.",
+   "state": "open"
+  },
+  {
+   "id": "faction-varrows",
+   "ref": "adv:crooked-milestone/faction-varrows",
+   "kind": "faction",
+   "name": "The Varrows of the toll-house",
+   "text": "The family that keeps the toll, and the men it pays.",
+   "state": "open"
+  },
+  {
+   "id": "k_lease",
+   "ref": "adv:crooked-milestone/k_lease",
+   "kind": "clue",
+   "name": "The inn’s lease (Wenna)",
+   "text": "The toll-house owns the ground the inn stands on; after Charter Night the rent doubles.",
+   "data": {
+    "subject": "lease"
+   },
+   "state": "revealed"
+  },
+  {
+   "id": "o_lastcaravan",
+   "ref": "adv:crooked-milestone/o_lastcaravan",
+   "kind": "clue",
+   "name": "The Low Road (Oduya)",
+   "text": "Oduya drove the last wagons over the Ninefold Bridge on the Low Road, the spring it fell.",
+   "data": {
+    "subject": "lowroad"
+   },
+   "state": "revealed"
+  },
+  {
+   "id": "lever-room",
+   "ref": "adv:crooked-milestone/lever-room",
+   "kind": "lever",
+   "name": "A room for the night",
+   "text": "The back room over the kitchen, warm, two beds: 5 sp a night; the common loft, 1 sp.",
+   "data": {
+    "lever": "room",
+    "price": 50
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-stable",
+   "ref": "adv:crooked-milestone/lever-stable",
+   "kind": "lever",
+   "name": "Stabling",
+   "text": "A dry stall and oats: 1 sp a night a horse. Kit will brush it for a copper.",
+   "data": {
+    "lever": "room",
+    "price": 10
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-yard",
+   "ref": "adv:crooked-milestone/lever-yard",
+   "kind": "lever",
+   "name": "Take it to the yard",
+   "text": "Trouble inside goes out to the yard: Wenna will bar the door behind it and send Kit for the wardens.",
+   "data": {
+    "lever": "favour"
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-cellar",
+   "ref": "adv:crooked-milestone/lever-cellar",
+   "kind": "lever",
+   "name": "The cellar door",
+   "text": "Joss says something gnaws at the cellar’s old drain, and offers supper for a look.",
+   "data": {
+    "lever": "job"
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-tinker",
+   "ref": "adv:crooked-milestone/lever-tinker",
+   "kind": "lever",
+   "name": "The tinker knows every inn",
+   "text": "For a cider, the tinker names an inn on any road and who keeps it.",
+   "data": {
+    "lever": "contact"
+   },
+   "state": "open"
+  },
+  {
+   "id": "handout-credits",
+   "ref": "adv:crooked-milestone/handout-credits",
+   "kind": "handout",
+   "name": "Credits",
+   "text": "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya) This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+   "data": {
+    "to": "table"
+   },
+   "state": "revealed"
+  },
+  {
+   "id": "handout-board",
+   "ref": "adv:crooked-milestone/handout-board",
+   "kind": "handout",
+   "name": "The board",
+   "text": "- Small beer — thin and weak, for thirst: 2 cp\n- Ale — brown, brewed in the yard: 4 cp\n- Cider — from the orchards on the Mill Road: 4 cp\n- Mead — heather honey, a small cup: 1 sp\n- Apple must — pressed apples, no alcohol: 3 cp\n- Hearth tea — black and smoky, no alcohol: 2 cp\n- Mint and nettle infusion — green, a little bitter, no alcohol: 2 cp\n- Stew of the day — whatever the market sent, in the big pot: 8 cp\n- Bread and cheese — always in the house: 5 cp\n- Mutton and barley pie — a hand-sized pie, hot from the oven: 12 cp\n- Milestone loaf — the house dish: a round loaf baked around onions and cheese: 15 cp\n- Honey oatcakes — the last thing out of the oven: 4 cp",
+   "data": {
+    "to": "table"
+   },
+   "state": "open"
+  },
+  {
+   "id": "handout-places",
+   "ref": "adv:crooked-milestone/handout-places",
+   "kind": "handout",
+   "name": "Where to sit",
+   "text": "- the hearth bench (seats 1, 2, 3): warm, by the milestone; seat 3 is at the long table’s end\n- the long table (seats 4, 5, 6, 7, 8, 9): six places, three facing three; the gallery looks down on it\n- the counter (seats 10, 11, 12): three stools; the end stool (12) backs onto the Nook’s thin wall\n- the Nook (seats 13, 14): a booth for two, quiet; heard only from inside, or from the counter’s end stool\n- the Snug (seats 15, 16): a booth by the yard door, quiet and draughty\n- the gallery (seats 17, 18): a balcony over the long table: you hear the table below without being part of it\n- the yard (seats 19, 20): outside, by the stable door: the mounting block and the trough; where pipes are smoked",
+   "data": {
+    "to": "table"
+   },
+   "state": "open"
+  },
+  {
+   "id": "venue-plan",
+   "ref": "adv:crooked-milestone/venue-plan",
+   "kind": "map",
+   "name": "The Crooked Milestone: the floor plan",
+   "data": {
+    "files": [
+     "maps/venue-en.ofm-scene.json",
+     "maps/venue-it.ofm-scene.json"
+    ],
+    "format": "ofm-scene/1",
+    "size": [
+     18,
+     12
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "srd-5.2.1",
+   "ref": "adv:crooked-milestone/srd-5.2.1",
+   "kind": "ruleset",
+   "name": "SRD 5.2.1",
+   "text": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+   "state": "open"
+  }
+ ],
+ "edges": [
+  {
+   "from": "area-counter",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-gallery",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-hearth",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-nook",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-snug",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-table",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-yard",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "brannoc",
+   "type": "is_in",
+   "to": "area-snug"
+  },
+  {
+   "from": "brannoc",
+   "type": "member_of",
+   "to": "faction-varrows"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-board"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-credits"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-places"
+  },
+  {
+   "from": "faction-varrows",
+   "type": "is_in",
+   "to": "toll-house"
+  },
+  {
+   "from": "joss",
+   "type": "offers",
+   "to": "lever-cellar"
+  },
+  {
+   "from": "keeper-1",
+   "type": "part_of",
+   "to": "evening-1"
+  },
+  {
+   "from": "keeper-1",
+   "type": "reveals",
+   "to": "k_lease"
+  },
+  {
+   "from": "kit",
+   "type": "appears_in",
+   "to": "keeper-1"
+  },
+  {
+   "from": "low-road-gate",
+   "type": "is_in",
+   "to": "low-road"
+  },
+  {
+   "from": "milestone",
+   "type": "is_in",
+   "to": "area-hearth"
+  },
+  {
+   "from": "ninefold-bridge",
+   "type": "is_in",
+   "to": "low-road"
+  },
+  {
+   "from": "oduya",
+   "type": "appears_in",
+   "to": "oduya-1"
+  },
+  {
+   "from": "oduya",
+   "type": "is_in",
+   "to": "area-hearth"
+  },
+  {
+   "from": "oduya",
+   "type": "knows",
+   "to": "o_lastcaravan"
+  },
+  {
+   "from": "oduya-1",
+   "type": "part_of",
+   "to": "evening-1"
+  },
+  {
+   "from": "oduya-1",
+   "type": "reveals",
+   "to": "o_lastcaravan"
+  },
+  {
+   "from": "toll-bridge",
+   "type": "is_in",
+   "to": "wendle-cross"
+  },
+  {
+   "from": "toll-house",
+   "type": "is_in",
+   "to": "wendle-cross"
+  },
+  {
+   "from": "venue",
+   "type": "is_in",
+   "to": "wendle-cross"
+  },
+  {
+   "from": "venue-plan",
+   "type": "depicts",
+   "to": "venue"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "keeper-1"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "oduya-1"
+  },
+  {
+   "from": "wenna",
+   "type": "knows",
+   "to": "k_lease"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-room"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-stable"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-yard"
+  }
+ ]
+}

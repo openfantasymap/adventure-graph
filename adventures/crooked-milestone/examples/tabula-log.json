@@ -1,0 +1,32 @@
+{
+ "_about": "An invented first evening of The Crooked Milestone at a Tabula table, two seats (s1 Isra, s2 Pell Orrin), as the master's device holds it. Entries follow SPEC §5 with the two proposed additions of docs/TABULA.md: an envelope `refs` field and the `adventure.mark` message. Hashes and signatures are left out: the fold does not need them. Sealed handouts appear with their ciphertext elided; what the master's device decrypted is in opened.json.",
+ "entries": [
+  {"v": "tabula/0.1", "seq": 1, "id": "e1", "party": "p-wendle", "type": "party.sync", "mode": "commit", "from": {"role": "aotm"}, "to": ["*"], "at": {"real": "2026-12-24T19:00:00Z"},
+   "body": {"party": {"name": "Wendle Cross", "ruleset": "dnd-5.2", "model": "dnd-5.2"}, "master": "u-gm", "seats": [{"seat": "s1", "user": "u-1", "character": {"id": "c-1", "name": "Isra Kell"}}, {"seat": "s2", "user": "u-2", "character": {"id": "c-2", "name": "Pell Orrin"}}]}},
+  {"v": "tabula/0.1", "seq": 2, "id": "e2", "party": "p-wendle", "type": "adventure.attach", "mode": "commit", "from": {"role": "master"}, "to": ["table"], "at": {"real": "2026-12-24T19:01:00Z"},
+   "body": {"adventure": {"id": "crooked-milestone", "version": "1", "format": "ofm-adventure/1", "uri": "https://github.com/openfantasymap/adventure-graph/blob/main/adventures/crooked-milestone/adventure.json"}}},
+  {"v": "tabula/0.1", "seq": 3, "id": "e3", "party": "p-wendle", "type": "holding.attach", "mode": "commit", "from": {"role": "master"}, "to": ["master"], "at": {"real": "2026-12-24T19:02:00Z"},
+   "body": {"holding": {"id": "tavern-wendle1", "type": "tavern", "name": "The Crooked Milestone", "engine": "openizakaya/1", "package": {"id": "openizakaya-crooked-milestone", "version": "1.0.0"}, "owners": ["party"], "init": {"seed": "wendle-1", "params": {"module": "crooked-milestone", "version": "1", "party": [{"id": "s1", "name": "Isra Kell"}, {"id": "s2", "name": "Pell Orrin"}], "lang": "en"}}}}},
+  {"v": "tabula/0.1", "seq": 4, "id": "e4", "party": "p-wendle", "type": "handout.send", "mode": "commit", "from": {"role": "master"}, "to": ["table"], "at": {"real": "2026-12-24T19:02:30Z"}, "causes": ["e3"],
+   "refs": ["adv:crooked-milestone/handout-credits"], "body": {"title": "The Crooked Milestone — credits", "public": {"text": "The Crooked Milestone, by Marco Montanari, CC BY 4.0"}}},
+  {"v": "tabula/0.1", "seq": 5, "id": "e5", "party": "p-wendle", "type": "adventure.mark", "mode": "commit", "from": {"role": "master"}, "to": ["table"], "at": {"real": "2026-12-24T19:03:00Z"},
+   "body": {"refs": ["adv:crooked-milestone/evening-1", "adv:crooked-milestone/keeper-1"], "state": "seen", "current": true}},
+  {"v": "tabula/0.1", "seq": 6, "id": "e6", "party": "p-wendle", "type": "chat.message", "mode": "commit", "from": {"role": "master"}, "to": ["table"], "at": {"real": "2026-12-24T19:05:00Z"}, "causes": ["e3"],
+   "refs": ["adv:crooked-milestone/wenna", "adv:crooked-milestone/kit"], "body": {"text": "A letter from the toll-house, Kit. They own the ground we stand on."}},
+  {"v": "tabula/0.1", "seq": 7, "id": "e7", "party": "p-wendle", "type": "handout.send", "mode": "commit", "from": {"role": "master"}, "to": ["master", "seat:s1"], "at": {"real": "2026-12-24T19:20:00Z"}, "causes": ["e3"],
+   "body": {"title": "The Crooked Milestone", "sealed": {"alg": "ECDH-P256+HKDF-SHA256+A256GCM", "from": "k-gm", "iv": "…", "ct": "…", "keys": [], "commit": "…"}}},
+  {"v": "tabula/0.1", "seq": 8, "id": "e8", "party": "p-wendle", "type": "handout.send", "mode": "commit", "from": {"role": "master"}, "to": ["master", "seat:s2"], "at": {"real": "2026-12-24T19:31:00Z"}, "causes": ["e3"],
+   "body": {"title": "The Crooked Milestone", "sealed": {"alg": "ECDH-P256+HKDF-SHA256+A256GCM", "from": "k-gm", "iv": "…", "ct": "…", "keys": [], "commit": "…"}}},
+  {"v": "tabula/0.1", "seq": 9, "id": "e9", "party": "p-wendle", "type": "adventure.mark", "mode": "commit", "from": {"role": "master"}, "to": ["table"], "at": {"real": "2026-12-24T19:40:00Z"},
+   "body": {"refs": ["adv:crooked-milestone/oduya-1", "adv:crooked-milestone/oduya", "adv:crooked-milestone/brannoc"], "state": "seen"}},
+  {"v": "tabula/0.1", "seq": 10, "id": "e10", "party": "p-wendle", "type": "adventure.mark", "mode": "propose", "from": {"role": "player", "seat": "s1"}, "to": ["master", "seat:s1"], "at": {"real": "2026-12-24T19:45:00Z"},
+   "body": {"refs": ["adv:crooked-milestone/milestone"], "state": "seen", "seats": ["s1"]}},
+  {"v": "tabula/0.1", "seq": 11, "id": "e11", "party": "p-wendle", "type": "accept", "mode": "commit", "from": {"role": "master"}, "to": ["master", "seat:s1"], "at": {"real": "2026-12-24T19:45:30Z"}, "causes": ["e10"],
+   "body": {"ref": "e10"}},
+  {"v": "tabula/0.1", "seq": 12, "id": "e12", "party": "p-wendle", "type": "adventure.mark", "mode": "commit", "from": {"role": "master"}, "to": ["master"], "at": {"real": "2026-12-24T20:10:00Z"},
+   "body": {"refs": ["adv:crooked-milestone/secret-chiselled"], "state": "seen", "why": "Isra ran a thumb along the smooth face; not yet said aloud."}},
+  {"v": "tabula/0.1", "seq": 13, "id": "e13", "party": "p-wendle", "type": "adventure.mark", "mode": "commit", "from": {"role": "master"}, "to": ["table"], "at": {"real": "2026-12-24T22:55:00Z"},
+   "body": {"refs": ["adv:crooked-milestone/oduya-1", "adv:crooked-milestone/keeper-1", "adv:crooked-milestone/evening-1"], "state": "resolved", "current": false}},
+  {"redacted": true, "seq": 14, "id": "e14", "prev": "…", "hash": "…"}
+ ]
+}

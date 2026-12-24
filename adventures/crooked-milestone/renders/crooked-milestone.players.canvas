@@ -1,0 +1,571 @@
+{
+ "nodes": [
+  {
+   "id": "0e7df9e231951fce",
+   "type": "group",
+   "x": 0,
+   "y": 120,
+   "width": 1440,
+   "height": 800,
+   "label": "Locations",
+   "color": "#4f7a5a"
+  },
+  {
+   "id": "519147ebf77c7fc1",
+   "type": "group",
+   "x": 1520,
+   "y": 120,
+   "width": 1100,
+   "height": 260,
+   "label": "NPCs",
+   "color": "#3d6c99"
+  },
+  {
+   "id": "147d28416bc3413d",
+   "type": "group",
+   "x": 2700,
+   "y": 120,
+   "width": 1100,
+   "height": 260,
+   "label": "Factions",
+   "color": "#5a4f99"
+  },
+  {
+   "id": "6ceb788e4409a292",
+   "type": "group",
+   "x": 3880,
+   "y": 120,
+   "width": 1440,
+   "height": 440,
+   "label": "Levers",
+   "color": "#5d8a2e"
+  },
+  {
+   "id": "71be9536a9eb5ece",
+   "type": "group",
+   "x": 0,
+   "y": 1040,
+   "width": 1100,
+   "height": 260,
+   "label": "Handouts",
+   "color": "#8a7a3d"
+  },
+  {
+   "id": "9b74e521f58947a3",
+   "type": "group",
+   "x": 1180,
+   "y": 1040,
+   "width": 420,
+   "height": 260,
+   "label": "Maps",
+   "color": "#4f6670"
+  },
+  {
+   "id": "50f964664f5b69cc",
+   "type": "group",
+   "x": 1680,
+   "y": 1040,
+   "width": 420,
+   "height": 260,
+   "label": "Rules",
+   "color": "#555555"
+  },
+  {
+   "id": "103262a8baf74f42",
+   "x": 60,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The coast towns**\n\n*location*\n\nTwo days down the Low Road, or many more by the toll bridge. Rename them to fit your world."
+  },
+  {
+   "id": "63ddafc1f7417835",
+   "x": 400,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the counter**\n\n*location*\n\nthree stools; the end stool (12) backs onto the Nook’s thin wall"
+  },
+  {
+   "id": "5f5d951f8a994f3e",
+   "x": 740,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the Crooked Milestone**\n\n*location*"
+  },
+  {
+   "id": "f194e91ef76fc72d",
+   "x": 1080,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the gallery**\n\n*location*\n\na balcony over the long table: you hear the table below without being part of it"
+  },
+  {
+   "id": "8b913bbfb0c26854",
+   "x": 1580,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Joss Merrow**\n\n*npc*\n\ncook and cellarman, says little"
+  },
+  {
+   "id": "40c2d85c9cc8e8f9",
+   "x": 1920,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Kit Ashby**\n\n*npc*\n\nfourteen, runs the plates and every errand"
+  },
+  {
+   "id": "951ea1ccf45aebb4",
+   "x": 2260,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#3d6c99",
+   "type": "text",
+   "text": "**Wenna Tarrow**\n\n*npc*\n\nwho keeps the Crooked Milestone"
+  },
+  {
+   "id": "233ee6b37e063384",
+   "x": 2760,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The reeve’s office**\n\n*faction*\n\nThe town’s officials."
+  },
+  {
+   "id": "0e7087c73bbe25e3",
+   "x": 3100,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The road wardens**\n\n*faction*\n\nThe road patrol, under orders sealed at the toll-house."
+  },
+  {
+   "id": "52774ded3b906c1f",
+   "x": 3440,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5a4f99",
+   "type": "text",
+   "text": "**The Varrows of the toll-house**\n\n*faction*\n\nThe family that keeps the toll, and the men it pays."
+  },
+  {
+   "id": "cf751cd34d5deda8",
+   "x": 3940,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**A room for the night**\n\n*lever*\n\nThe back room over the kitchen, warm, two beds: 5 sp a night; the common loft, 1 sp."
+  },
+  {
+   "id": "644064dc0826528f",
+   "x": 4280,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**Stabling**\n\n*lever*\n\nA dry stall and oats: 1 sp a night a horse. Kit will brush it for a copper."
+  },
+  {
+   "id": "ce3543b28e801f77",
+   "x": 4620,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**Take it to the yard**\n\n*lever*\n\nTrouble inside goes out to the yard: Wenna will bar the door behind it and send Kit for the wardens."
+  },
+  {
+   "id": "888d0e42643e7d88",
+   "x": 4960,
+   "y": 180,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**The cellar door**\n\n*lever*\n\nJoss says something gnaws at the cellar’s old drain, and offers supper for a look."
+  },
+  {
+   "id": "145ab9b695d13147",
+   "x": 60,
+   "y": 360,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the hearth bench**\n\n*location*\n\nwarm, by the milestone; seat 3 is at the long table’s end"
+  },
+  {
+   "id": "cde9d15221d20420",
+   "x": 400,
+   "y": 360,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the long table**\n\n*location*\n\nsix places, three facing three; the gallery looks down on it"
+  },
+  {
+   "id": "7c78ced61eaaeace",
+   "x": 740,
+   "y": 360,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The Low Road**\n\n*location*\n\nThe old road down the river to the coast, closed since the Ninefold Bridge fell."
+  },
+  {
+   "id": "02cac8219de9f99a",
+   "x": 1080,
+   "y": 360,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The Low Road gate**\n\n*location*\n\nWhere the road wardens turn travellers back."
+  },
+  {
+   "id": "5e48415d967548f9",
+   "x": 3940,
+   "y": 360,
+   "width": 300,
+   "height": 140,
+   "color": "#5d8a2e",
+   "type": "text",
+   "text": "**The tinker knows every inn**\n\n*lever*\n\nFor a cider, the tinker names an inn on any road and who keeps it."
+  },
+  {
+   "id": "fa758b4522b120d8",
+   "x": 60,
+   "y": 540,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The milestone**\n\n*location*\n\nThe old stone the inn is built around. Three faces give the distances to the North Road, the Salt Road and the Mill Road; the fourth is smooth."
+  },
+  {
+   "id": "754d16ea4421e4f5",
+   "x": 400,
+   "y": 540,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The Ninefold Bridge**\n\n*location*\n\nThe old bridge downstream; most of its arches still stand in the river."
+  },
+  {
+   "id": "ed72853a9b5cdc33",
+   "x": 740,
+   "y": 540,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the Nook**\n\n*location*\n\na booth for two, quiet; heard only from inside, or from the counter’s end stool"
+  },
+  {
+   "id": "6d289f030081a7bc",
+   "x": 1080,
+   "y": 540,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the Snug**\n\n*location*\n\na booth by the yard door, quiet and draughty"
+  },
+  {
+   "id": "3c4bb067012c4811",
+   "x": 60,
+   "y": 720,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The toll bridge**\n\n*location*\n\nThe only bridge over the river within a day’s ride, as far as anyone in town will say."
+  },
+  {
+   "id": "1cd2724ba789c228",
+   "x": 400,
+   "y": 720,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**The toll-house**\n\n*location*\n\nThe Varrows’ house by the toll bridge, where the toll is kept."
+  },
+  {
+   "id": "53817682d2738e32",
+   "x": 740,
+   "y": 720,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**the yard**\n\n*location*\n\noutside, by the stable door: the mounting block and the trough; where pipes are smoked"
+  },
+  {
+   "id": "9c2e6858d39bfce4",
+   "x": 1080,
+   "y": 720,
+   "width": 300,
+   "height": 140,
+   "color": "#4f7a5a",
+   "type": "text",
+   "text": "**Wendle Cross**\n\n*location*\n\nA market town at a crossroads on the river Wendle. Rename it to fit your world."
+  },
+  {
+   "id": "e01269eba224ed95",
+   "x": 60,
+   "y": 1100,
+   "width": 300,
+   "height": 140,
+   "color": "#8a7a3d",
+   "type": "text",
+   "text": "**Credits**\n\n*handout*\n\nThe Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya) This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed un…"
+  },
+  {
+   "id": "4d5c77cda881b895",
+   "x": 400,
+   "y": 1100,
+   "width": 300,
+   "height": 140,
+   "color": "#8a7a3d",
+   "type": "text",
+   "text": "**The board**\n\n*handout*\n\n- Small beer — thin and weak, for thirst: 2 cp\n- Ale — brown, brewed in the yard: 4 cp\n- Cider — from the orchards on the Mill Road: 4 cp\n- Mead — heather honey, a small cup: 1 sp\n- Apple must — pressed apples, no alcohol: 3 cp\n- Hearth tea — black and smoky, no alcohol: 2 cp\n…"
+  },
+  {
+   "id": "09061dbfddce330a",
+   "x": 740,
+   "y": 1100,
+   "width": 300,
+   "height": 140,
+   "color": "#8a7a3d",
+   "type": "text",
+   "text": "**Where to sit**\n\n*handout*\n\n- the hearth bench (seats 1, 2, 3): warm, by the milestone; seat 3 is at the long table’s end\n- the long table (seats 4, 5, 6, 7, 8, 9): six places, three facing three; the gallery looks down on it\n- the counter (seats 10, 11, 12): three stools; the end stool (12) backs onto t…"
+  },
+  {
+   "id": "621c3f06b9df60d1",
+   "x": 1240,
+   "y": 1100,
+   "width": 300,
+   "height": 140,
+   "color": "#4f6670",
+   "type": "text",
+   "text": "**The Crooked Milestone: the floor plan**\n\n*map*"
+  },
+  {
+   "id": "9f5468b62c75dbe0",
+   "x": 1740,
+   "y": 1100,
+   "width": 300,
+   "height": 140,
+   "color": "#555555",
+   "type": "text",
+   "text": "**SRD 5.2.1**\n\n*ruleset*\n\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creative…"
+  }
+ ],
+ "edges": [
+  {
+   "id": "17ecc4df75c20086",
+   "fromNode": "1cd2724ba789c228",
+   "fromSide": "right",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "1f12945e60069a01",
+   "fromNode": "02cac8219de9f99a",
+   "fromSide": "left",
+   "toNode": "7c78ced61eaaeace",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "23457d05bf9435c5",
+   "fromNode": "6d289f030081a7bc",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "2fecdfb2c3cd6c9c",
+   "fromNode": "621c3f06b9df60d1",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "depicts"
+  },
+  {
+   "id": "37716e14037994f7",
+   "fromNode": "ed72853a9b5cdc33",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "4c70f605cb038bd0",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "right",
+   "toNode": "ce3543b28e801f77",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "66fbb417fab32d5d",
+   "fromNode": "52774ded3b906c1f",
+   "fromSide": "left",
+   "toNode": "1cd2724ba789c228",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "850d8a11c3d8a1c5",
+   "fromNode": "f194e91ef76fc72d",
+   "fromSide": "left",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "8b645b46fbe7143c",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "right",
+   "toNode": "644064dc0826528f",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "8f9fdf0d16ccb095",
+   "fromNode": "951ea1ccf45aebb4",
+   "fromSide": "right",
+   "toNode": "cf751cd34d5deda8",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "92ef212072891e44",
+   "fromNode": "63ddafc1f7417835",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "960e8aa322bd3041",
+   "fromNode": "754d16ea4421e4f5",
+   "fromSide": "right",
+   "toNode": "7c78ced61eaaeace",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "9858464a607fa994",
+   "fromNode": "fa758b4522b120d8",
+   "fromSide": "top",
+   "toNode": "145ab9b695d13147",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "c0afcc330f1c8f83",
+   "fromNode": "53817682d2738e32",
+   "fromSide": "top",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "c4d7474e679bb545",
+   "fromNode": "145ab9b695d13147",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "d4fc85aac715a352",
+   "fromNode": "8b913bbfb0c26854",
+   "fromSide": "right",
+   "toNode": "888d0e42643e7d88",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "offers",
+   "color": "5"
+  },
+  {
+   "id": "da257d3180a4f711",
+   "fromNode": "3c4bb067012c4811",
+   "fromSide": "right",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "dc841f53d9fe0458",
+   "fromNode": "cde9d15221d20420",
+   "fromSide": "right",
+   "toNode": "5f5d951f8a994f3e",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "is in"
+  },
+  {
+   "id": "f03b7886ec13db88",
+   "fromNode": "5f5d951f8a994f3e",
+   "fromSide": "bottom",
+   "toNode": "9c2e6858d39bfce4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "is in"
+  }
+ ]
+}

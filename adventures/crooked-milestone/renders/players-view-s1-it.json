@@ -1,0 +1,650 @@
+{
+ "format": "ofm-adventure-players/1",
+ "adventure": {
+  "id": "crooked-milestone",
+  "title": "Il Miliario Storto",
+  "credits": [
+   "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya)",
+   "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+  ]
+ },
+ "lang": "it",
+ "seat": "s1",
+ "through": 14,
+ "nodes": [
+  {
+   "id": "evening-1",
+   "ref": "adv:crooked-milestone/evening-1",
+   "kind": "act",
+   "name": "La vigilia del mercato",
+   "text": "Carri in piazza, lana e pecore; un agente di carovana al tavolo lungo.",
+   "data": {
+    "event": "market",
+    "n": 1,
+    "start": true,
+    "weather": "clear"
+   },
+   "state": "resolved"
+  },
+  {
+   "id": "keeper-1",
+   "ref": "adv:crooked-milestone/keeper-1",
+   "kind": "scene",
+   "name": "Apertura: La vigilia del mercato",
+   "text": "Carri in piazza, lana e pecore; un agente di carovana al tavolo lungo.",
+   "data": {
+    "files": [
+     "keeper-1"
+    ],
+    "opening": true
+   },
+   "state": "resolved"
+  },
+  {
+   "id": "oduya-1",
+   "ref": "adv:crooked-milestone/oduya-1",
+   "kind": "scene",
+   "name": "La faccia liscia",
+   "text": "Legge le distanze del miliario, e la faccia che non dice niente.",
+   "data": {
+    "beat": 1,
+    "files": [
+     "oduya-1-door",
+     "oduya-1-served"
+    ],
+    "regular": "oduya",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "state": "resolved"
+  },
+  {
+   "id": "coast-towns",
+   "ref": "adv:crooked-milestone/coast-towns",
+   "kind": "location",
+   "name": "I paesi della costa",
+   "text": "Due giorni giù per la Strada Bassa, o molti di più dal ponte del pedaggio. Rinominali come serve al tuo mondo.",
+   "state": "open"
+  },
+  {
+   "id": "area-counter",
+   "ref": "adv:crooked-milestone/area-counter",
+   "kind": "location",
+   "name": "il banco",
+   "text": "tre sgabelli; l’ultimo (12) ha le spalle contro la parete sottile del Nido",
+   "data": {
+    "seats": [
+     10,
+     11,
+     12
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "venue",
+   "ref": "adv:crooked-milestone/venue",
+   "kind": "location",
+   "name": "il Miliario Storto",
+   "data": {
+    "seats": 20,
+    "sign": "Inn"
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-gallery",
+   "ref": "adv:crooked-milestone/area-gallery",
+   "kind": "location",
+   "name": "la galleria",
+   "text": "un ballatoio sopra il tavolo lungo: senti il tavolo di sotto senza farne parte",
+   "data": {
+    "seats": [
+     17,
+     18
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-hearth",
+   "ref": "adv:crooked-milestone/area-hearth",
+   "kind": "location",
+   "name": "la panca del focolare",
+   "text": "calda, accanto al miliario; il posto 3 è in fondo al tavolo lungo",
+   "data": {
+    "seats": [
+     1,
+     2,
+     3
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-table",
+   "ref": "adv:crooked-milestone/area-table",
+   "kind": "location",
+   "name": "il tavolo lungo",
+   "text": "sei posti, tre di fronte a tre; la galleria ci guarda sopra",
+   "data": {
+    "seats": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "low-road",
+   "ref": "adv:crooked-milestone/low-road",
+   "kind": "location",
+   "name": "La Strada Bassa",
+   "text": "La vecchia strada lungo il fiume fino alla costa, chiusa da quando è caduto il Ponte dei Nove Archi.",
+   "state": "open"
+  },
+  {
+   "id": "low-road-gate",
+   "ref": "adv:crooked-milestone/low-road-gate",
+   "kind": "location",
+   "name": "La porta della Strada Bassa",
+   "text": "Dove le guardie della strada rimandano indietro i viaggiatori.",
+   "state": "open"
+  },
+  {
+   "id": "milestone",
+   "ref": "adv:crooked-milestone/milestone",
+   "kind": "location",
+   "name": "Il miliario",
+   "text": "La vecchia pietra attorno a cui è costruita la locanda. Tre facce danno le distanze per la Strada del Nord, la Strada del Sale e la Strada del Mulino; la quarta è liscia.",
+   "state": "seen"
+  },
+  {
+   "id": "ninefold-bridge",
+   "ref": "adv:crooked-milestone/ninefold-bridge",
+   "kind": "location",
+   "name": "Il Ponte dei Nove Archi",
+   "text": "Il vecchio ponte a valle; quasi tutti gli archi sono ancora in piedi nel fiume.",
+   "state": "open"
+  },
+  {
+   "id": "area-nook",
+   "ref": "adv:crooked-milestone/area-nook",
+   "kind": "location",
+   "name": "il Nido",
+   "text": "una nicchia per due, tranquilla; si sente solo da dentro, o dall’ultimo sgabello del banco",
+   "data": {
+    "quiet": true,
+    "seats": [
+     13,
+     14
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "area-snug",
+   "ref": "adv:crooked-milestone/area-snug",
+   "kind": "location",
+   "name": "il Cantuccio",
+   "text": "una nicchia vicino alla porta del cortile, tranquilla e piena di spifferi",
+   "data": {
+    "quiet": true,
+    "seats": [
+     15,
+     16
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "toll-bridge",
+   "ref": "adv:crooked-milestone/toll-bridge",
+   "kind": "location",
+   "name": "Il ponte del pedaggio",
+   "text": "L’unico ponte sul fiume entro un giorno di cavallo, a sentire chiunque in città.",
+   "state": "open"
+  },
+  {
+   "id": "toll-house",
+   "ref": "adv:crooked-milestone/toll-house",
+   "kind": "location",
+   "name": "Il casello",
+   "text": "La casa dei Varrow accanto al ponte del pedaggio, dove si tiene il pedaggio.",
+   "state": "open"
+  },
+  {
+   "id": "area-yard",
+   "ref": "adv:crooked-milestone/area-yard",
+   "kind": "location",
+   "name": "il cortile",
+   "text": "fuori, vicino alla stalla: il montatoio e l’abbeveratoio; dove si fuma la pipa",
+   "data": {
+    "outside": true,
+    "seats": [
+     19,
+     20
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "wendle-cross",
+   "ref": "adv:crooked-milestone/wendle-cross",
+   "kind": "location",
+   "name": "Wendle Cross",
+   "text": "Una città di mercato a un crocevia sul fiume Wendle. Rinominala come serve al tuo mondo.",
+   "state": "open"
+  },
+  {
+   "id": "brannoc",
+   "ref": "adv:crooked-milestone/brannoc",
+   "kind": "npc",
+   "name": "Brannoc Hale",
+   "text": "riscuote i debiti per il casello, quarantasei anni, chiede scusa alle porte",
+   "data": {
+    "cast": "regular",
+    "looks": "un omone col cappotto grigio che chiede scusa allo stipite",
+    "role": "riscuote i debiti per il casello, quarantasei anni, chiede scusa alle porte",
+    "seat": 15
+   },
+   "state": "seen"
+  },
+  {
+   "id": "joss",
+   "ref": "adv:crooked-milestone/joss",
+   "kind": "npc",
+   "name": "Joss Merrow",
+   "text": "cuoco e cantiniere, parla poco",
+   "data": {
+    "cast": "voice",
+    "role": "cuoco e cantiniere, parla poco"
+   },
+   "state": "open"
+  },
+  {
+   "id": "kit",
+   "ref": "adv:crooked-milestone/kit",
+   "kind": "npc",
+   "name": "Kit Ashby",
+   "text": "quattordici anni, porta i piatti e fa ogni commissione",
+   "data": {
+    "cast": "voice",
+    "role": "quattordici anni, porta i piatti e fa ogni commissione"
+   },
+   "state": "seen"
+  },
+  {
+   "id": "oduya",
+   "ref": "adv:crooked-milestone/oduya",
+   "kind": "npc",
+   "name": "Oduya Fenn",
+   "text": "guardia di carovana in pensione, sessantun anni, conta tutto",
+   "data": {
+    "cast": "regular",
+    "looks": "una donna alta con una sciarpa bianca di sale, sui sessanta, che conta i passi",
+    "role": "guardia di carovana in pensione, sessantun anni, conta tutto",
+    "seat": 1
+   },
+   "state": "seen"
+  },
+  {
+   "id": "wenna",
+   "ref": "adv:crooked-milestone/wenna",
+   "kind": "npc",
+   "name": "Wenna Tarrow",
+   "text": "che manda avanti il Miliario Storto",
+   "data": {
+    "cast": "host",
+    "role": "che manda avanti il Miliario Storto"
+   },
+   "state": "seen"
+  },
+  {
+   "id": "faction-reeve",
+   "ref": "adv:crooked-milestone/faction-reeve",
+   "kind": "faction",
+   "name": "L’ufficio del podestà",
+   "text": "I funzionari della città.",
+   "state": "open"
+  },
+  {
+   "id": "faction-wardens",
+   "ref": "adv:crooked-milestone/faction-wardens",
+   "kind": "faction",
+   "name": "Le guardie della strada",
+   "text": "La pattuglia della strada, con ordini sigillati al casello.",
+   "state": "open"
+  },
+  {
+   "id": "faction-varrows",
+   "ref": "adv:crooked-milestone/faction-varrows",
+   "kind": "faction",
+   "name": "I Varrow del casello",
+   "text": "La famiglia che tiene il pedaggio, e gli uomini che paga.",
+   "state": "open"
+  },
+  {
+   "id": "k_lease",
+   "ref": "adv:crooked-milestone/k_lease",
+   "kind": "clue",
+   "name": "L’affitto della locanda (Wenna)",
+   "text": "Il casello possiede il terreno della locanda; dopo la Notte della Carta l’affitto raddoppia.",
+   "data": {
+    "subject": "lease"
+   },
+   "state": "revealed"
+  },
+  {
+   "id": "o_lastcaravan",
+   "ref": "adv:crooked-milestone/o_lastcaravan",
+   "kind": "clue",
+   "name": "La Strada Bassa (Oduya)",
+   "text": "Oduya ha guidato gli ultimi carri sul Ponte dei Nove Archi, sulla Strada Bassa, la primavera che cadde.",
+   "data": {
+    "subject": "lowroad"
+   },
+   "state": "revealed"
+  },
+  {
+   "id": "lever-room",
+   "ref": "adv:crooked-milestone/lever-room",
+   "kind": "lever",
+   "name": "Una stanza per la notte",
+   "text": "La stanza sul retro sopra la cucina, calda, due letti: 5 ma a notte; il fienile comune, 1 ma.",
+   "data": {
+    "lever": "room",
+    "price": 50
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-stable",
+   "ref": "adv:crooked-milestone/lever-stable",
+   "kind": "lever",
+   "name": "Stalla",
+   "text": "Un box asciutto e avena: 1 ma a notte per cavallo. Kit lo striglia per un rame.",
+   "data": {
+    "lever": "room",
+    "price": 10
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-yard",
+   "ref": "adv:crooked-milestone/lever-yard",
+   "kind": "lever",
+   "name": "Fuori, in cortile",
+   "text": "I guai dentro vanno fuori in cortile: Wenna sbarra la porta dietro di loro e manda Kit a chiamare le guardie.",
+   "data": {
+    "lever": "favour"
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-cellar",
+   "ref": "adv:crooked-milestone/lever-cellar",
+   "kind": "lever",
+   "name": "La porta della cantina",
+   "text": "Joss dice che qualcosa rosicchia il vecchio scolo della cantina, e offre la cena in cambio di un’occhiata.",
+   "data": {
+    "lever": "job"
+   },
+   "state": "open"
+  },
+  {
+   "id": "lever-tinker",
+   "ref": "adv:crooked-milestone/lever-tinker",
+   "kind": "lever",
+   "name": "Lo stagnino conosce ogni locanda",
+   "text": "Per un sidro, lo stagnino ti dice una locanda su qualunque strada e chi la tiene.",
+   "data": {
+    "lever": "contact"
+   },
+   "state": "open"
+  },
+  {
+   "id": "handout-credits",
+   "ref": "adv:crooked-milestone/handout-credits",
+   "kind": "handout",
+   "name": "Crediti",
+   "text": "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya) This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+   "data": {
+    "to": "table"
+   },
+   "state": "revealed"
+  },
+  {
+   "id": "handout-board",
+   "ref": "adv:crooked-milestone/handout-board",
+   "kind": "handout",
+   "name": "La lavagna",
+   "text": "- Birra leggera — leggera e debole, per la sete: 2 cp\n- Birra — scura, fatta nel cortile: 4 cp\n- Sidro — dai frutteti della Strada del Mulino: 4 cp\n- Idromele — miele d’erica, una coppa piccola: 1 sp\n- Mosto di mele — mele spremute, senza alcol: 3 cp\n- Tè del focolare — nero e affumicato, senza alcol: 2 cp\n- Infuso di menta e ortica — verde, un po’ amaro, senza alcol: 2 cp\n- Stufato del giorno — quel che ha mandato il mercato, nella pentola grande: 8 cp\n- Pane e formaggio — c’è sempre: 5 cp\n- Torta di montone e orzo — una torta piccola, calda di forno: 12 cp\n- Pagnotta del Miliario — il piatto della casa: una pagnotta tonda cotta attorno a cipolle e formaggio: 15 cp\n- Focaccine d’avena al miele — l’ultima cosa che esce dal forno: 4 cp",
+   "data": {
+    "to": "table"
+   },
+   "state": "open"
+  },
+  {
+   "id": "handout-places",
+   "ref": "adv:crooked-milestone/handout-places",
+   "kind": "handout",
+   "name": "Dove sedersi",
+   "text": "- la panca del focolare (posti 1, 2, 3): calda, accanto al miliario; il posto 3 è in fondo al tavolo lungo\n- il tavolo lungo (posti 4, 5, 6, 7, 8, 9): sei posti, tre di fronte a tre; la galleria ci guarda sopra\n- il banco (posti 10, 11, 12): tre sgabelli; l’ultimo (12) ha le spalle contro la parete sottile del Nido\n- il Nido (posti 13, 14): una nicchia per due, tranquilla; si sente solo da dentro, o dall’ultimo sgabello del banco\n- il Cantuccio (posti 15, 16): una nicchia vicino alla porta del cortile, tranquilla e piena di spifferi\n- la galleria (posti 17, 18): un ballatoio sopra il tavolo lungo: senti il tavolo di sotto senza farne parte\n- il cortile (posti 19, 20): fuori, vicino alla stalla: il montatoio e l’abbeveratoio; dove si fuma la pipa",
+   "data": {
+    "to": "table"
+   },
+   "state": "open"
+  },
+  {
+   "id": "venue-plan",
+   "ref": "adv:crooked-milestone/venue-plan",
+   "kind": "map",
+   "name": "Il Miliario Storto: la pianta",
+   "data": {
+    "files": [
+     "maps/venue-en.ofm-scene.json",
+     "maps/venue-it.ofm-scene.json"
+    ],
+    "format": "ofm-scene/1",
+    "size": [
+     18,
+     12
+    ]
+   },
+   "state": "open"
+  },
+  {
+   "id": "srd-5.2.1",
+   "ref": "adv:crooked-milestone/srd-5.2.1",
+   "kind": "ruleset",
+   "name": "SRD 5.2.1",
+   "text": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+   "state": "open"
+  }
+ ],
+ "edges": [
+  {
+   "from": "area-counter",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-gallery",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-hearth",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-nook",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-snug",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-table",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "area-yard",
+   "type": "is_in",
+   "to": "venue"
+  },
+  {
+   "from": "brannoc",
+   "type": "is_in",
+   "to": "area-snug"
+  },
+  {
+   "from": "brannoc",
+   "type": "member_of",
+   "to": "faction-varrows"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-board"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-credits"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-places"
+  },
+  {
+   "from": "faction-varrows",
+   "type": "is_in",
+   "to": "toll-house"
+  },
+  {
+   "from": "joss",
+   "type": "offers",
+   "to": "lever-cellar"
+  },
+  {
+   "from": "keeper-1",
+   "type": "part_of",
+   "to": "evening-1"
+  },
+  {
+   "from": "keeper-1",
+   "type": "reveals",
+   "to": "k_lease"
+  },
+  {
+   "from": "kit",
+   "type": "appears_in",
+   "to": "keeper-1"
+  },
+  {
+   "from": "low-road-gate",
+   "type": "is_in",
+   "to": "low-road"
+  },
+  {
+   "from": "milestone",
+   "type": "is_in",
+   "to": "area-hearth"
+  },
+  {
+   "from": "ninefold-bridge",
+   "type": "is_in",
+   "to": "low-road"
+  },
+  {
+   "from": "oduya",
+   "type": "appears_in",
+   "to": "oduya-1"
+  },
+  {
+   "from": "oduya",
+   "type": "is_in",
+   "to": "area-hearth"
+  },
+  {
+   "from": "oduya",
+   "type": "knows",
+   "to": "o_lastcaravan"
+  },
+  {
+   "from": "oduya-1",
+   "type": "part_of",
+   "to": "evening-1"
+  },
+  {
+   "from": "oduya-1",
+   "type": "reveals",
+   "to": "o_lastcaravan"
+  },
+  {
+   "from": "toll-bridge",
+   "type": "is_in",
+   "to": "wendle-cross"
+  },
+  {
+   "from": "toll-house",
+   "type": "is_in",
+   "to": "wendle-cross"
+  },
+  {
+   "from": "venue",
+   "type": "is_in",
+   "to": "wendle-cross"
+  },
+  {
+   "from": "venue-plan",
+   "type": "depicts",
+   "to": "venue"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "keeper-1"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "oduya-1"
+  },
+  {
+   "from": "wenna",
+   "type": "knows",
+   "to": "k_lease"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-room"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-stable"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-yard"
+  }
+ ]
+}

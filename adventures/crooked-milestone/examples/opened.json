@@ -1,0 +1,5 @@
+{
+ "_about": "What the master's device decrypted from the two sealed tavern notes (integrations/openizakaya.md §2.4 of the Tabula repository), cut to what the fold reads: the seat and the notebook's note ids. e8 also carries refs inside the ciphertext, so the sequencer never learns which node it is about.",
+ "e7": {"text": "…", "tavern": {"v": 1, "holding": "tavern-wendle1", "cause": "e7", "pc": "s1", "lines": [], "you": {"pc": "s1", "name": "Isra Kell", "evening": 1, "seat": 3, "area": "hearth", "notes": [{"id": "k_lease", "subject": "lease", "text": "…"}, {"id": "o_lastcaravan", "subject": "lowroad", "text": "…"}]}}},
+ "e8": {"text": "…", "refs": ["adv:crooked-milestone/item-lease-letter"], "tavern": {"v": 1, "holding": "tavern-wendle1", "cause": "e8", "pc": "s2", "lines": [], "you": {"pc": "s2", "name": "Pell Orrin", "evening": 1, "seat": 5, "area": "table", "notes": [{"id": "f_toll_up", "subject": "toll", "text": "…"}, {"id": "f_arches", "subject": "arches", "text": "…"}]}}}
+}

@@ -1,0 +1,1429 @@
+{
+ "_about": "The design work the module only implies, merged by id over what adventure_graph.importers.openizakaya converts: the places, factions and things the notes and data/gm.json name; the undercurrent split into secrets; which clue points to which secret; where the hooks lead; who offers which lever; the SRD statblocks the rules hints name. Written from the module's own text (CC BY 4.0, The Crooked Milestone, by Marco Montanari); the Italian follows the module's.",
+ "adventure": {
+  "description": {
+   "en": "An inn built around an old milestone at a crossroads, in a market town of any fantasy world. Five regulars come in over four evenings, and every one of their stories runs over the same thing, which nobody in town says aloud.",
+   "it": "Una locanda costruita attorno a un vecchio miliario a un crocevia, in una città di mercato di qualunque mondo fantasy. Cinque clienti fissi vengono in quattro serate, e ognuna delle loro storie passa sopra la stessa cosa, che in città nessuno dice ad alta voce."
+  }
+ },
+ "nodes": [
+  {
+   "id": "wendle-cross",
+   "kind": "location",
+   "name": {
+    "en": "Wendle Cross",
+    "it": "Wendle Cross"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "A market town at a crossroads on the river Wendle. Rename it to fit your world.",
+    "it": "Una città di mercato a un crocevia sul fiume Wendle. Rinominala come serve al tuo mondo."
+   }
+  },
+  {
+   "id": "milestone",
+   "kind": "location",
+   "name": {
+    "en": "The milestone",
+    "it": "Il miliario"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The old stone the inn is built around. Three faces give the distances to the North Road, the Salt Road and the Mill Road; the fourth is smooth.",
+    "it": "La vecchia pietra attorno a cui è costruita la locanda. Tre facce danno le distanze per la Strada del Nord, la Strada del Sale e la Strada del Mulino; la quarta è liscia."
+   }
+  },
+  {
+   "id": "toll-house",
+   "kind": "location",
+   "name": {
+    "en": "The toll-house",
+    "it": "Il casello"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The Varrows’ house by the toll bridge, where the toll is kept.",
+    "it": "La casa dei Varrow accanto al ponte del pedaggio, dove si tiene il pedaggio."
+   }
+  },
+  {
+   "id": "counting-room",
+   "kind": "location",
+   "name": {
+    "en": "The counting room",
+    "it": "La sala dei conti"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The toll-house’s counting room; a strongbox lies under its floor.",
+    "it": "La sala dei conti del casello; sotto il pavimento c’è una cassaforte."
+   }
+  },
+  {
+   "id": "toll-bridge",
+   "kind": "location",
+   "name": {
+    "en": "The toll bridge",
+    "it": "Il ponte del pedaggio"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The only bridge over the river within a day’s ride, as far as anyone in town will say.",
+    "it": "L’unico ponte sul fiume entro un giorno di cavallo, a sentire chiunque in città."
+   }
+  },
+  {
+   "id": "low-road",
+   "kind": "location",
+   "name": {
+    "en": "The Low Road",
+    "it": "La Strada Bassa"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The old road down the river to the coast, closed since the Ninefold Bridge fell.",
+    "it": "La vecchia strada lungo il fiume fino alla costa, chiusa da quando è caduto il Ponte dei Nove Archi."
+   }
+  },
+  {
+   "id": "low-road-gate",
+   "kind": "location",
+   "name": {
+    "en": "The Low Road gate",
+    "it": "La porta della Strada Bassa"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "Where the road wardens turn travellers back.",
+    "it": "Dove le guardie della strada rimandano indietro i viaggiatori."
+   }
+  },
+  {
+   "id": "ninefold-bridge",
+   "kind": "location",
+   "name": {
+    "en": "The Ninefold Bridge",
+    "it": "Il Ponte dei Nove Archi"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The old bridge downstream; most of its arches still stand in the river.",
+    "it": "Il vecchio ponte a valle; quasi tutti gli archi sono ancora in piedi nel fiume."
+   }
+  },
+  {
+   "id": "ninth-arch",
+   "kind": "location",
+   "name": {
+    "en": "The ninth arch",
+    "it": "Il nono arco"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The broken arch, by the ford.",
+    "it": "L’arco rotto, accanto al guado."
+   }
+  },
+  {
+   "id": "ford-station",
+   "kind": "location",
+   "name": {
+    "en": "The old ford station",
+    "it": "La vecchia stazione del guado"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "A way station on the Low Road, where they make smoked tea.",
+    "it": "Una stazione di posta sulla Strada Bassa, dove fanno il tè affumicato."
+   }
+  },
+  {
+   "id": "reed-cutters-hut",
+   "kind": "location",
+   "name": {
+    "en": "The reed-cutters’ hut",
+    "it": "La capanna dei tagliatori di canne"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "By the ninth arch.",
+    "it": "Presso il nono arco."
+   }
+  },
+  {
+   "id": "coast-towns",
+   "kind": "location",
+   "name": {
+    "en": "The coast towns",
+    "it": "I paesi della costa"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "Two days down the Low Road, or many more by the toll bridge. Rename them to fit your world.",
+    "it": "Due giorni giù per la Strada Bassa, o molti di più dal ponte del pedaggio. Rinominali come serve al tuo mondo."
+   }
+  },
+  {
+   "id": "faction-varrows",
+   "kind": "faction",
+   "name": {
+    "en": "The Varrows of the toll-house",
+    "it": "I Varrow del casello"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The family that keeps the toll, and the men it pays.",
+    "it": "La famiglia che tiene il pedaggio, e gli uomini che paga."
+   }
+  },
+  {
+   "id": "faction-wardens",
+   "kind": "faction",
+   "name": {
+    "en": "The road wardens",
+    "it": "Le guardie della strada"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The road patrol, under orders sealed at the toll-house.",
+    "it": "La pattuglia della strada, con ordini sigillati al casello."
+   }
+  },
+  {
+   "id": "faction-coast",
+   "kind": "faction",
+   "name": {
+    "en": "The coast towns’ guild",
+    "it": "La gilda dei paesi della costa"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The towns that sent a surveyor up the river.",
+    "it": "I paesi che hanno mandato un rilevatore su per il fiume."
+   }
+  },
+  {
+   "id": "faction-reed-cutters",
+   "kind": "faction",
+   "name": {
+    "en": "The reed-cutters",
+    "it": "I tagliatori di canne"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Good people by the ninth arch.",
+    "it": "Brava gente presso il nono arco."
+   }
+  },
+  {
+   "id": "faction-reeve",
+   "kind": "faction",
+   "name": {
+    "en": "The reeve’s office",
+    "it": "L’ufficio del podestà"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "text": {
+    "en": "The town’s officials.",
+    "it": "I funzionari della città."
+   }
+  },
+  {
+   "id": "corin",
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "edda",
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "reeve",
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "teodor",
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "aldous",
+   "kind": "npc",
+   "name": {
+    "en": "Aldous Varrow",
+    "it": "Aldous Varrow"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Edda’s husband, who built the toll bridge. Dead.",
+    "it": "Il marito di Edda, che costruì il ponte del pedaggio. Morto."
+   },
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "He paid men to undermine the ninth pier, won the toll charter and had the milestone’s fourth face chiselled off.",
+     "it": "Pagò degli uomini per scalzare il nono pilone, ottenne la carta del pedaggio e fece scalpellare la quarta faccia del miliario."
+    }
+   }
+  },
+  {
+   "id": "clerk",
+   "kind": "npc",
+   "name": {
+    "en": "The reeve’s clerk",
+    "it": "Il cancelliere del podestà"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Wants one road left off Pell’s copy.",
+    "it": "Vuole una strada fuori dalla copia di Pell."
+   },
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "Paid by Corin Varrow.",
+     "it": "Pagato da Corin Varrow."
+    }
+   }
+  },
+  {
+   "id": "grey-men",
+   "kind": "npc",
+   "name": {
+    "en": "Two toll-house men",
+    "it": "Due uomini del casello"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Men in grey coats, behind Brannoc on Charter Night.",
+    "it": "Uomini col cappotto grigio, dietro Brannoc la Notte della Carta."
+   },
+   "gm": {
+    "about": {
+     "en": "They mean to take Brannoc into the yard. One of them owes Brannoc a slate.",
+     "it": "Vogliono portare Brannoc in cortile. Uno dei due deve un conto a Brannoc."
+    }
+   }
+  },
+  {
+   "id": "item-lease-letter",
+   "kind": "item",
+   "name": {
+    "en": "The lease letter",
+    "it": "La lettera dell’affitto"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The toll-house’s letter about the inn’s lease, which Brannoc brings.",
+    "it": "La lettera del casello sull’affitto della locanda, che porta Brannoc."
+   }
+  },
+  {
+   "id": "item-ledger-page",
+   "kind": "item",
+   "name": {
+    "en": "The old ledger page",
+    "it": "La vecchia pagina del registro"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "A toll-house page thirty years old.",
+    "it": "Una pagina del casello di trent’anni fa."
+   }
+  },
+  {
+   "id": "item-strongbox-ledger",
+   "kind": "item",
+   "name": {
+    "en": "The strongbox ledger",
+    "it": "Il registro della cassaforte"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The rest of that year’s toll-house ledger.",
+    "it": "Il resto del registro del casello di quell’anno."
+   }
+  },
+  {
+   "id": "item-survey-copy",
+   "kind": "item",
+   "name": {
+    "en": "Pell’s copy of the survey",
+    "it": "La copia del rilievo di Pell"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The roads survey, copied for the reeve’s office.",
+    "it": "Il rilievo delle strade, copiato per l’ufficio del podestà."
+   }
+  },
+  {
+   "id": "item-teodor-letter",
+   "kind": "item",
+   "name": {
+    "en": "Teodor’s last letter",
+    "it": "L’ultima lettera di Teodor"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Sefa carries it.",
+    "it": "Sefa la porta con sé."
+   }
+  },
+  {
+   "id": "item-tally",
+   "kind": "item",
+   "name": {
+    "en": "Aunt Bet’s tally",
+    "it": "La tacca della zia Bet"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "An old tally of the roads, in wood.",
+    "it": "Una vecchia tacca delle strade, nel legno."
+   }
+  },
+  {
+   "id": "item-deed",
+   "kind": "item",
+   "name": {
+    "en": "Aunt Bet’s deed",
+    "it": "L’atto della zia Bet"
+   },
+   "visibility": "gm",
+   "text": {
+    "en": "An old deed in the inn’s attic.",
+    "it": "Un vecchio atto nella soffitta della locanda."
+   },
+   "gm": {
+    "says": {
+     "en": "The stone’s ground was never sold.",
+     "it": "Il terreno della pietra non è mai stato venduto."
+    }
+   }
+  },
+  {
+   "id": "item-greyroot",
+   "kind": "item",
+   "name": {
+    "en": "Greyroot",
+    "it": "Radice grigia"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "A herb that grows only on old wet stone.",
+    "it": "Un’erba che cresce solo sulla pietra vecchia e bagnata."
+   }
+  },
+  {
+   "id": "undercurrent",
+   "kind": "secret",
+   "name": {
+    "en": "The undercurrent",
+    "it": "La corrente sotterranea"
+   },
+   "visibility": "gm",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/undercurrent"
+   }
+  },
+  {
+   "id": "secret-sabotage",
+   "kind": "secret",
+   "name": {
+    "en": "The ninth pier was undermined",
+    "it": "Il nono pilone fu scalzato"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Thirty years ago Aldous Varrow paid men to undermine the Ninefold Bridge’s ninth pier. The spring flood did the rest.",
+    "it": "Trent’anni fa Aldous Varrow pagò degli uomini perché scalzassero il nono pilone del Ponte dei Nove Archi. La piena di primavera fece il resto."
+   }
+  },
+  {
+   "id": "secret-chiselled",
+   "kind": "secret",
+   "name": {
+    "en": "The fourth face was chiselled off",
+    "it": "La quarta faccia fu scalpellata"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The milestone’s fourth face did not wear smooth: it was cut away on Aldous Varrow’s orders, so the stone would stop counting the Low Road.",
+    "it": "La quarta faccia del miliario non si è consumata: è stata tagliata via per ordine di Aldous Varrow, perché la pietra smettesse di contare la Strada Bassa."
+   }
+  },
+  {
+   "id": "secret-low-road",
+   "kind": "secret",
+   "name": {
+    "en": "The Low Road is passable",
+    "it": "La Strada Bassa è percorribile"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "On foot and by light cart at summer’s end, by the ford at the ninth arch: two days to the coast.",
+    "it": "A piedi e con carri leggeri a fine estate, dal guado del nono arco: due giorni fino alla costa."
+   }
+  },
+  {
+   "id": "secret-charter",
+   "kind": "secret",
+   "name": {
+    "en": "The charter holds only while no other road crosses",
+    "it": "La carta vale solo finché nessun’altra strada attraversa"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The toll charter holds “while no other road crosses the river within a day’s ride”. Proved passable before Charter Night, the Low Road ends the toll.",
+    "it": "La carta del pedaggio vale «finché nessun’altra strada attraversa il fiume entro un giorno di cavallo». Dimostrata percorribile prima della Notte della Carta, la Strada Bassa mette fine al pedaggio."
+   }
+  },
+  {
+   "id": "secret-teodor",
+   "kind": "secret",
+   "name": {
+    "en": "Teodor Ilun is alive",
+    "it": "Teodor Ilun è vivo"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "Hurt on the road by Varrow riders four weeks ago, the surveyor lies with a broken leg in the reed-cutters’ hut by the ninth arch.",
+    "it": "Ferito sulla strada dai cavalieri dei Varrow quattro settimane fa, il rilevatore giace con una gamba rotta nella capanna dei tagliatori di canne presso il nono arco."
+   }
+  },
+  {
+   "id": "secret-beast",
+   "kind": "secret",
+   "name": {
+    "en": "There is no beast",
+    "it": "Non c’è nessuna bestia"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The toll-house started the story of the beast; the road wardens close the Low Road gate on its sealed orders.",
+    "it": "La storia della bestia l’ha cominciata il casello; le guardie chiudono la porta della Strada Bassa con i suoi ordini sigillati."
+   }
+  },
+  {
+   "id": "secret-edda",
+   "kind": "secret",
+   "name": {
+    "en": "Edda Varrow knew",
+    "it": "Edda Varrow sapeva"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The widow has known for thirty years what her husband paid for. She is dying, and means to confess before the charter is renewed.",
+    "it": "La vedova sa da trent’anni che cosa pagò il marito. Sta morendo, e vuole confessare prima che la carta sia rinnovata."
+   }
+  },
+  {
+   "id": "secret-ledger",
+   "kind": "secret",
+   "name": {
+    "en": "The ledger names the pier men",
+    "it": "Il registro fa i nomi degli uomini del pilone"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The strongbox under the counting-room floor holds the rest of that year’s ledger: the men, the sum and the date.",
+    "it": "La cassaforte sotto il pavimento della sala dei conti tiene il resto del registro di quell’anno: gli uomini, la somma e la data."
+   }
+  },
+  {
+   "id": "secret-survey",
+   "kind": "secret",
+   "name": {
+    "en": "The survey is to be falsified",
+    "it": "Il rilievo va falsificato"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The reeve’s clerk is paid by the toll-house to have the Low Road left off the survey; the reeve looks away.",
+    "it": "Il cancelliere del podestà è pagato dal casello perché la Strada Bassa resti fuori dal rilievo; il podestà guarda altrove."
+   }
+  },
+  {
+   "id": "secret-lease",
+   "kind": "secret",
+   "name": {
+    "en": "The inn’s ground was never sold",
+    "it": "Il terreno della locanda non fu mai venduto"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "text": {
+    "en": "The stone’s ground was never sold to the toll-house: if the charter falls, its claim on the inn’s ground falls with it.",
+    "it": "Il terreno della pietra non fu mai venduto al casello: se cade la carta, cade con lei il suo diritto sul terreno della locanda."
+   }
+  },
+  {
+   "id": "statblock-tough",
+   "kind": "statblock",
+   "name": {
+    "en": "Tough",
+    "it": "Tough"
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "srdName": "Tough"
+   },
+   "provenance": {
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "statblock-guard",
+   "kind": "statblock",
+   "name": {
+    "en": "Guard",
+    "it": "Guard"
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "srdName": "Guard"
+   },
+   "provenance": {
+    "source": "srd-5.2.1"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "venue",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "milestone",
+   "type": "is_in",
+   "to": "area-hearth",
+   "visibility": "players"
+  },
+  {
+   "from": "toll-house",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "counting-room",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "toll-bridge",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "low-road-gate",
+   "type": "is_in",
+   "to": "low-road",
+   "visibility": "players"
+  },
+  {
+   "from": "ninefold-bridge",
+   "type": "is_in",
+   "to": "low-road",
+   "visibility": "players"
+  },
+  {
+   "from": "ninth-arch",
+   "type": "is_in",
+   "to": "ninefold-bridge",
+   "visibility": "players"
+  },
+  {
+   "from": "ford-station",
+   "type": "is_in",
+   "to": "low-road",
+   "visibility": "players"
+  },
+  {
+   "from": "reed-cutters-hut",
+   "type": "is_in",
+   "to": "ninth-arch",
+   "visibility": "gm"
+  },
+  {
+   "from": "corin",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "edda",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "aldous",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "grey-men",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "member_of",
+   "to": "faction-wardens",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-recruit",
+   "type": "member_of",
+   "to": "faction-wardens",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "member_of",
+   "to": "faction-coast",
+   "visibility": "players"
+  },
+  {
+   "from": "teodor",
+   "type": "member_of",
+   "to": "faction-coast",
+   "visibility": "players"
+  },
+  {
+   "from": "reeve",
+   "type": "member_of",
+   "to": "faction-reeve",
+   "visibility": "players"
+  },
+  {
+   "from": "clerk",
+   "type": "member_of",
+   "to": "faction-reeve",
+   "visibility": "players"
+  },
+  {
+   "from": "faction-varrows",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "faction-reed-cutters",
+   "type": "is_in",
+   "to": "reed-cutters-hut",
+   "visibility": "gm"
+  },
+  {
+   "from": "faction-varrows",
+   "type": "relates_to",
+   "to": "faction-reeve",
+   "visibility": "gm",
+   "data": {
+    "relation": "feeds"
+   },
+   "gm": {
+    "why": {
+     "en": "The reeve dines at the toll-house every week, and never pays.",
+     "it": "Il podestà cena al casello ogni settimana, e non paga mai."
+    }
+   }
+  },
+  {
+   "from": "grey-men",
+   "type": "appears_in",
+   "to": "brannoc-4",
+   "visibility": "players"
+  },
+  {
+   "from": "corin",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "edda",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "reeve",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "teodor",
+   "type": "is_in",
+   "to": "reed-cutters-hut",
+   "visibility": "gm"
+  },
+  {
+   "from": "brannoc",
+   "type": "has",
+   "to": "item-lease-letter",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "has",
+   "to": "item-ledger-page",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "has",
+   "to": "item-survey-copy",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "has",
+   "to": "item-teodor-letter",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "has",
+   "to": "item-tally",
+   "visibility": "players"
+  },
+  {
+   "from": "item-strongbox-ledger",
+   "type": "is_in",
+   "to": "counting-room",
+   "visibility": "players"
+  },
+  {
+   "from": "item-deed",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "gm"
+  },
+  {
+   "from": "item-greyroot",
+   "type": "is_in",
+   "to": "ninth-arch",
+   "visibility": "players"
+  },
+  {
+   "from": "item-lease-letter",
+   "type": "appears_in",
+   "to": "brannoc-1",
+   "visibility": "players"
+  },
+  {
+   "from": "item-lease-letter",
+   "type": "appears_in",
+   "to": "brannoc-4",
+   "visibility": "players"
+  },
+  {
+   "from": "item-ledger-page",
+   "type": "appears_in",
+   "to": "brannoc-2",
+   "visibility": "players"
+  },
+  {
+   "from": "item-survey-copy",
+   "type": "appears_in",
+   "to": "pell-1",
+   "visibility": "players"
+  },
+  {
+   "from": "item-survey-copy",
+   "type": "appears_in",
+   "to": "pell-4",
+   "visibility": "players"
+  },
+  {
+   "from": "item-teodor-letter",
+   "type": "appears_in",
+   "to": "sefa-2",
+   "visibility": "players"
+  },
+  {
+   "from": "secret-sabotage",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-chiselled",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-low-road",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-charter",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-teodor",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-beast",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-edda",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-ledger",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-survey",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-lease",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_lastcaravan",
+   "type": "points_to",
+   "to": "secret-oduya",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_lastcaravan",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_ninth_pier",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_ninth_pier",
+   "type": "points_to",
+   "to": "secret-oduya",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_survey",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_clerk",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_clerk",
+   "type": "points_to",
+   "to": "secret-pell",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_fourth_road",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_margin",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_margin",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_patron",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_widow",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_widow",
+   "type": "points_to",
+   "to": "secret-ama",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_confess",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_confess",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_collector",
+   "type": "points_to",
+   "to": "secret-brannoc",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_pays",
+   "type": "points_to",
+   "to": "secret-brannoc",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_oldpage",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_oldpage",
+   "type": "points_to",
+   "to": "secret-ledger",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_oldpage",
+   "type": "points_to",
+   "to": "secret-brannoc",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_strongbox",
+   "type": "points_to",
+   "to": "secret-ledger",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_twocups",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_brother",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_brother",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_letter",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_letter",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_hut",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "f_arches",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "c_ford_station",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "c_beast",
+   "type": "points_to",
+   "to": "secret-beast",
+   "visibility": "gm"
+  },
+  {
+   "from": "w_orders",
+   "type": "points_to",
+   "to": "secret-beast",
+   "visibility": "gm"
+  },
+  {
+   "from": "w_reeve_dines",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "g_lights",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "g_curse",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "r_song",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_lease",
+   "type": "points_to",
+   "to": "secret-lease",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_worn",
+   "type": "points_to",
+   "to": "secret-chiselled",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_song",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_tally",
+   "type": "points_to",
+   "to": "secret-chiselled",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_tally",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_tally",
+   "type": "points_to",
+   "to": "secret-charter",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-odu-insight",
+   "type": "points_to",
+   "to": "secret-oduya",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-stone-investigation",
+   "type": "points_to",
+   "to": "secret-chiselled",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-wardens-insight",
+   "type": "points_to",
+   "to": "secret-beast",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-page-history",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-sefa-insight",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-ama-medicine",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-margin-investigation",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-courier-perception",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "item-deed",
+   "type": "points_to",
+   "to": "secret-lease",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-guide",
+   "type": "leads_to",
+   "to": "ninth-arch",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-teodor",
+   "type": "leads_to",
+   "to": "reed-cutters-hut",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-teodor",
+   "type": "leads_to",
+   "to": "teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-ledger",
+   "type": "leads_to",
+   "to": "item-strongbox-ledger",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-greyroot",
+   "type": "leads_to",
+   "to": "edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-greyroot",
+   "type": "leads_to",
+   "to": "item-greyroot",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-lease",
+   "type": "leads_to",
+   "to": "item-deed",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-map",
+   "type": "leads_to",
+   "to": "item-survey-copy",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-bailiffs",
+   "type": "leads_to",
+   "to": "area-yard",
+   "visibility": "gm"
+  },
+  {
+   "from": "joss",
+   "type": "offers",
+   "to": "lever-cellar",
+   "visibility": "players"
+  },
+  {
+   "from": "tinker",
+   "type": "offers",
+   "to": "lever-tinker",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "offers",
+   "to": "lever-sergeant",
+   "visibility": "players"
+  },
+  {
+   "from": "statblock-tough",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "statblock-guard",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "grey-men",
+   "type": "uses_stats",
+   "to": "statblock-tough",
+   "visibility": "gm"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "uses_stats",
+   "to": "statblock-guard",
+   "visibility": "gm"
+  },
+  {
+   "from": "warden-recruit",
+   "type": "uses_stats",
+   "to": "statblock-guard",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-bailiffs-persuasion",
+   "type": "relates_to",
+   "to": "grey-men",
+   "visibility": "gm",
+   "data": {
+    "relation": "against"
+   }
+  },
+  {
+   "from": "check-bailiffs-intimidation",
+   "type": "relates_to",
+   "to": "grey-men",
+   "visibility": "gm",
+   "data": {
+    "relation": "against"
+   }
+  },
+  {
+   "from": "keeper-2",
+   "type": "reveals",
+   "to": "secret-chiselled",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k2-06"
+   }
+  },
+  {
+   "from": "pell-4",
+   "type": "reveals",
+   "to": "secret-charter",
+   "visibility": "players",
+   "data": {
+    "line": "cm-p4-03"
+   }
+  },
+  {
+   "from": "keeper-1",
+   "type": "reveals",
+   "to": "secret-lease",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k1-03"
+   }
+  }
+ ],
+ "remove_edges": [
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-cellar"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-tinker"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-sergeant"
+  }
+ ]
+}
