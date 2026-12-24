@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure graph</title>
+<meta name="description" content="An adventure saved once as a Relate graph, viewed in the browser with Relate's WebAssembly build.">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/relate-wasm/relate.js">
+</head>
+<body>
+<header class="bar">
+  <div class="title">
+    <h1 id="title">Adventure graph</h1>
+    <span class="chip" id="dataset" title="What is loaded">loading…</span>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Who is looking">
+      <button id="as-gm" class="on" aria-pressed="true">GM</button>
+      <button id="as-players" aria-pressed="false">Players</button>
+    </div>
+    <select id="lang" aria-label="Language"></select>
+    <input id="search" type="search" placeholder="Find a node" aria-label="Find a node">
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main>
+  <section class="graph" aria-label="The graph">
+    <svg id="svg" role="img" aria-label="Nodes and relationships of the adventure"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="zoom" role="group" aria-label="Zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit">Fit</button></div>
+  </section>
+  <aside class="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="node" class="on">Node</button>
+      <button role="tab" data-tab="checks">Checks <span id="issue-count" class="count"></span></button>
+      <button role="tab" data-tab="cypher">Cypher</button>
+    </nav>
+    <div id="tab-node" class="tab"><p class="hint">Click a node in the graph, or find one by name.</p></div>
+    <div id="tab-checks" class="tab" hidden></div>
+    <div id="tab-cypher" class="tab" hidden>
+      <textarea id="cypher" spellcheck="false" rows="5"></textarea>
+      <div class="row"><button id="run">Run</button><select id="examples" aria-label="Example queries"></select></div>
+      <div id="result" class="result"></div>
+    </div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

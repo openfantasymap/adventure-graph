@@ -1,0 +1,7150 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "crooked-milestone",
+  "title": {
+   "en": "The Crooked Milestone",
+   "it": "Il Miliario Storto"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "public",
+  "licence": "CC-BY-4.0",
+  "credits": [
+   {
+    "licence": "CC-BY-4.0",
+    "text": "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya)",
+    "url": "https://github.com/sirmmo/openizakaya"
+   },
+   {
+    "licence": "CC-BY-4.0",
+    "text": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "url": "https://www.dndbeyond.com/srd"
+   }
+  ],
+  "sources": [
+   {
+    "id": "crooked-milestone",
+    "licence": "open",
+    "platform": "open",
+    "publisher": "Marco Montanari",
+    "title": "The Crooked Milestone",
+    "url": "https://github.com/sirmmo/openizakaya"
+   },
+   {
+    "id": "srd-5.2.1",
+    "licence": "open",
+    "platform": "open",
+    "publisher": "Wizards of the Coast LLC",
+    "title": "System Reference Document 5.2.1",
+    "url": "https://www.dndbeyond.com/srd"
+   }
+  ],
+  "description": {
+   "en": "An inn built around an old milestone at a crossroads, in a market town of any fantasy world. Five regulars come in over four evenings, and every one of their stories runs over the same thing, which nobody in town says aloud.",
+   "it": "Una locanda costruita attorno a un vecchio miliario a un crocevia, in una città di mercato di qualunque mondo fantasy. Cinque clienti fissi vengono in quattro serate, e ognuna delle loro storie passa sopra la stessa cosa, che in città nessuno dice ad alta voce."
+  },
+  "origin": {
+   "format": "openizakaya/1",
+   "module": "crooked-milestone",
+   "repo": "https://github.com/sirmmo/openizakaya",
+   "version": "1"
+  },
+  "systems": [
+   "srd-5.2.1"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "a_confess",
+   "kind": "clue",
+   "name": {
+    "en": "The ninth pier (Ama)",
+    "it": "Il nono pilone (Ama)"
+   },
+   "text": {
+    "en": "In her fever the widow keeps saying: “the ninth pier, Aldous, the ninth.” Aldous was her husband, who built the toll.",
+    "it": "Nella febbre la vedova ripete: «il nono pilone, Aldous, il nono.» Aldous era il marito, che fondò il pedaggio."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "ninth"
+   },
+   "gm": {
+    "behind": {
+     "en": "She is reliving the night she learned what Aldous had paid for.",
+     "it": "Rivive la notte in cui seppe cosa aveva pagato Aldous."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/notes/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "a_greyroot",
+   "kind": "clue",
+   "name": {
+    "en": "The drowned arches (Ama)",
+    "it": "Gli archi annegati (Ama)"
+   },
+   "text": {
+    "en": "Greyroot would ease Ama’s patron; it grows only on old wet stone, where water runs over it all year.",
+    "it": "La radice grigia darebbe sollievo alla paziente di Ama; cresce solo su pietra vecchia e bagnata, dove l’acqua scorre tutto l’anno."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "arches"
+   },
+   "gm": {
+    "behind": {
+     "en": "Greyroot eases her cough; it does not cure her. It grows thick on the drowned arches.",
+     "it": "La radice grigia calma la tosse; non la guarisce. Cresce fitta sugli archi annegati."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/notes/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "a_patron",
+   "kind": "clue",
+   "name": {
+    "en": "The old woman at the toll-house (Ama)",
+    "it": "La vecchia del casello (Ama)"
+   },
+   "text": {
+    "en": "Ama nurses an old woman at the toll-house who coughs all night; her grandson pays well and listens badly.",
+    "it": "Ama cura una vecchia al casello che tossisce tutta la notte; il nipote paga bene e ascolta male."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "widow"
+   },
+   "gm": {
+    "behind": {
+     "en": "The patron is Edda Varrow.",
+     "it": "La paziente è Edda Varrow."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/notes/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "a_widow",
+   "kind": "clue",
+   "name": {
+    "en": "The old woman at the toll-house (Ama)",
+    "it": "La vecchia del casello (Ama)"
+   },
+   "text": {
+    "en": "Widow Varrow wants a witness before Charter Night: someone who can write down what she says, and isn’t family.",
+    "it": "La vedova Varrow vuole un testimone prima della Notte della Carta: qualcuno che sappia scrivere quel che dice, e che non sia di famiglia."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "widow"
+   },
+   "gm": {
+    "behind": {
+     "en": "Edda wants to confess before her grandson renews the charter in her husband’s name.",
+     "it": "Edda vuole confessare prima che il nipote rinnovi la carta a nome del marito."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/notes/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "aldous",
+   "kind": "npc",
+   "name": {
+    "en": "Aldous Varrow",
+    "it": "Aldous Varrow"
+   },
+   "text": {
+    "en": "Edda’s husband, who built the toll bridge. Dead.",
+    "it": "Il marito di Edda, che costruì il ponte del pedaggio. Morto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "He paid men to undermine the ninth pier, won the toll charter and had the milestone’s fourth face chiselled off.",
+     "it": "Pagò degli uomini per scalzare il nono pilone, ottenne la carta del pedaggio e fece scalpellare la quarta faccia del miliario."
+    }
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ama",
+   "kind": "npc",
+   "name": {
+    "en": "Ama Sorrel",
+    "it": "Ama Sorrel"
+   },
+   "text": {
+    "en": "herbalist, fifty-five, smells of camphor",
+    "it": "erborista, cinquantacinque anni, sa di canfora"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "regular",
+    "looks": {
+     "en": "a broad grey-braided woman with two baskets, smelling of camphor",
+     "it": "una donna robusta con la treccia grigia e due cesti, che sa di canfora"
+    },
+    "role": {
+     "en": "herbalist, fifty-five, smells of camphor",
+     "it": "erborista, cinquantacinque anni, sa di canfora"
+    },
+    "seat": 6
+   },
+   "gm": {
+    "wants": {
+     "en": "Greyroot for her patron, and a witness at her bedside.",
+     "it": "Radice grigia per la sua paziente, e un testimone al suo capezzale."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/person",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ama-1",
+   "kind": "scene",
+   "name": {
+    "en": "Old wet stone",
+    "it": "Pietra vecchia e bagnata"
+   },
+   "text": {
+    "en": "Her patron needs greyroot, and there is none in town.",
+    "it": "Alla sua paziente serve radice grigia, e in città non ce n’è."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 1,
+    "files": [
+     "ama-1-door",
+     "ama-1-served"
+    ],
+    "regular": "ama",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/arc/beats/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ama-2",
+   "kind": "scene",
+   "name": {
+    "en": "A witness",
+    "it": "Un testimone"
+   },
+   "text": {
+    "en": "The widow wants someone to write down what she has to say.",
+    "it": "La vedova vuole qualcuno che scriva quello che ha da dire."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 2,
+    "files": [
+     "conv-ama-brannoc"
+    ],
+    "regular": "ama",
+    "visit": "conversation",
+    "weeks": [
+     2,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/arc/beats/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ama-3",
+   "kind": "scene",
+   "name": {
+    "en": "The ninth, Aldous",
+    "it": "Il nono, Aldous"
+   },
+   "text": {
+    "en": "Greyroot on the drowned arches, and the words of the widow’s fever.",
+    "it": "Radice grigia sugli archi annegati, e le parole della febbre della vedova."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 3,
+    "files": [
+     "ama-3-greyroot"
+    ],
+    "regular": "ama",
+    "visit": "question",
+    "weeks": [
+     3,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/arc/beats/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ama-4",
+   "kind": "scene",
+   "name": {
+    "en": "The kitchen key",
+    "it": "La chiave della cucina"
+   },
+   "text": {
+    "en": "Greyroot and a witness, before the charter is read.",
+    "it": "Radice grigia e un testimone, prima che si legga la carta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 4,
+    "files": [
+     "ama-4-widow"
+    ],
+    "regular": "ama",
+    "visit": "greet",
+    "weeks": [
+     4,
+     4
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/ama.json#/arc/beats/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-counter",
+   "kind": "location",
+   "name": {
+    "en": "the counter",
+    "it": "il banco"
+   },
+   "text": {
+    "en": "three stools; the end stool (12) backs onto the Nook’s thin wall",
+    "it": "tre sgabelli; l’ultimo (12) ha le spalle contro la parete sottile del Nido"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "seats": [
+     10,
+     11,
+     12
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-gallery",
+   "kind": "location",
+   "name": {
+    "en": "the gallery",
+    "it": "la galleria"
+   },
+   "text": {
+    "en": "a balcony over the long table: you hear the table below without being part of it",
+    "it": "un ballatoio sopra il tavolo lungo: senti il tavolo di sotto senza farne parte"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "seats": [
+     17,
+     18
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/5",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-hearth",
+   "kind": "location",
+   "name": {
+    "en": "the hearth bench",
+    "it": "la panca del focolare"
+   },
+   "text": {
+    "en": "warm, by the milestone; seat 3 is at the long table’s end",
+    "it": "calda, accanto al miliario; il posto 3 è in fondo al tavolo lungo"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "seats": [
+     1,
+     2,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-nook",
+   "kind": "location",
+   "name": {
+    "en": "the Nook",
+    "it": "il Nido"
+   },
+   "text": {
+    "en": "a booth for two, quiet; heard only from inside, or from the counter’s end stool",
+    "it": "una nicchia per due, tranquilla; si sente solo da dentro, o dall’ultimo sgabello del banco"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "quiet": true,
+    "seats": [
+     13,
+     14
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-snug",
+   "kind": "location",
+   "name": {
+    "en": "the Snug",
+    "it": "il Cantuccio"
+   },
+   "text": {
+    "en": "a booth by the yard door, quiet and draughty",
+    "it": "una nicchia vicino alla porta del cortile, tranquilla e piena di spifferi"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "quiet": true,
+    "seats": [
+     15,
+     16
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/4",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-table",
+   "kind": "location",
+   "name": {
+    "en": "the long table",
+    "it": "il tavolo lungo"
+   },
+   "text": {
+    "en": "six places, three facing three; the gallery looks down on it",
+    "it": "sei posti, tre di fronte a tre; la galleria ci guarda sopra"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "seats": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "area-yard",
+   "kind": "location",
+   "name": {
+    "en": "the yard",
+    "it": "il cortile"
+   },
+   "text": {
+    "en": "outside, by the stable door: the mounting block and the trough; where pipes are smoked",
+    "it": "fuori, vicino alla stalla: il montatoio e l’abbeveratoio; dove si fuma la pipa"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "outside": true,
+    "seats": [
+     19,
+     20
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas/6",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "b_collector",
+   "kind": "clue",
+   "name": {
+    "en": "The toll (Brannoc)",
+    "it": "Il pedaggio (Brannoc)"
+   },
+   "text": {
+    "en": "Brannoc Hale collects debts for the Varrow toll-house, and doesn’t drink on the house’s time.",
+    "it": "Brannoc Hale riscuote i debiti per il casello dei Varrow, e non beve nel tempo del casello."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "toll"
+   },
+   "gm": {
+    "behind": {
+     "en": "He has collected for eleven years and hates it.",
+     "it": "Riscuote da undici anni e lo detesta."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/notes/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "b_oldpage",
+   "kind": "clue",
+   "name": {
+    "en": "The ninth pier (Brannoc)",
+    "it": "Il nono pilone (Brannoc)"
+   },
+   "text": {
+    "en": "Brannoc found an old toll-house page: “Spring of the flood. To the pier men, for the ninth: paid in full.”",
+    "it": "Brannoc ha trovato una vecchia pagina del casello: «Primavera della piena. Agli uomini del pilone, per il nono: pagato per intero.»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "ninth"
+   },
+   "gm": {
+    "behind": {
+     "en": "The page is the payment to the men who undermined the ninth pier.",
+     "it": "La pagina è il pagamento agli uomini che scalzarono il nono pilone."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/notes/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "b_pays",
+   "kind": "clue",
+   "name": {
+    "en": "The toll (Brannoc)",
+    "it": "Il pedaggio (Brannoc)"
+   },
+   "text": {
+    "en": "Brannoc pays some carters’ debts to the toll-house out of his own purse, and the house mustn’t know.",
+    "it": "Brannoc paga di tasca sua i debiti di alcuni carrettieri col casello, e il casello non deve saperlo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "toll"
+   },
+   "gm": {
+    "behind": {
+     "en": "If Corin learns it, Brannoc is dismissed and the Tallows lose their cart.",
+     "it": "Se Corin lo scopre, Brannoc è licenziato e i Tallow perdono il carro."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/notes/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "b_strongbox",
+   "kind": "clue",
+   "name": {
+    "en": "The toll (Brannoc)",
+    "it": "Il pedaggio (Brannoc)"
+   },
+   "text": {
+    "en": "The rest of that year’s toll-house ledger is in a strongbox under the counting-room floor; Corin Varrow has the key.",
+    "it": "Il resto del registro del casello di quell’anno è in una cassaforte sotto il pavimento della sala dei conti; la chiave ce l’ha Corin Varrow."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "toll"
+   },
+   "gm": {
+    "behind": {
+     "en": "The ledger names the men, the sum and the date. Corin has never read it.",
+     "it": "Il registro dice i nomi degli uomini, la somma e la data. Corin non l’ha mai letto."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/notes/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "brannoc",
+   "kind": "npc",
+   "name": {
+    "en": "Brannoc Hale",
+    "it": "Brannoc Hale"
+   },
+   "text": {
+    "en": "collects debts for the toll-house, forty-six, apologises to doors",
+    "it": "riscuote i debiti per il casello, quarantasei anni, chiede scusa alle porte"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "regular",
+    "looks": {
+     "en": "a very big man in a grey coat who apologises to the door frame",
+     "it": "un omone col cappotto grigio che chiede scusa allo stipite"
+    },
+    "role": {
+     "en": "collects debts for the toll-house, forty-six, apologises to doors",
+     "it": "riscuote i debiti per il casello, quarantasei anni, chiede scusa alle porte"
+    },
+    "seat": 15
+   },
+   "gm": {
+    "wants": {
+     "en": "To stop collecting without anyone being hurt for it.",
+     "it": "Smettere di riscuotere senza che nessuno si faccia male."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/person",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "brannoc-1",
+   "kind": "scene",
+   "name": {
+    "en": "Someone’s slate",
+    "it": "Il conto di qualcuno"
+   },
+   "text": {
+    "en": "He brings the lease letter, and pays a family’s debt himself.",
+    "it": "Porta la lettera dell’affitto, e paga di tasca sua il debito di una famiglia."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 1,
+    "files": [
+     "brannoc-1-door",
+     "brannoc-1-served"
+    ],
+    "regular": "brannoc",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/arc/beats/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "brannoc-2",
+   "kind": "scene",
+   "name": {
+    "en": "Behind the binding",
+    "it": "Dietro la legatura"
+   },
+   "text": {
+    "en": "A page thirty years old: paid in full, for the ninth.",
+    "it": "Una pagina di trent’anni fa: pagato per intero, per il nono."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 2,
+    "files": [
+     "brannoc-2-page"
+    ],
+    "regular": "brannoc",
+    "visit": "served",
+    "weeks": [
+     2,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/arc/beats/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "brannoc-3",
+   "kind": "scene",
+   "name": {
+    "en": "The hand that was paid",
+    "it": "La mano che fu pagata"
+   },
+   "text": {
+    "en": "He knows where the rest of the ledger is.",
+    "it": "Sa dov’è il resto del registro."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 3,
+    "files": [
+     "brannoc-3-ledger"
+    ],
+    "regular": "brannoc",
+    "visit": "question",
+    "weeks": [
+     3,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/arc/beats/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "brannoc-4",
+   "kind": "scene",
+   "name": {
+    "en": "Not in here",
+    "it": "Non qui dentro"
+   },
+   "text": {
+    "en": "He brings the lease on Charter Night, and the house’s men come with him.",
+    "it": "Porta l’affitto la Notte della Carta, e con lui vengono gli uomini del casello."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 4,
+    "files": [
+     "brannoc-4-charter"
+    ],
+    "regular": "brannoc",
+    "visit": "greet",
+    "weeks": [
+     4,
+     4
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/brannoc.json#/arc/beats/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "c_beast",
+   "kind": "clue",
+   "name": {
+    "en": "The beast in the river (Courier)",
+    "it": "La bestia nel fiume (Corriere)"
+   },
+   "text": {
+    "en": "There is talk of a beast in the drowned bridge that took a pedlar last spring.",
+    "it": "Si parla di una bestia nel ponte annegato che si è presa un ambulante la primavera scorsa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "beast"
+   },
+   "gm": {
+    "behind": {
+     "en": "There is no beast. The toll-house started the story; the pedlar moved to the coast.",
+     "it": "Non c’è nessuna bestia. La storia l’ha messa in giro il casello; l’ambulante si è trasferito sulla costa."
+    },
+    "truth": "false"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "c_ford_station",
+   "kind": "clue",
+   "name": {
+    "en": "The surveyor (Courier)",
+    "it": "Il rilevatore (Corriere)"
+   },
+   "text": {
+    "en": "At the old ford station on the Low Road, the surveyor drank smoked tea, went down the river, and never came back up.",
+    "it": "Alla vecchia stazione del guado sulla Strada Bassa, il rilevatore ha bevuto tè affumicato, è sceso lungo il fiume e non è più risalito."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "teodor"
+   },
+   "gm": {
+    "behind": {
+     "en": "The station-keeper is honest and frightened; she saw the Varrow riders follow him down.",
+     "it": "La guardiana della stazione è onesta e spaventata; ha visto i cavalieri dei Varrow seguirlo giù."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "check-ama-medicine",
+   "kind": "check",
+   "name": {
+    "en": "Wisdom (Medicine), DC 12",
+    "it": "Wisdom (Medicine), DC 12"
+   },
+   "text": {
+    "en": "A wasting cough: greyroot would ease it, not cure it. The patient has weeks.",
+    "it": "Una tosse che consuma: la radice grigia darebbe sollievo, non la cura. La paziente ha settimane."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Wisdom (Medicine)",
+    "dc": 12,
+    "line": "cm-a1s-04"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/5",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-bailiffs-intimidation",
+   "kind": "check",
+   "name": {
+    "en": "Charisma (Intimidation), DC 15",
+    "it": "Charisma (Intimidation), DC 15"
+   },
+   "text": {
+    "en": "Faced down in front of the room, both men step back to the door, and wait for the yard.",
+    "it": "Affrontati davanti a tutta la sala, i due uomini arretrano verso la porta, e aspettano il cortile."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Charisma (Intimidation)",
+    "dc": 15,
+    "line": "cm-b4-05"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/9",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-bailiffs-persuasion",
+   "kind": "check",
+   "name": {
+    "en": "Charisma (Persuasion), DC 13",
+    "it": "Charisma (Persuasion), DC 13"
+   },
+   "text": {
+    "en": "Talked to plainly, one of the grey men lets go of the chair: he owes Brannoc a slate.",
+    "it": "Se gli si parla chiaro, uno degli uomini in grigio molla la sedia: deve un conto a Brannoc."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Charisma (Persuasion)",
+    "dc": 13,
+    "line": "cm-b4-05"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/8",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-courier-perception",
+   "kind": "check",
+   "name": {
+    "en": "Wisdom (Perception), DC 13",
+    "it": "Wisdom (Perception), DC 13"
+   },
+   "text": {
+    "en": "Mud on the courier’s boots: the grey clay of the river bank, fresh. She came by the Low Road gate, not the toll.",
+    "it": "Fango sugli stivali della corriera: l’argilla grigia della riva, fresca. È passata dalla porta della Strada Bassa, non dal pedaggio."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Wisdom (Perception)",
+    "dc": 13,
+    "line": "cm-cs-04"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/7",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-margin-investigation",
+   "kind": "check",
+   "name": {
+    "en": "Intelligence (Investigation), DC 12",
+    "it": "Intelligence (Investigation), DC 12"
+   },
+   "text": {
+    "en": "Faint pencil on Pell’s copy, in another hand: the river road ruled through, “omit”.",
+    "it": "Matita leggera sulla copia di Pell, di un’altra mano: la strada del fiume barrata, «omettere»."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Intelligence (Investigation)",
+    "dc": 12,
+    "line": "cm-p3-03"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/6",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-odu-insight",
+   "kind": "check",
+   "name": {
+    "en": "Wisdom (Insight), DC 12",
+    "it": "Wisdom (Insight), DC 12"
+   },
+   "text": {
+    "en": "She is not misremembering anything; she is afraid of that road, not of its distance.",
+    "it": "Non ricorda male niente; ha paura di quella strada, non della distanza."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Wisdom (Insight)",
+    "dc": 12,
+    "line": "cm-o1s-04"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/0",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-page-history",
+   "kind": "check",
+   "name": {
+    "en": "Intelligence (History), DC 14",
+    "it": "Intelligence (History), DC 14"
+   },
+   "text": {
+    "en": "The year on the page is the spring the bridge fell; the hand matches Aldous Varrow’s on the toll charter.",
+    "it": "L’anno sulla pagina è la primavera in cui cadde il ponte; la mano è quella di Aldous Varrow sulla carta del pedaggio."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Intelligence (History)",
+    "dc": 14,
+    "line": "cm-b2-03"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/3",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-sefa-insight",
+   "kind": "check",
+   "name": {
+    "en": "Wisdom (Insight), DC 10",
+    "it": "Wisdom (Insight), DC 10"
+   },
+   "text": {
+    "en": "She is waiting for family, and is afraid for him, not for herself.",
+    "it": "Aspetta qualcuno di famiglia, e ha paura per lui, non per sé."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Wisdom (Insight)",
+    "dc": 10,
+    "line": "cm-s1d-02"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/4",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-stone-investigation",
+   "kind": "check",
+   "name": {
+    "en": "Intelligence (Investigation), DC 13",
+    "it": "Intelligence (Investigation), DC 13"
+   },
+   "text": {
+    "en": "The smooth face shows a chisel’s straight strokes under the soot: cut, not worn.",
+    "it": "Sotto la fuliggine la faccia liscia mostra i colpi dritti di uno scalpello: tagliata, non consumata."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Intelligence (Investigation)",
+    "dc": 13,
+    "line": "cm-k2-02"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/1",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "check-wardens-insight",
+   "kind": "check",
+   "name": {
+    "en": "Wisdom (Insight), DC 12",
+    "it": "Wisdom (Insight), DC 12"
+   },
+   "text": {
+    "en": "The sergeant doesn’t believe in the beast, and is ashamed of the orders.",
+    "it": "La sergente non crede alla bestia, e si vergogna degli ordini."
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Wisdom (Insight)",
+    "dc": 12,
+    "line": "cm-wa-04"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1/checks/2",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "clerk",
+   "kind": "npc",
+   "name": {
+    "en": "The reeve’s clerk",
+    "it": "Il cancelliere del podestà"
+   },
+   "text": {
+    "en": "Wants one road left off Pell’s copy.",
+    "it": "Vuole una strada fuori dalla copia di Pell."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "Paid by Corin Varrow.",
+     "it": "Pagato da Corin Varrow."
+    }
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "coast-towns",
+   "kind": "location",
+   "name": {
+    "en": "The coast towns",
+    "it": "I paesi della costa"
+   },
+   "text": {
+    "en": "Two days down the Low Road, or many more by the toll bridge. Rename them to fit your world.",
+    "it": "Due giorni giù per la Strada Bassa, o molti di più dal ponte del pedaggio. Rinominali come serve al tuo mondo."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "conv-courier-sefa",
+   "kind": "scene",
+   "name": {
+    "en": "Courier and Sefa",
+    "it": "Corriere e Sefa"
+   },
+   "text": {
+    "en": "“…went down, never came back up…”",
+    "it": "«…è sceso, e non è più risalito…»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "conv-courier-sefa"
+    ],
+    "overheard": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/conv-courier-sefa.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "conv-factor-brannoc",
+   "kind": "scene",
+   "name": {
+    "en": "Caravan factor and Brannoc",
+    "it": "Agente di carovana e Brannoc"
+   },
+   "text": {
+    "en": "“…a third more, after the charter…”",
+    "it": "«…un terzo in più, dopo la carta…»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "conv-factor-brannoc"
+    ],
+    "overheard": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/conv-factor-brannoc.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "conv-minstrel-pell",
+   "kind": "scene",
+   "name": {
+    "en": "Minstrel and Pell",
+    "it": "Menestrello e Pell"
+   },
+   "text": {
+    "en": "“…count nine for the drowned…”",
+    "it": "«…contane nove per gli annegati…»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "conv-minstrel-pell"
+    ],
+    "overheard": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/conv-minstrel-pell.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "conv-pilgrims",
+   "kind": "scene",
+   "name": {
+    "en": "Elder pilgrim and Young pilgrim",
+    "it": "Pellegrino anziano e Pellegrina giovane"
+   },
+   "text": {
+    "en": "“…lights on the drowned bridge…”",
+    "it": "«…luci sul ponte annegato…»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "conv-pilgrims"
+    ],
+    "overheard": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/conv-pilgrims.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "conv-wardens",
+   "kind": "scene",
+   "name": {
+    "en": "Road warden and Young warden",
+    "it": "Guardia della strada e Guardia giovane"
+   },
+   "text": {
+    "en": "“…turn them back, for the beast…”",
+    "it": "«…rimandarli indietro, per la bestia…»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "conv-wardens"
+    ],
+    "overheard": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/conv-wardens.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "corin",
+   "kind": "npc",
+   "name": {
+    "en": "Corin Varrow",
+    "it": "Corin Varrow"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "Corin Varrow, the toll-master, thirty: charming in public, frightened in private; he did not undermine anything, but he will do a great deal to keep what his grandfather won.",
+     "it": "Corin Varrow, il gabelliere, trent’anni: affascinante in pubblico, spaventato in privato; non ha scalzato niente, ma farà molto per tenere ciò che il nonno ha vinto."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/offstage/corin",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "counting-room",
+   "kind": "location",
+   "name": {
+    "en": "The counting room",
+    "it": "La sala dei conti"
+   },
+   "text": {
+    "en": "The toll-house’s counting room; a strongbox lies under its floor.",
+    "it": "La sala dei conti del casello; sotto il pavimento c’è una cassaforte."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "courier",
+   "kind": "npc",
+   "name": {
+    "en": "Courier",
+    "it": "Corriere"
+   },
+   "text": {
+    "en": "a relay rider with a satchel of letters, caught by the storm",
+    "it": "un corriere a staffetta con una borsa di lettere, sorpreso dal temporale"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a rider soaked to the skin, a satchel held under her cloak",
+     "it": "una corriera fradicia fino alle ossa, una borsa sotto il mantello"
+    },
+    "role": {
+     "en": "a relay rider with a satchel of letters, caught by the storm",
+     "it": "un corriere a staffetta con una borsa di lettere, sorpreso dal temporale"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/courier",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "drover",
+   "kind": "npc",
+   "name": {
+    "en": "Drover",
+    "it": "Mandriana"
+   },
+   "text": {
+    "en": "brought forty sheep down the North Road for the market",
+    "it": "ha portato quaranta pecore giù per la Strada del Nord per il mercato"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a drover with a crook and a dog that waits at the door",
+     "it": "una mandriana col bastone e un cane che aspetta alla porta"
+    },
+    "role": {
+     "en": "brought forty sheep down the North Road for the market",
+     "it": "ha portato quaranta pecore giù per la Strada del Nord per il mercato"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/drover",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "edda",
+   "kind": "npc",
+   "name": {
+    "en": "Edda Varrow",
+    "it": "Edda Varrow"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "Edda Varrow, the widow, eighty-two, coughing at the toll-house; she knew, and has said nothing for thirty years.",
+     "it": "Edda Varrow, la vedova, ottantadue anni, tossisce al casello; sapeva, e per trent’anni non ha detto niente."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/offstage/edda",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "evening-1",
+   "kind": "act",
+   "name": {
+    "en": "The eve of the market",
+    "it": "La vigilia del mercato"
+   },
+   "text": {
+    "en": "Carts in the square, wool and sheep; a caravan factor at the long table.",
+    "it": "Carri in piazza, lana e pecore; un agente di carovana al tavolo lungo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "event": "market",
+    "n": 1,
+    "start": true,
+    "weather": "clear"
+   },
+   "gm": {
+    "coming": {
+     "en": "Every regular comes for the first time. Seed the names; let the players pick their seats. The factor’s talk with Brannoc gives the arches and the toll.",
+     "it": "Tutti i clienti fissi vengono per la prima volta. Semina i nomi; lascia che i giocatori scelgano i posti. Il discorso dell’agente con Brannoc dà gli archi e il pedaggio."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/evenings/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "evening-2",
+   "kind": "act",
+   "name": {
+    "en": "The storm",
+    "it": "Il temporale"
+   },
+   "text": {
+    "en": "The road patrol and a courier shelter from the storm; people stay late.",
+    "it": "La pattuglia e un corriere si riparano dal temporale; la gente resta fino a tardi."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "event": "storm",
+    "n": 2,
+    "weather": "storm"
+   },
+   "gm": {
+    "coming": {
+     "en": "Three conversations at once (Oduya and Pell; Pell and Sefa; Ama and Brannoc), the wardens and the courier. Nobody hears everything: let the players split up.",
+     "it": "Tre conversazioni insieme (Oduya e Pell; Pell e Sefa; Ama e Brannoc), le guardie e il corriere. Nessuno sente tutto: lascia che i giocatori si dividano."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/evenings/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "evening-3",
+   "kind": "act",
+   "name": {
+    "en": "The Lantern Fair",
+    "it": "La Fiera delle Lanterne"
+   },
+   "text": {
+    "en": "Lanterns in the yard; pilgrims and a minstrel; every regular comes.",
+    "it": "Lanterne in cortile; pellegrini e un menestrello; vengono tutti i clienti fissi."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "event": "fair",
+    "n": 3,
+    "weather": "clear"
+   },
+   "gm": {
+    "coming": {
+     "en": "The joins pay off: questions for Oduya, Pell, Ama and Brannoc, a cup for Sefa. A beat not asked tonight is missed.",
+     "it": "Gli appunti si uniscono: domande per Oduya, Pell, Ama e Brannoc, una tazza per Sefa. Una storia non chiesta stasera è persa."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/evenings/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "evening-4",
+   "kind": "act",
+   "name": {
+    "en": "Charter Night",
+    "it": "La Notte della Carta"
+   },
+   "text": {
+    "en": "The charter is read at midnight. The toll-house’s men are about.",
+    "it": "A mezzanotte si legge la carta. Gli uomini del casello sono in giro."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "event": "charter",
+    "n": 4,
+    "weather": "rain"
+   },
+   "gm": {
+    "coming": {
+     "en": "Every regular offers a hook; Brannoc brings the lease and two toll-house men (the fight may happen); Wenna must decide about the lease. End on the party’s choice of road.",
+     "it": "Ogni cliente fisso offre un aggancio; Brannoc porta l’affitto e due uomini del casello (la rissa può succedere); Wenna deve decidere dell’affitto. Chiudi sulla strada che sceglie il gruppo."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/evenings/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "f_arches",
+   "kind": "clue",
+   "name": {
+    "en": "The drowned arches (Caravan factor)",
+    "it": "Gli archi annegati (Agente di carovana)"
+   },
+   "text": {
+    "en": "From the hill road you can see the old Ninefold Bridge: most of its arches still stand in the river.",
+    "it": "Dalla strada delle colline si vede il vecchio Ponte dei Nove Archi: quasi tutti gli archi sono ancora in piedi nel fiume."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "arches"
+   },
+   "gm": {
+    "behind": {
+     "en": "Seven of nine arches stand; the ninth is the broken one, by the ford.",
+     "it": "Sette archi su nove sono in piedi; il nono è quello rotto, accanto al guado."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "f_toll_up",
+   "kind": "clue",
+   "name": {
+    "en": "The toll (Caravan factor)",
+    "it": "Il pedaggio (Agente di carovana)"
+   },
+   "text": {
+    "en": "After Charter Night the toll goes up by a third on every wagon: it’s in the new schedule.",
+    "it": "Dopo la Notte della Carta il pedaggio aumenta di un terzo su ogni carro: è nella nuova tariffa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "toll"
+   },
+   "gm": {
+    "behind": {
+     "en": "Corin needs the money: the toll bridge itself needs repairs he cannot pay for.",
+     "it": "Corin ha bisogno di soldi: lo stesso ponte del pedaggio ha bisogno di riparazioni che non può pagare."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "faction-coast",
+   "kind": "faction",
+   "name": {
+    "en": "The coast towns’ guild",
+    "it": "La gilda dei paesi della costa"
+   },
+   "text": {
+    "en": "The towns that sent a surveyor up the river.",
+    "it": "I paesi che hanno mandato un rilevatore su per il fiume."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "faction-reed-cutters",
+   "kind": "faction",
+   "name": {
+    "en": "The reed-cutters",
+    "it": "I tagliatori di canne"
+   },
+   "text": {
+    "en": "Good people by the ninth arch.",
+    "it": "Brava gente presso il nono arco."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "faction-reeve",
+   "kind": "faction",
+   "name": {
+    "en": "The reeve’s office",
+    "it": "L’ufficio del podestà"
+   },
+   "text": {
+    "en": "The town’s officials.",
+    "it": "I funzionari della città."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "faction-varrows",
+   "kind": "faction",
+   "name": {
+    "en": "The Varrows of the toll-house",
+    "it": "I Varrow del casello"
+   },
+   "text": {
+    "en": "The family that keeps the toll, and the men it pays.",
+    "it": "La famiglia che tiene il pedaggio, e gli uomini che paga."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "faction-wardens",
+   "kind": "faction",
+   "name": {
+    "en": "The road wardens",
+    "it": "Le guardie della strada"
+   },
+   "text": {
+    "en": "The road patrol, under orders sealed at the toll-house.",
+    "it": "La pattuglia della strada, con ordini sigillati al casello."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "factor",
+   "kind": "npc",
+   "name": {
+    "en": "Caravan factor",
+    "it": "Agente di carovana"
+   },
+   "text": {
+    "en": "keeps the accounts of a wool caravan, in town for the market",
+    "it": "tiene i conti di una carovana della lana, in città per il mercato"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a loud merchant with an abacus on a cord",
+     "it": "un mercante rumoroso con un abaco appeso a un cordino"
+    },
+    "role": {
+     "en": "keeps the accounts of a wool caravan, in town for the market",
+     "it": "tiene i conti di una carovana della lana, in città per il mercato"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/factor",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "finale",
+   "kind": "scene",
+   "name": {
+    "en": "Finale",
+    "it": "Finale"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "ending": true,
+    "files": [
+     "finale"
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/finale.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ford-station",
+   "kind": "location",
+   "name": {
+    "en": "The old ford station",
+    "it": "La vecchia stazione del guado"
+   },
+   "text": {
+    "en": "A way station on the Low Road, where they make smoked tea.",
+    "it": "Una stazione di posta sulla Strada Bassa, dove fanno il tè affumicato."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "g_curse",
+   "kind": "clue",
+   "name": {
+    "en": "The old woman at the toll-house (Young pilgrim)",
+    "it": "La vecchia del casello (Pellegrina giovane)"
+   },
+   "text": {
+    "en": "They say at the well that the toll-house widow is cursed, and screams about the river at night.",
+    "it": "Al pozzo dicono che la vedova del casello è maledetta, e di notte urla del fiume."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "widow"
+   },
+   "gm": {
+    "behind": {
+     "en": "No curse: a sick old woman with a guilty memory.",
+     "it": "Nessuna maledizione: una vecchia malata con un ricordo colpevole."
+    },
+    "truth": "false"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/7",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "g_lights",
+   "kind": "clue",
+   "name": {
+    "en": "The drowned arches (Young pilgrim)",
+    "it": "Gli archi annegati (Pellegrina giovane)"
+   },
+   "text": {
+    "en": "A pilgrim saw lanterns moving at night on the river, down where the old bridge is.",
+    "it": "Una pellegrina ha visto di notte delle lanterne muoversi sul fiume, laggiù dov’è il vecchio ponte."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "arches"
+   },
+   "gm": {
+    "behind": {
+     "en": "The reed-cutters’ lanterns, and on some nights Varrow riders watching the ford.",
+     "it": "Le lanterne dei tagliatori di canne, e certe notti i cavalieri dei Varrow che sorvegliano il guado."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/6",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "grey-men",
+   "kind": "npc",
+   "name": {
+    "en": "Two toll-house men",
+    "it": "Due uomini del casello"
+   },
+   "text": {
+    "en": "Men in grey coats, behind Brannoc on Charter Night.",
+    "it": "Uomini col cappotto grigio, dietro Brannoc la Notte della Carta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "about": {
+     "en": "They mean to take Brannoc into the yard. One of them owes Brannoc a slate.",
+     "it": "Vogliono portare Brannoc in cortile. Uno dei due deve un conto a Brannoc."
+    }
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "handout-board",
+   "kind": "handout",
+   "name": {
+    "en": "The board",
+    "it": "La lavagna"
+   },
+   "text": {
+    "en": "- Small beer — thin and weak, for thirst: 2 cp\n- Ale — brown, brewed in the yard: 4 cp\n- Cider — from the orchards on the Mill Road: 4 cp\n- Mead — heather honey, a small cup: 1 sp\n- Apple must — pressed apples, no alcohol: 3 cp\n- Hearth tea — black and smoky, no alcohol: 2 cp\n- Mint and nettle infusion — green, a little bitter, no alcohol: 2 cp\n- Stew of the day — whatever the market sent, in the big pot: 8 cp\n- Bread and cheese — always in the house: 5 cp\n- Mutton and barley pie — a hand-sized pie, hot from the oven: 12 cp\n- Milestone loaf — the house dish: a round loaf baked around onions and cheese: 15 cp\n- Honey oatcakes — the last thing out of the oven: 4 cp",
+    "it": "- Birra leggera — leggera e debole, per la sete: 2 cp\n- Birra — scura, fatta nel cortile: 4 cp\n- Sidro — dai frutteti della Strada del Mulino: 4 cp\n- Idromele — miele d’erica, una coppa piccola: 1 sp\n- Mosto di mele — mele spremute, senza alcol: 3 cp\n- Tè del focolare — nero e affumicato, senza alcol: 2 cp\n- Infuso di menta e ortica — verde, un po’ amaro, senza alcol: 2 cp\n- Stufato del giorno — quel che ha mandato il mercato, nella pentola grande: 8 cp\n- Pane e formaggio — c’è sempre: 5 cp\n- Torta di montone e orzo — una torta piccola, calda di forno: 12 cp\n- Pagnotta del Miliario — il piatto della casa: una pagnotta tonda cotta attorno a cipolle e formaggio: 15 cp\n- Focaccine d’avena al miele — l’ultima cosa che esce dal forno: 4 cp"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "to": "table"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/menu.json#/items",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "handout-credits",
+   "kind": "handout",
+   "name": {
+    "en": "Credits",
+    "it": "Crediti"
+   },
+   "text": {
+    "en": "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya) This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "it": "The Crooked Milestone, by Marco Montanari, CC BY 4.0 (https://github.com/sirmmo/openizakaya) This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "to": "table"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/CREDITS.md",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "handout-places",
+   "kind": "handout",
+   "name": {
+    "en": "Where to sit",
+    "it": "Dove sedersi"
+   },
+   "text": {
+    "en": "- the hearth bench (seats 1, 2, 3): warm, by the milestone; seat 3 is at the long table’s end\n- the long table (seats 4, 5, 6, 7, 8, 9): six places, three facing three; the gallery looks down on it\n- the counter (seats 10, 11, 12): three stools; the end stool (12) backs onto the Nook’s thin wall\n- the Nook (seats 13, 14): a booth for two, quiet; heard only from inside, or from the counter’s end stool\n- the Snug (seats 15, 16): a booth by the yard door, quiet and draughty\n- the gallery (seats 17, 18): a balcony over the long table: you hear the table below without being part of it\n- the yard (seats 19, 20): outside, by the stable door: the mounting block and the trough; where pipes are smoked",
+    "it": "- la panca del focolare (posti 1, 2, 3): calda, accanto al miliario; il posto 3 è in fondo al tavolo lungo\n- il tavolo lungo (posti 4, 5, 6, 7, 8, 9): sei posti, tre di fronte a tre; la galleria ci guarda sopra\n- il banco (posti 10, 11, 12): tre sgabelli; l’ultimo (12) ha le spalle contro la parete sottile del Nido\n- il Nido (posti 13, 14): una nicchia per due, tranquilla; si sente solo da dentro, o dall’ultimo sgabello del banco\n- il Cantuccio (posti 15, 16): una nicchia vicino alla porta del cortile, tranquilla e piena di spifferi\n- la galleria (posti 17, 18): un ballatoio sopra il tavolo lungo: senti il tavolo di sotto senza farne parte\n- il cortile (posti 19, 20): fuori, vicino alla stalla: il montatoio e l’abbeveratoio; dove si fuma la pipa"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "to": "table"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/areas",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-bailiffs",
+   "kind": "hook",
+   "name": {
+    "en": "Not in here",
+    "it": "Non qui dentro"
+   },
+   "text": {
+    "en": "Two toll-house men mean to take Brannoc into the yard on Charter Night.",
+    "it": "Due uomini del casello vogliono portare Brannoc in cortile la Notte della Carta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "The fight that may happen. It can be talked down, faced down by the wardens, or fought in the yard (never inside: Wenna will not have it).",
+     "it": "La rissa che può succedere. Si può calmare a parole, fermare con le guardie, o combattere in cortile (mai dentro: Wenna non lo permette)."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/4",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-greyroot",
+   "kind": "hook",
+   "name": {
+    "en": "Greyroot and a witness",
+    "it": "Radice grigia e un testimone"
+   },
+   "text": {
+    "en": "Ama asks for greyroot from the drowned arches, and someone to witness and write down what Widow Varrow says.",
+    "it": "Ama chiede radice grigia dagli archi annegati, e qualcuno che faccia da testimone e scriva quel che dice la vedova Varrow."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "Through the toll-house kitchen with Ama’s key; Edda confesses if the party is gentle and honest with her.",
+     "it": "Dalla cucina del casello con la chiave di Ama; Edda confessa se il gruppo è gentile e onesto con lei."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-guide",
+   "kind": "hook",
+   "name": {
+    "en": "Down the Low Road",
+    "it": "Giù per la Strada Bassa"
+   },
+   "text": {
+    "en": "Oduya will guide anyone who comes down the Low Road to the ninth arch, two days, from first light.",
+    "it": "Oduya guiderà chi viene giù per la Strada Bassa fino al nono arco, due giorni, dalla prima luce."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "A road adventure: the ford, Varrow riders, the reed-cutters, Teodor. Walking it proves the road passable.",
+     "it": "Un’avventura di strada: il guado, i cavalieri dei Varrow, i tagliatori di canne, Teodor. Percorrerla dimostra che la strada è percorribile."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-lease",
+   "kind": "hook",
+   "name": {
+    "en": "Whose ground?",
+    "it": "Di chi è il terreno?"
+   },
+   "text": {
+    "en": "Wenna would like to know whose ground the inn stands on before she signs anything.",
+    "it": "Wenna vorrebbe sapere di chi è il terreno della locanda prima di firmare qualcosa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "If the charter falls, so does the lease. Aunt Bet’s deed in the attic says the stone’s ground was never sold.",
+     "it": "Se cade la carta, cade anche l’affitto. L’atto della zia Bet in soffitta dice che il terreno della pietra non è mai stato venduto."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/6",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-ledger",
+   "kind": "hook",
+   "name": {
+    "en": "The strongbox",
+    "it": "La cassaforte"
+   },
+   "text": {
+    "en": "The rest of the old ledger lies in the toll-house strongbox, under the counting-room floor.",
+    "it": "Il resto del vecchio registro è nella cassaforte del casello, sotto il pavimento della sala dei conti."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "A heist or a negotiation: Brannoc can get the party into the counting room; Corin has the key on a chain.",
+     "it": "Un furto o una trattativa: Brannoc può far entrare il gruppo nella sala dei conti; Corin ha la chiave a una catenella."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-map",
+   "kind": "hook",
+   "name": {
+    "en": "A true copy",
+    "it": "Una copia fedele"
+   },
+   "text": {
+    "en": "Pell has a true copy of the survey, with the ford, and wants it carried somewhere it will be believed.",
+    "it": "Pell ha una copia fedele del rilievo, col guado, e vuole che arrivi dove sarà creduta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "The coast towns’ guild, or the square at midnight when the charter is read. Corin will want the copy back.",
+     "it": "La gilda dei paesi della costa, o la piazza a mezzanotte quando si legge la carta. Corin vorrà riavere la copia."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "hook-teodor",
+   "kind": "hook",
+   "name": {
+    "en": "Find Teodor",
+    "it": "Trovare Teodor"
+   },
+   "text": {
+    "en": "Sefa is going down the Low Road at dawn to find her brother, and will pay in coast silver for company.",
+    "it": "Sefa scende per la Strada Bassa all’alba a cercare il fratello, e pagherà in argento della costa chi l’accompagna."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "text": {
+     "en": "He is alive at the reed-cutters’ hut by the ninth arch; Varrow riders watch the ford on some nights.",
+     "it": "È vivo nella capanna dei tagliatori di canne al nono arco; certe notti i cavalieri dei Varrow sorvegliano il guado."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/hooks/5",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-deed",
+   "kind": "item",
+   "name": {
+    "en": "Aunt Bet’s deed",
+    "it": "L’atto della zia Bet"
+   },
+   "text": {
+    "en": "An old deed in the inn’s attic.",
+    "it": "Un vecchio atto nella soffitta della locanda."
+   },
+   "visibility": "gm",
+   "gm": {
+    "says": {
+     "en": "The stone’s ground was never sold.",
+     "it": "Il terreno della pietra non è mai stato venduto."
+    }
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-greyroot",
+   "kind": "item",
+   "name": {
+    "en": "Greyroot",
+    "it": "Radice grigia"
+   },
+   "text": {
+    "en": "A herb that grows only on old wet stone.",
+    "it": "Un’erba che cresce solo sulla pietra vecchia e bagnata."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-lease-letter",
+   "kind": "item",
+   "name": {
+    "en": "The lease letter",
+    "it": "La lettera dell’affitto"
+   },
+   "text": {
+    "en": "The toll-house’s letter about the inn’s lease, which Brannoc brings.",
+    "it": "La lettera del casello sull’affitto della locanda, che porta Brannoc."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-ledger-page",
+   "kind": "item",
+   "name": {
+    "en": "The old ledger page",
+    "it": "La vecchia pagina del registro"
+   },
+   "text": {
+    "en": "A toll-house page thirty years old.",
+    "it": "Una pagina del casello di trent’anni fa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-strongbox-ledger",
+   "kind": "item",
+   "name": {
+    "en": "The strongbox ledger",
+    "it": "Il registro della cassaforte"
+   },
+   "text": {
+    "en": "The rest of that year’s toll-house ledger.",
+    "it": "Il resto del registro del casello di quell’anno."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-survey-copy",
+   "kind": "item",
+   "name": {
+    "en": "Pell’s copy of the survey",
+    "it": "La copia del rilievo di Pell"
+   },
+   "text": {
+    "en": "The roads survey, copied for the reeve’s office.",
+    "it": "Il rilievo delle strade, copiato per l’ufficio del podestà."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-tally",
+   "kind": "item",
+   "name": {
+    "en": "Aunt Bet’s tally",
+    "it": "La tacca della zia Bet"
+   },
+   "text": {
+    "en": "An old tally of the roads, in wood.",
+    "it": "Una vecchia tacca delle strade, nel legno."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "item-teodor-letter",
+   "kind": "item",
+   "name": {
+    "en": "Teodor’s last letter",
+    "it": "L’ultima lettera di Teodor"
+   },
+   "text": {
+    "en": "Sefa carries it.",
+    "it": "Sefa la porta con sé."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "joss",
+   "kind": "npc",
+   "name": {
+    "en": "Joss Merrow",
+    "it": "Joss Merrow"
+   },
+   "text": {
+    "en": "cook and cellarman, says little",
+    "it": "cuoco e cantiniere, parla poco"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "cast": "voice",
+    "role": {
+     "en": "cook and cellarman, says little",
+     "it": "cuoco e cantiniere, parla poco"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/joss",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "k_lease",
+   "kind": "clue",
+   "name": {
+    "en": "The inn’s lease (Wenna)",
+    "it": "L’affitto della locanda (Wenna)"
+   },
+   "text": {
+    "en": "The toll-house owns the ground the inn stands on; after Charter Night the rent doubles.",
+    "it": "Il casello possiede il terreno della locanda; dopo la Notte della Carta l’affitto raddoppia."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "lease"
+   },
+   "gm": {
+    "behind": {
+     "en": "If the charter falls, the toll-house’s claim to the inn’s ground is open to question too.",
+     "it": "Se la carta cade, anche il diritto del casello sul terreno della locanda si può mettere in dubbio."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/9",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "k_song",
+   "kind": "clue",
+   "name": {
+    "en": "The ninth pier (Kit)",
+    "it": "Il nono pilone (Kit)"
+   },
+   "text": {
+    "en": "Kit hums an old ferry song: “…nine for the drowned, and one for the stone, and one for the hand that was paid…”",
+    "it": "Kit canticchia una vecchia canzone del traghetto: «…nove per gli annegati, e una per la pietra, e una per la mano che fu pagata…»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "ninth"
+   },
+   "gm": {
+    "behind": {
+     "en": "A fragment of the ferrymen’s song; see r_song.",
+     "it": "Un frammento della canzone dei traghettatori; vedi r_song."
+    },
+    "truth": "half"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/11",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "k_tally",
+   "kind": "clue",
+   "name": {
+    "en": "The milestone (Wenna)",
+    "it": "Il miliario (Wenna)"
+   },
+   "text": {
+    "en": "Aunt Bet’s old tally of the roads counts five: the fifth is “Low Road, seven leagues, to the coast”.",
+    "it": "La vecchia tacca delle strade della zia Bet ne conta cinque: la quinta è «Strada Bassa, sette leghe, fino alla costa»."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "stone"
+   },
+   "gm": {
+    "behind": {
+     "en": "Seven leagues: within a day’s ride, which is what the charter says.",
+     "it": "Sette leghe: entro un giorno di cavallo, proprio come dice la carta."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/12",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "k_worn",
+   "kind": "clue",
+   "name": {
+    "en": "The milestone (Kit)",
+    "it": "Il miliario (Kit)"
+   },
+   "text": {
+    "en": "Joss says a hundred years of rain wore the milestone’s fourth face smooth.",
+    "it": "Joss dice che cent’anni di pioggia hanno consumato la quarta faccia del miliario."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "stone"
+   },
+   "gm": {
+    "behind": {
+     "en": "Chiselled, thirty years ago, on Aldous Varrow’s orders.",
+     "it": "Scalpellata, trent’anni fa, per ordine di Aldous Varrow."
+    },
+    "truth": "false"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/10",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "keeper-1",
+   "kind": "scene",
+   "name": {
+    "en": "Opening: The eve of the market",
+    "it": "Apertura: La vigilia del mercato"
+   },
+   "text": {
+    "en": "Carts in the square, wool and sheep; a caravan factor at the long table.",
+    "it": "Carri in piazza, lana e pecore; un agente di carovana al tavolo lungo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "keeper-1"
+    ],
+    "opening": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/keeper-1.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "keeper-2",
+   "kind": "scene",
+   "name": {
+    "en": "Opening: The storm",
+    "it": "Apertura: Il temporale"
+   },
+   "text": {
+    "en": "The road patrol and a courier shelter from the storm; people stay late.",
+    "it": "La pattuglia e un corriere si riparano dal temporale; la gente resta fino a tardi."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "keeper-2"
+    ],
+    "opening": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/keeper-2.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "keeper-3",
+   "kind": "scene",
+   "name": {
+    "en": "Opening: The Lantern Fair",
+    "it": "Apertura: La Fiera delle Lanterne"
+   },
+   "text": {
+    "en": "Lanterns in the yard; pilgrims and a minstrel; every regular comes.",
+    "it": "Lanterne in cortile; pellegrini e un menestrello; vengono tutti i clienti fissi."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "keeper-3"
+    ],
+    "opening": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/keeper-3.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "keeper-4",
+   "kind": "scene",
+   "name": {
+    "en": "Opening: Charter Night",
+    "it": "Apertura: La Notte della Carta"
+   },
+   "text": {
+    "en": "The charter is read at midnight. The toll-house’s men are about.",
+    "it": "A mezzanotte si legge la carta. Gli uomini del casello sono in giro."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "files": [
+     "keeper-4"
+    ],
+    "opening": true
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scenes/keeper-4.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "kit",
+   "kind": "npc",
+   "name": {
+    "en": "Kit Ashby",
+    "it": "Kit Ashby"
+   },
+   "text": {
+    "en": "fourteen, runs the plates and every errand",
+    "it": "quattordici anni, porta i piatti e fa ogni commissione"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "cast": "voice",
+    "role": {
+     "en": "fourteen, runs the plates and every errand",
+     "it": "quattordici anni, porta i piatti e fa ogni commissione"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/kit",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-carry",
+   "kind": "lever",
+   "name": {
+    "en": "Carry a letter",
+    "it": "Portare una lettera"
+   },
+   "text": {
+    "en": "Wenna needs a letter carried to the coast towns’ guild, quietly: 3 sp and a meal.",
+    "it": "Wenna ha bisogno di far arrivare una lettera alla gilda dei paesi della costa, senza clamore: 3 ma e un pasto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "lever": "job"
+   },
+   "gm": {
+    "condition": "flag:wenna_chisel"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-cellar",
+   "kind": "lever",
+   "name": {
+    "en": "The cellar door",
+    "it": "La porta della cantina"
+   },
+   "text": {
+    "en": "Joss says something gnaws at the cellar’s old drain, and offers supper for a look.",
+    "it": "Joss dice che qualcosa rosicchia il vecchio scolo della cantina, e offre la cena in cambio di un’occhiata."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "lever": "job"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-room",
+   "kind": "lever",
+   "name": {
+    "en": "A room for the night",
+    "it": "Una stanza per la notte"
+   },
+   "text": {
+    "en": "The back room over the kitchen, warm, two beds: 5 sp a night; the common loft, 1 sp.",
+    "it": "La stanza sul retro sopra la cucina, calda, due letti: 5 ma a notte; il fienile comune, 1 ma."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "lever": "room",
+    "price": 50
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-sergeant",
+   "kind": "lever",
+   "name": {
+    "en": "A sergeant with doubts",
+    "it": "Una sergente con dei dubbi"
+   },
+   "text": {
+    "en": "The road warden doesn’t believe in the beast; treated straight, she looks the other way at the Low Road gate once.",
+    "it": "La guardia non crede alla bestia; trattata con franchezza, una volta guarda dall’altra parte alla porta della Strada Bassa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "lever": "contact"
+   },
+   "gm": {
+    "condition": "heard:conv-wardens"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/5",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-stable",
+   "kind": "lever",
+   "name": {
+    "en": "Stabling",
+    "it": "Stalla"
+   },
+   "text": {
+    "en": "A dry stall and oats: 1 sp a night a horse. Kit will brush it for a copper.",
+    "it": "Un box asciutto e avena: 1 ma a notte per cavallo. Kit lo striglia per un rame."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "lever": "room",
+    "price": 10
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-tally",
+   "kind": "lever",
+   "name": {
+    "en": "Aunt Bet’s tally",
+    "it": "La tacca della zia Bet"
+   },
+   "text": {
+    "en": "Wenna lends the old tally of the roads: proof in wood that the Low Road was counted, seven leagues.",
+    "it": "Wenna presta la vecchia tacca delle strade: la prova, nel legno, che la Strada Bassa veniva contata, sette leghe."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "lever": "favour"
+   },
+   "gm": {
+    "condition": "night:>=3"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/6",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-tinker",
+   "kind": "lever",
+   "name": {
+    "en": "The tinker knows every inn",
+    "it": "Lo stagnino conosce ogni locanda"
+   },
+   "text": {
+    "en": "For a cider, the tinker names an inn on any road and who keeps it.",
+    "it": "Per un sidro, lo stagnino ti dice una locanda su qualunque strada e chi la tiene."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "lever": "contact"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/4",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "lever-yard",
+   "kind": "lever",
+   "name": {
+    "en": "Take it to the yard",
+    "it": "Fuori, in cortile"
+   },
+   "text": {
+    "en": "Trouble inside goes out to the yard: Wenna will bar the door behind it and send Kit for the wardens.",
+    "it": "I guai dentro vanno fuori in cortile: Wenna sbarra la porta dietro di loro e manda Kit a chiamare le guardie."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "lever": "favour"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/levers/7",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "low-road",
+   "kind": "location",
+   "name": {
+    "en": "The Low Road",
+    "it": "La Strada Bassa"
+   },
+   "text": {
+    "en": "The old road down the river to the coast, closed since the Ninefold Bridge fell.",
+    "it": "La vecchia strada lungo il fiume fino alla costa, chiusa da quando è caduto il Ponte dei Nove Archi."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "low-road-gate",
+   "kind": "location",
+   "name": {
+    "en": "The Low Road gate",
+    "it": "La porta della Strada Bassa"
+   },
+   "text": {
+    "en": "Where the road wardens turn travellers back.",
+    "it": "Dove le guardie della strada rimandano indietro i viaggiatori."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "milestone",
+   "kind": "location",
+   "name": {
+    "en": "The milestone",
+    "it": "Il miliario"
+   },
+   "text": {
+    "en": "The old stone the inn is built around. Three faces give the distances to the North Road, the Salt Road and the Mill Road; the fourth is smooth.",
+    "it": "La vecchia pietra attorno a cui è costruita la locanda. Tre facce danno le distanze per la Strada del Nord, la Strada del Sale e la Strada del Mulino; la quarta è liscia."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "minstrel",
+   "kind": "npc",
+   "name": {
+    "en": "Minstrel",
+    "it": "Menestrello"
+   },
+   "text": {
+    "en": "collects old songs from every town on the river",
+    "it": "raccoglie vecchie canzoni da ogni paese sul fiume"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a minstrel with a cittern in oilcloth and a notebook full of verses",
+     "it": "un menestrello con una cetra avvolta nella tela cerata e un quaderno pieno di versi"
+    },
+    "role": {
+     "en": "collects old songs from every town on the river",
+     "it": "raccoglie vecchie canzoni da ogni paese sul fiume"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/minstrel",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ninefold-bridge",
+   "kind": "location",
+   "name": {
+    "en": "The Ninefold Bridge",
+    "it": "Il Ponte dei Nove Archi"
+   },
+   "text": {
+    "en": "The old bridge downstream; most of its arches still stand in the river.",
+    "it": "Il vecchio ponte a valle; quasi tutti gli archi sono ancora in piedi nel fiume."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "ninth-arch",
+   "kind": "location",
+   "name": {
+    "en": "The ninth arch",
+    "it": "Il nono arco"
+   },
+   "text": {
+    "en": "The broken arch, by the ford.",
+    "it": "L’arco rotto, accanto al guado."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "o_lastcaravan",
+   "kind": "clue",
+   "name": {
+    "en": "The Low Road (Oduya)",
+    "it": "La Strada Bassa (Oduya)"
+   },
+   "text": {
+    "en": "Oduya drove the last wagons over the Ninefold Bridge on the Low Road, the spring it fell.",
+    "it": "Oduya ha guidato gli ultimi carri sul Ponte dei Nove Archi, sulla Strada Bassa, la primavera che cadde."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "lowroad"
+   },
+   "gm": {
+    "behind": {
+     "en": "She did drive the last wagons over; it was the morning before the ninth arch went.",
+     "it": "Ha davvero guidato gli ultimi carri; era la mattina prima che cadesse il nono arco."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/notes/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "o_ninth_pier",
+   "kind": "clue",
+   "name": {
+    "en": "The ninth pier (Oduya)",
+    "it": "Il nono pilone (Oduya)"
+   },
+   "text": {
+    "en": "The night before the bridge fell, Oduya saw men with picks and a shuttered lantern at its ninth pier.",
+    "it": "La notte prima che il ponte cadesse, Oduya vide uomini con picconi e una lanterna schermata al nono pilone."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "ninth"
+   },
+   "gm": {
+    "behind": {
+     "en": "Varrow’s hired men, undermining the pier. One of them still lives, as a ferryman’s widower on the coast.",
+     "it": "Uomini pagati dai Varrow, che scalzavano il pilone. Uno di loro è ancora vivo, vedovo di una traghettatrice sulla costa."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/notes/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "oduya",
+   "kind": "npc",
+   "name": {
+    "en": "Oduya Fenn",
+    "it": "Oduya Fenn"
+   },
+   "text": {
+    "en": "retired caravan guard, sixty-one, counts everything",
+    "it": "guardia di carovana in pensione, sessantun anni, conta tutto"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "regular",
+    "looks": {
+     "en": "a tall woman in a salt-white scarf, sixty or so, who counts her steps",
+     "it": "una donna alta con una sciarpa bianca di sale, sui sessanta, che conta i passi"
+    },
+    "role": {
+     "en": "retired caravan guard, sixty-one, counts everything",
+     "it": "guardia di carovana in pensione, sessantun anni, conta tutto"
+    },
+    "seat": 1
+   },
+   "gm": {
+    "wants": {
+     "en": "To see the ninth pier in daylight, and be sure.",
+     "it": "Vedere il nono pilone alla luce del giorno, ed esserne sicura."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/person",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "oduya-1",
+   "kind": "scene",
+   "name": {
+    "en": "The smooth face",
+    "it": "La faccia liscia"
+   },
+   "text": {
+    "en": "She reads the milestone’s distances, and the face that says nothing.",
+    "it": "Legge le distanze del miliario, e la faccia che non dice niente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 1,
+    "files": [
+     "oduya-1-door",
+     "oduya-1-served"
+    ],
+    "regular": "oduya",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/arc/beats/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "oduya-2",
+   "kind": "scene",
+   "name": {
+    "en": "A line on a map",
+    "it": "Una linea su una mappa"
+   },
+   "text": {
+    "en": "Pell asks her about a road the stone doesn’t count.",
+    "it": "Pell le chiede di una strada che la pietra non conta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 2,
+    "files": [
+     "conv-oduya-pell"
+    ],
+    "regular": "oduya",
+    "visit": "conversation",
+    "weeks": [
+     2,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/arc/beats/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "oduya-3",
+   "kind": "scene",
+   "name": {
+    "en": "The second watch",
+    "it": "Il secondo turno"
+   },
+   "text": {
+    "en": "What she saw at the ninth pier, the night before the bridge fell.",
+    "it": "Cosa vide al nono pilone, la notte prima che cadesse il ponte."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 3,
+    "files": [
+     "oduya-3-ninth"
+    ],
+    "regular": "oduya",
+    "visit": "question",
+    "weeks": [
+     3,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/arc/beats/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "oduya-4",
+   "kind": "scene",
+   "name": {
+    "en": "First light",
+    "it": "Prima luce"
+   },
+   "text": {
+    "en": "She will walk the Low Road again, and asks who comes.",
+    "it": "Percorrerà di nuovo la Strada Bassa, e chiede chi viene."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 4,
+    "files": [
+     "oduya-4-road"
+    ],
+    "regular": "oduya",
+    "visit": "greet",
+    "weeks": [
+     4,
+     4
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/oduya.json#/arc/beats/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "p_clerk",
+   "kind": "clue",
+   "name": {
+    "en": "The reeve and the clerk (Pell)",
+    "it": "Il podestà e il cancelliere (Pell)"
+   },
+   "text": {
+    "en": "The reeve’s clerk wants one road left off Pell’s copy of the survey: “the sheet is too crowded”.",
+    "it": "Il cancelliere del podestà vuole che Pell lasci fuori una strada dalla copia del rilievo: «il foglio è troppo affollato»."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "reeve"
+   },
+   "gm": {
+    "behind": {
+     "en": "The clerk is paid by Corin Varrow; the reeve knows and prefers not to.",
+     "it": "Il cancelliere è pagato da Corin Varrow; il podestà lo sa e preferisce non saperlo."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/notes/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "p_fourth_road",
+   "kind": "clue",
+   "name": {
+    "en": "The Low Road (Pell)",
+    "it": "La Strada Bassa (Pell)"
+   },
+   "text": {
+    "en": "Pell’s survey sheet, four weeks old, marks the old Low Road along the river as passable, with a ford.",
+    "it": "Il foglio del rilievo di Pell, vecchio di quattro settimane, segna la vecchia Strada Bassa lungo il fiume come percorribile, con un guado."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "lowroad"
+   },
+   "gm": {
+    "behind": {
+     "en": "The Low Road is passable on foot and by light cart at summer’s end, by the ford at the ninth arch.",
+     "it": "La Strada Bassa a fine estate si percorre a piedi e con carri leggeri, dal guado del nono arco."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/notes/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "p_margin",
+   "kind": "clue",
+   "name": {
+    "en": "The survey (Pell)",
+    "it": "Il rilievo (Pell)"
+   },
+   "text": {
+    "en": "In the survey’s margin: “Ford by the ninth arch, knee-deep at summer’s end. Tell no one at the toll-house.”",
+    "it": "Sul margine del rilievo: «Guado al nono arco, al ginocchio a fine estate. Non ditelo a nessuno del casello.»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "survey"
+   },
+   "gm": {
+    "behind": {
+     "en": "Teodor guessed the toll-house would not want the ford found; he was right.",
+     "it": "Teodor aveva capito che il casello non voleva che si trovasse il guado; aveva ragione."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/notes/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "p_survey",
+   "kind": "clue",
+   "name": {
+    "en": "The survey (Pell)",
+    "it": "Il rilievo (Pell)"
+   },
+   "text": {
+    "en": "Pell is copying the roads survey for the reeve’s office, from the surveyor’s own sheets.",
+    "it": "Pell copia il rilievo delle strade per l’ufficio del podestà, dai fogli del rilevatore."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "survey"
+   },
+   "gm": {
+    "behind": {
+     "en": "Teodor sent his sheets ahead by the relay before going down the river road.",
+     "it": "Teodor ha mandato avanti i fogli con la staffetta prima di scendere per la strada del fiume."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/notes/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pell",
+   "kind": "npc",
+   "name": {
+    "en": "Pell Quillan",
+    "it": "Pell Quillan"
+   },
+   "text": {
+    "en": "scribe, thirty-four, ink to the knuckles",
+    "it": "scrivano, trentaquattro anni, inchiostro fino alle nocche"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "regular",
+    "looks": {
+     "en": "a thin man with ink to the knuckles, hugging a leather map tube",
+     "it": "un uomo magro con l’inchiostro fino alle nocche, che stringe un tubo da mappe di cuoio"
+    },
+    "role": {
+     "en": "scribe, thirty-four, ink to the knuckles",
+     "it": "scrivano, trentaquattro anni, inchiostro fino alle nocche"
+    },
+    "seat": 12
+   },
+   "gm": {
+    "wants": {
+     "en": "A true map on a wall, and nobody hurt for it.",
+     "it": "Una mappa vera su un muro, e nessuno che si faccia male per questo."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/person",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pell-1",
+   "kind": "scene",
+   "name": {
+    "en": "A crowded sheet",
+    "it": "Un foglio affollato"
+   },
+   "text": {
+    "en": "He copies a survey, and the clerk wants a road left off.",
+    "it": "Copia un rilievo, e il cancelliere vuole togliere una strada."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 1,
+    "files": [
+     "pell-1-door",
+     "pell-1-order"
+    ],
+    "regular": "pell",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/arc/beats/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pell-2",
+   "kind": "scene",
+   "name": {
+    "en": "A hook on every r",
+    "it": "Un gancetto su ogni r"
+   },
+   "text": {
+    "en": "Sefa reads her brother’s hand on Pell’s sheet.",
+    "it": "Sefa riconosce la scrittura del fratello sul foglio di Pell."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 2,
+    "files": [
+     "conv-pell-sefa"
+    ],
+    "regular": "pell",
+    "visit": "conversation",
+    "weeks": [
+     2,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/arc/beats/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pell-3",
+   "kind": "scene",
+   "name": {
+    "en": "The margin",
+    "it": "Il margine"
+   },
+   "text": {
+    "en": "The surveyor’s note: a ford, and a warning about the toll-house.",
+    "it": "La nota del rilevatore: un guado, e un avvertimento sul casello."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 3,
+    "files": [
+     "pell-3-margin"
+    ],
+    "regular": "pell",
+    "visit": "question",
+    "weeks": [
+     3,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/arc/beats/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pell-4",
+   "kind": "scene",
+   "name": {
+    "en": "A true copy",
+    "it": "Una copia fedele"
+   },
+   "text": {
+    "en": "He brings the Low Road on paper, and asks who will walk it.",
+    "it": "Porta la Strada Bassa su carta, e chiede chi la percorrerà."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 4,
+    "files": [
+     "pell-4-copy"
+    ],
+    "regular": "pell",
+    "visit": "greet",
+    "weeks": [
+     4,
+     4
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/pell.json#/arc/beats/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pilgrim-elder",
+   "kind": "npc",
+   "name": {
+    "en": "Elder pilgrim",
+    "it": "Pellegrino anziano"
+   },
+   "text": {
+    "en": "walking to the spring at the river’s head, for the ninth year",
+    "it": "in cammino verso la sorgente del fiume, per il nono anno"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "an old pilgrim with a staff worn shiny at the grip",
+     "it": "un vecchio pellegrino con un bastone lucido dove lo impugna"
+    },
+    "role": {
+     "en": "walking to the spring at the river’s head, for the ninth year",
+     "it": "in cammino verso la sorgente del fiume, per il nono anno"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/pilgrim-elder",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "pilgrim-young",
+   "kind": "npc",
+   "name": {
+    "en": "Young pilgrim",
+    "it": "Pellegrina giovane"
+   },
+   "text": {
+    "en": "on her first pilgrimage, with blisters",
+    "it": "al suo primo pellegrinaggio, con le vesciche"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a young pilgrim limping on blistered feet",
+     "it": "una pellegrina giovane che zoppica per le vesciche"
+    },
+    "role": {
+     "en": "on her first pilgrimage, with blisters",
+     "it": "al suo primo pellegrinaggio, con le vesciche"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/pilgrim-young",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "r_song",
+   "kind": "clue",
+   "name": {
+    "en": "The ninth pier (Minstrel)",
+    "it": "Il nono pilone (Menestrello)"
+   },
+   "text": {
+    "en": "The ferrymen’s song: “Count nine for the drowned, and one for the stone, and one for the hand that was paid”; its last verse came after the bridge fell.",
+    "it": "La canzone dei traghettatori: «Contane nove per gli annegati, e una per la pietra, e una per la mano che fu pagata»; l’ultima strofa è venuta dopo la caduta del ponte."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "ninth"
+   },
+   "gm": {
+    "behind": {
+     "en": "The ferrymen guessed right about the hand that was paid; nobody drowned.",
+     "it": "I traghettatori avevano indovinato la mano pagata; nessuno è annegato."
+    },
+    "truth": "half"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/8",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "reed-cutters-hut",
+   "kind": "location",
+   "name": {
+    "en": "The reed-cutters’ hut",
+    "it": "La capanna dei tagliatori di canne"
+   },
+   "text": {
+    "en": "By the ninth arch.",
+    "it": "Presso il nono arco."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "reeve",
+   "kind": "npc",
+   "name": {
+    "en": "Reeve Haskett",
+    "it": "Il podestà Haskett"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "Reeve Haskett, the town’s official: lazy rather than wicked, and fed every week at the toll-house.",
+     "it": "Il podestà Haskett, il funzionario della città: pigro più che malvagio, e nutrito ogni settimana al casello."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/offstage/reeve",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "s_brother",
+   "kind": "clue",
+   "name": {
+    "en": "The survey (Sefa)",
+    "it": "Il rilievo (Sefa)"
+   },
+   "text": {
+    "en": "Sefa’s brother Teodor Ilun drew the survey Pell is copying; he went down the river road to finish it and hasn’t come back.",
+    "it": "Il fratello di Sefa, Teodor Ilun, ha disegnato il rilievo che Pell copia; è sceso per la strada del fiume a finirlo e non è tornato."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "survey"
+   },
+   "gm": {
+    "behind": {
+     "en": "Teodor is alive: see the undercurrent.",
+     "it": "Teodor è vivo: vedi il sottofondo."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/notes/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "s_hut",
+   "kind": "clue",
+   "name": {
+    "en": "The surveyor (Sefa)",
+    "it": "Il rilevatore (Sefa)"
+   },
+   "text": {
+    "en": "Teodor’s last page: “reed-cutters by the ninth arch, good people, smoked tea.”",
+    "it": "L’ultima pagina di Teodor: «tagliatori di canne vicino al nono arco, brava gente, tè affumicato.»"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "teodor"
+   },
+   "gm": {
+    "behind": {
+     "en": "He is there, in the reed-cutters’ hut, with a broken leg.",
+     "it": "È lì, nella capanna dei tagliatori di canne, con una gamba rotta."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/notes/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "s_letter",
+   "kind": "clue",
+   "name": {
+    "en": "The surveyor (Sefa)",
+    "it": "Il rilevatore (Sefa)"
+   },
+   "text": {
+    "en": "Teodor’s letter: something on the river road will make the coast towns rich and one family very poor; avoid the toll-house.",
+    "it": "La lettera di Teodor: qualcosa sulla strada del fiume renderà ricchi i paesi della costa e molto povera una famiglia; stare lontani dal casello."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "teodor"
+   },
+   "gm": {
+    "behind": {
+     "en": "The “one family” is the Varrows.",
+     "it": "La «famiglia» sono i Varrow."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/notes/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "s_twocups",
+   "kind": "clue",
+   "name": {
+    "en": "The surveyor (Sefa)",
+    "it": "Il rilevatore (Sefa)"
+   },
+   "text": {
+    "en": "Every evening Sefa orders two cups of hearth tea in the Nook and leaves one for someone who doesn’t come.",
+    "it": "Ogni sera Sefa ordina due tazze di tè del focolare nel Nido e ne lascia una per qualcuno che non arriva."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "teodor"
+   },
+   "gm": {
+    "behind": {
+     "en": "The second cup is for Teodor.",
+     "it": "La seconda tazza è per Teodor."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/notes/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-ama",
+   "kind": "secret",
+   "name": {
+    "en": "Ama’s secret",
+    "it": "Il segreto di Ama"
+   },
+   "text": {
+    "en": "She has guessed what the widow wants to confess, and is afraid of what Corin will do.",
+    "it": "Ha capito cosa vuole confessare la vedova, e ha paura di cosa farà Corin."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/regulars/ama/secret",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-beast",
+   "kind": "secret",
+   "name": {
+    "en": "There is no beast",
+    "it": "Non c’è nessuna bestia"
+   },
+   "text": {
+    "en": "The toll-house started the story of the beast; the road wardens close the Low Road gate on its sealed orders.",
+    "it": "La storia della bestia l’ha cominciata il casello; le guardie chiudono la porta della Strada Bassa con i suoi ordini sigillati."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-brannoc",
+   "kind": "secret",
+   "name": {
+    "en": "Brannoc’s secret",
+    "it": "Il segreto di Brannoc"
+   },
+   "text": {
+    "en": "He has the old ledger page in his coat and could open the strongbox with a borrowed key.",
+    "it": "Ha la vecchia pagina del registro nel cappotto e potrebbe aprire la cassaforte con una chiave presa in prestito."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/regulars/brannoc/secret",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-charter",
+   "kind": "secret",
+   "name": {
+    "en": "The charter holds only while no other road crosses",
+    "it": "La carta vale solo finché nessun’altra strada attraversa"
+   },
+   "text": {
+    "en": "The toll charter holds “while no other road crosses the river within a day’s ride”. Proved passable before Charter Night, the Low Road ends the toll.",
+    "it": "La carta del pedaggio vale «finché nessun’altra strada attraversa il fiume entro un giorno di cavallo». Dimostrata percorribile prima della Notte della Carta, la Strada Bassa mette fine al pedaggio."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-chiselled",
+   "kind": "secret",
+   "name": {
+    "en": "The fourth face was chiselled off",
+    "it": "La quarta faccia fu scalpellata"
+   },
+   "text": {
+    "en": "The milestone’s fourth face did not wear smooth: it was cut away on Aldous Varrow’s orders, so the stone would stop counting the Low Road.",
+    "it": "La quarta faccia del miliario non si è consumata: è stata tagliata via per ordine di Aldous Varrow, perché la pietra smettesse di contare la Strada Bassa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-edda",
+   "kind": "secret",
+   "name": {
+    "en": "Edda Varrow knew",
+    "it": "Edda Varrow sapeva"
+   },
+   "text": {
+    "en": "The widow has known for thirty years what her husband paid for. She is dying, and means to confess before the charter is renewed.",
+    "it": "La vedova sa da trent’anni che cosa pagò il marito. Sta morendo, e vuole confessare prima che la carta sia rinnovata."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-lease",
+   "kind": "secret",
+   "name": {
+    "en": "The inn’s ground was never sold",
+    "it": "Il terreno della locanda non fu mai venduto"
+   },
+   "text": {
+    "en": "The stone’s ground was never sold to the toll-house: if the charter falls, its claim on the inn’s ground falls with it.",
+    "it": "Il terreno della pietra non fu mai venduto al casello: se cade la carta, cade con lei il suo diritto sul terreno della locanda."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-ledger",
+   "kind": "secret",
+   "name": {
+    "en": "The ledger names the pier men",
+    "it": "Il registro fa i nomi degli uomini del pilone"
+   },
+   "text": {
+    "en": "The strongbox under the counting-room floor holds the rest of that year’s ledger: the men, the sum and the date.",
+    "it": "La cassaforte sotto il pavimento della sala dei conti tiene il resto del registro di quell’anno: gli uomini, la somma e la data."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-low-road",
+   "kind": "secret",
+   "name": {
+    "en": "The Low Road is passable",
+    "it": "La Strada Bassa è percorribile"
+   },
+   "text": {
+    "en": "On foot and by light cart at summer’s end, by the ford at the ninth arch: two days to the coast.",
+    "it": "A piedi e con carri leggeri a fine estate, dal guado del nono arco: due giorni fino alla costa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-oduya",
+   "kind": "secret",
+   "name": {
+    "en": "Oduya’s secret",
+    "it": "Il segreto di Oduya"
+   },
+   "text": {
+    "en": "She saw the sabotage at nineteen and has told herself for thirty years that she misremembered.",
+    "it": "Ha visto il sabotaggio a diciannove anni e per trent’anni si è detta che ricordava male."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/regulars/oduya/secret",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-pell",
+   "kind": "secret",
+   "name": {
+    "en": "Pell’s secret",
+    "it": "Il segreto di Pell"
+   },
+   "text": {
+    "en": "He is being paid to falsify the copy, and is too honest to do it well.",
+    "it": "Lo pagano per falsificare la copia, ed è troppo onesto per farlo bene."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/regulars/pell/secret",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-sabotage",
+   "kind": "secret",
+   "name": {
+    "en": "The ninth pier was undermined",
+    "it": "Il nono pilone fu scalzato"
+   },
+   "text": {
+    "en": "Thirty years ago Aldous Varrow paid men to undermine the Ninefold Bridge’s ninth pier. The spring flood did the rest.",
+    "it": "Trent’anni fa Aldous Varrow pagò degli uomini perché scalzassero il nono pilone del Ponte dei Nove Archi. La piena di primavera fece il resto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-sefa",
+   "kind": "secret",
+   "name": {
+    "en": "Sefa’s secret",
+    "it": "Il segreto di Sefa"
+   },
+   "text": {
+    "en": "Her brother’s letter warned her off the toll-house; she has told no one in town who she is.",
+    "it": "La lettera del fratello la metteva in guardia dal casello; in città non ha detto a nessuno chi è."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/regulars/sefa/secret",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-survey",
+   "kind": "secret",
+   "name": {
+    "en": "The survey is to be falsified",
+    "it": "Il rilievo va falsificato"
+   },
+   "text": {
+    "en": "The reeve’s clerk is paid by the toll-house to have the Low Road left off the survey; the reeve looks away.",
+    "it": "Il cancelliere del podestà è pagato dal casello perché la Strada Bassa resti fuori dal rilievo; il podestà guarda altrove."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "secret-teodor",
+   "kind": "secret",
+   "name": {
+    "en": "Teodor Ilun is alive",
+    "it": "Teodor Ilun è vivo"
+   },
+   "text": {
+    "en": "Hurt on the road by Varrow riders four weeks ago, the surveyor lies with a broken leg in the reed-cutters’ hut by the ninth arch.",
+    "it": "Ferito sulla strada dai cavalieri dei Varrow quattro settimane fa, il rilevatore giace con una gamba rotta nella capanna dei tagliatori di canne presso il nono arco."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "sefa",
+   "kind": "npc",
+   "name": {
+    "en": "Sefa Ilun",
+    "it": "Sefa Ilun"
+   },
+   "text": {
+    "en": "glassmaker from the coast towns, twenty-eight, waiting for someone",
+    "it": "vetraia dei paesi della costa, ventotto anni, aspetta qualcuno"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "regular",
+    "looks": {
+     "en": "a young woman in a coast-cut coat who orders two cups",
+     "it": "una giovane con un cappotto di taglio costiero che ordina due tazze"
+    },
+    "role": {
+     "en": "glassmaker from the coast towns, twenty-eight, waiting for someone",
+     "it": "vetraia dei paesi della costa, ventotto anni, aspetta qualcuno"
+    },
+    "seat": 13
+   },
+   "gm": {
+    "wants": {
+     "en": "Her brother, alive.",
+     "it": "Suo fratello, vivo."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/person",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "sefa-1",
+   "kind": "scene",
+   "name": {
+    "en": "Two cups",
+    "it": "Due tazze"
+   },
+   "text": {
+    "en": "She waits in the Nook for someone who is late.",
+    "it": "Aspetta nel Nido qualcuno che è in ritardo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 1,
+    "files": [
+     "sefa-1-door"
+    ],
+    "regular": "sefa",
+    "visit": "greet",
+    "weeks": [
+     1,
+     2
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/arc/beats/0",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "sefa-2",
+   "kind": "scene",
+   "name": {
+    "en": "The letter",
+    "it": "La lettera"
+   },
+   "text": {
+    "en": "Her brother’s last letter: the river road, and one family very poor.",
+    "it": "L’ultima lettera del fratello: la strada del fiume, e una famiglia molto povera."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 2,
+    "files": [
+     "sefa-2-letter"
+    ],
+    "regular": "sefa",
+    "visit": "served",
+    "weeks": [
+     2,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/arc/beats/1",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "sefa-3",
+   "kind": "scene",
+   "name": {
+    "en": "Smoked tea",
+    "it": "Tè affumicato"
+   },
+   "text": {
+    "en": "A cup for the empty seat, and where he meant to stop.",
+    "it": "Una tazza per il posto vuoto, e dove voleva fermarsi."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 3,
+    "files": [
+     "sefa-3-cups"
+    ],
+    "regular": "sefa",
+    "visit": "gesture",
+    "weeks": [
+     3,
+     3
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/arc/beats/2",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "sefa-4",
+   "kind": "scene",
+   "name": {
+    "en": "This end",
+    "it": "Da questa parte"
+   },
+   "text": {
+    "en": "She is done waiting, and goes down the Low Road at dawn.",
+    "it": "Ha finito di aspettare, e all’alba scende per la Strada Bassa."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "beat": 4,
+    "files": [
+     "sefa-4-waiting"
+    ],
+    "regular": "sefa",
+    "visit": "greet",
+    "weeks": [
+     4,
+     4
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/people/sefa.json#/arc/beats/3",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "srd-5.2.1",
+   "kind": "ruleset",
+   "name": {
+    "en": "SRD 5.2.1",
+    "it": "SRD 5.2.1"
+   },
+   "text": {
+    "en": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "it": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "system": "srd-5.2.1",
+   "gm": {
+    "about": {
+     "en": "Optional hints for a fifth-edition table. Every check is a suggestion; the story works without rolling anything.",
+     "it": "Suggerimenti facoltativi per un tavolo di quinta edizione. Ogni prova è un suggerimento; la storia funziona senza tirare niente."
+    },
+    "creatures": {
+     "en": "If the bailiffs come to blows in the yard, use the SRD’s Tough for each grey man (or Guard for the road wardens, if they step in). Nobody draws steel unless a player does.",
+     "it": "Se gli ufficiali vengono alle mani in cortile, usa il Tough dell’SRD per ognuno degli uomini in grigio (o la Guard per le guardie, se intervengono). Nessuno sguaina una lama se non lo fa un giocatore."
+    },
+    "levers": {
+     "en": "Lodging and food are in the module’s coins (cp, sp, gp). A night of good talk at the inn may be worth Heroic Inspiration for a player who listened well; never for drinking.",
+     "it": "Alloggio e cibo sono nelle monete del modulo (mr, ma, mo). Una serata di buone conversazioni può valere l’Ispirazione Eroica per chi ha ascoltato bene; mai per aver bevuto."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/rules/srd-5.2.1",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "statblock-guard",
+   "kind": "statblock",
+   "name": {
+    "en": "Guard",
+    "it": "Guard"
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "srdName": "Guard"
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "statblock-tough",
+   "kind": "statblock",
+   "name": {
+    "en": "Tough",
+    "it": "Tough"
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "srdName": "Tough"
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "srd-5.2.1"
+   }
+  },
+  {
+   "id": "teodor",
+   "kind": "npc",
+   "name": {
+    "en": "Teodor Ilun",
+    "it": "Teodor Ilun"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "offstage": true
+   },
+   "gm": {
+    "about": {
+     "en": "Teodor Ilun, the surveyor, thirty-one, Sefa’s brother: alive, leg broken, sheltered by reed-cutters at the ninth arch.",
+     "it": "Teodor Ilun, il rilevatore, trentun anni, fratello di Sefa: vivo, gamba rotta, nascosto dai tagliatori di canne al nono arco."
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/offstage/teodor",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "tinker",
+   "kind": "npc",
+   "name": {
+    "en": "Tinker",
+    "it": "Stagnino"
+   },
+   "text": {
+    "en": "mends pots and buckles, and knows every inn on three roads",
+    "it": "ripara pentole e fibbie, e conosce ogni locanda su tre strade"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a tinker hung with pans who greets the keeper by name",
+     "it": "uno stagnino carico di pentole che saluta la locandiera per nome"
+    },
+    "role": {
+     "en": "mends pots and buckles, and knows every inn on three roads",
+     "it": "ripara pentole e fibbie, e conosce ogni locanda su tre strade"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/tinker",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "toll-bridge",
+   "kind": "location",
+   "name": {
+    "en": "The toll bridge",
+    "it": "Il ponte del pedaggio"
+   },
+   "text": {
+    "en": "The only bridge over the river within a day’s ride, as far as anyone in town will say.",
+    "it": "L’unico ponte sul fiume entro un giorno di cavallo, a sentire chiunque in città."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "toll-house",
+   "kind": "location",
+   "name": {
+    "en": "The toll-house",
+    "it": "Il casello"
+   },
+   "text": {
+    "en": "The Varrows’ house by the toll bridge, where the toll is kept.",
+    "it": "La casa dei Varrow accanto al ponte del pedaggio, dove si tiene il pedaggio."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "undercurrent",
+   "kind": "secret",
+   "name": {
+    "en": "The undercurrent",
+    "it": "La corrente sotterranea"
+   },
+   "visibility": "gm",
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/gm.json#/undercurrent",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "venue",
+   "kind": "location",
+   "name": {
+    "en": "the Crooked Milestone",
+    "it": "il Miliario Storto"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "seats": 20,
+    "sign": "Inn"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/module.json#/venueName",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "venue-plan",
+   "kind": "map",
+   "name": {
+    "en": "The Crooked Milestone: the floor plan",
+    "it": "Il Miliario Storto: la pianta"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "files": [
+     "maps/venue-en.ofm-scene.json",
+     "maps/venue-it.ofm-scene.json"
+    ],
+    "format": "ofm-scene/1",
+    "size": [
+     18,
+     12
+    ]
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/scene.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "w_orders",
+   "kind": "clue",
+   "name": {
+    "en": "The beast in the river (Road warden)",
+    "it": "La bestia nel fiume (Guardia della strada)"
+   },
+   "text": {
+    "en": "The road wardens turn travellers back at the Low Road gate, “for the beast”, on orders sealed at the toll-house.",
+    "it": "Le guardie rimandano indietro i viaggiatori alla porta della Strada Bassa, «per la bestia», con ordini sigillati al casello."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "beast"
+   },
+   "gm": {
+    "behind": {
+     "en": "The orders are real; the beast is not. The sergeant suspects as much.",
+     "it": "Gli ordini sono veri; la bestia no. La sergente lo sospetta."
+    },
+    "truth": "half"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/4",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "w_reeve_dines",
+   "kind": "clue",
+   "name": {
+    "en": "The reeve and the clerk (Road warden)",
+    "it": "Il podestà e il cancelliere (Guardia della strada)"
+   },
+   "text": {
+    "en": "The reeve dines at the toll-house every week.",
+    "it": "Il podestà cena al casello ogni settimana."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "subject": "reeve"
+   },
+   "gm": {
+    "behind": {
+     "en": "Every week, and he never pays.",
+     "it": "Ogni settimana, e non paga mai."
+    },
+    "truth": "true"
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/notes.json#/notes/5",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "warden-recruit",
+   "kind": "npc",
+   "name": {
+    "en": "Young warden",
+    "it": "Guardia giovane"
+   },
+   "text": {
+    "en": "three months in the patrol, asks too many questions",
+    "it": "da tre mesi nella pattuglia, fa troppe domande"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a very young road warden, uniform too big",
+     "it": "una guardia giovanissima, la divisa troppo grande"
+    },
+    "role": {
+     "en": "three months in the patrol, asks too many questions",
+     "it": "da tre mesi nella pattuglia, fa troppe domande"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/warden-recruit",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "warden-sergeant",
+   "kind": "npc",
+   "name": {
+    "en": "Road warden",
+    "it": "Guardia della strada"
+   },
+   "text": {
+    "en": "a sergeant of the road patrol, twenty years on the Toll Road",
+    "it": "una sergente della pattuglia, vent’anni sulla Strada del Pedaggio"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "cast": "walkin",
+    "looks": {
+     "en": "a road warden with a sergeant’s knot on her shoulder",
+     "it": "una guardia della strada col nodo da sergente sulla spalla"
+    },
+    "role": {
+     "en": "a sergeant of the road patrol, twenty years on the Toll Road",
+     "it": "una sergente della pattuglia, vent’anni sulla Strada del Pedaggio"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/warden-sergeant",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "wendle-cross",
+   "kind": "location",
+   "name": {
+    "en": "Wendle Cross",
+    "it": "Wendle Cross"
+   },
+   "text": {
+    "en": "A market town at a crossroads on the river Wendle. Rename it to fit your world.",
+    "it": "Una città di mercato a un crocevia sul fiume Wendle. Rinominala come serve al tuo mondo."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "wenna",
+   "kind": "npc",
+   "name": {
+    "en": "Wenna Tarrow",
+    "it": "Wenna Tarrow"
+   },
+   "text": {
+    "en": "who keeps the Crooked Milestone",
+    "it": "che manda avanti il Miliario Storto"
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "data": {
+    "cast": "host",
+    "role": {
+     "en": "who keeps the Crooked Milestone",
+     "it": "che manda avanti il Miliario Storto"
+    }
+   },
+   "provenance": {
+    "origin": "openizakaya:crooked-milestone/data/cast.json#/people/wenna",
+    "source": "crooked-milestone"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "a_confess",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_confess",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_greyroot",
+   "type": "leads_to",
+   "to": "ama-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Tell Ama that the arches of the old bridge still stand in running water: greyroot?",
+     "it": "Di’ ad Ama che gli archi del vecchio ponte sono ancora in piedi nell’acqua corrente: radice grigia?"
+    },
+    "join": "arches",
+    "joinKind": "question",
+    "short": {
+     "en": "Tell Ama about the arches",
+     "it": "Parla ad Ama degli archi"
+    }
+   }
+  },
+  {
+   "from": "a_patron",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_widow",
+   "type": "points_to",
+   "to": "secret-ama",
+   "visibility": "gm"
+  },
+  {
+   "from": "a_widow",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "aldous",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "appears_in",
+   "to": "ama-1",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "appears_in",
+   "to": "ama-2",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "appears_in",
+   "to": "ama-3",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "appears_in",
+   "to": "ama-4",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "hides",
+   "to": "secret-ama",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "is_in",
+   "to": "area-table",
+   "visibility": "players",
+   "data": {
+    "seat": 6
+   }
+  },
+  {
+   "from": "ama",
+   "type": "knows",
+   "to": "a_confess",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "knows",
+   "to": "a_greyroot",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "knows",
+   "to": "a_patron",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "knows",
+   "to": "a_widow",
+   "visibility": "players"
+  },
+  {
+   "from": "ama",
+   "type": "offers",
+   "to": "hook-greyroot",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-1",
+   "type": "leads_to",
+   "to": "ama-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "ama-1",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-1",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-1",
+   "type": "reveals",
+   "to": "a_greyroot",
+   "visibility": "players",
+   "data": {
+    "line": "cm-a1s-04"
+   }
+  },
+  {
+   "from": "ama-1",
+   "type": "reveals",
+   "to": "a_patron",
+   "visibility": "players",
+   "data": {
+    "line": "cm-a1d-03"
+   }
+  },
+  {
+   "from": "ama-2",
+   "type": "leads_to",
+   "to": "ama-3",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   },
+   "gm": {
+    "precondition": "join:arches"
+   }
+  },
+  {
+   "from": "ama-2",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-2",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-2",
+   "type": "reveals",
+   "to": "a_widow",
+   "visibility": "players",
+   "data": {
+    "line": "cm-ab-03"
+   }
+  },
+  {
+   "from": "ama-2",
+   "type": "reveals",
+   "to": "b_pays",
+   "visibility": "players",
+   "data": {
+    "line": "cm-ab-05"
+   }
+  },
+  {
+   "from": "ama-3",
+   "type": "leads_to",
+   "to": "ama-4",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "ama-3",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-3",
+   "type": "requires",
+   "to": "a_greyroot",
+   "visibility": "players",
+   "data": {
+    "join": "arches"
+   }
+  },
+  {
+   "from": "ama-3",
+   "type": "requires",
+   "to": "f_arches",
+   "visibility": "players",
+   "data": {
+    "join": "arches"
+   }
+  },
+  {
+   "from": "ama-3",
+   "type": "reveals",
+   "to": "a_confess",
+   "visibility": "players",
+   "data": {
+    "line": "cm-a3-03"
+   }
+  },
+  {
+   "from": "ama-4",
+   "type": "offers",
+   "to": "hook-greyroot",
+   "visibility": "players"
+  },
+  {
+   "from": "ama-4",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "area-counter",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-counter",
+   "type": "relates_to",
+   "to": "area-nook",
+   "visibility": "gm",
+   "data": {
+    "relation": "overhears",
+    "seat": 12,
+    "seats": [
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "from": "area-gallery",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-gallery",
+   "type": "relates_to",
+   "to": "area-table",
+   "visibility": "gm",
+   "data": {
+    "relation": "overhears",
+    "seat": 18,
+    "seats": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "from": "area-hearth",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-nook",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-snug",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-snug",
+   "type": "relates_to",
+   "to": "area-yard",
+   "visibility": "gm",
+   "data": {
+    "relation": "overhears",
+    "seat": 16,
+    "seats": [
+     19
+    ]
+   }
+  },
+  {
+   "from": "area-table",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-yard",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "area-yard",
+   "type": "relates_to",
+   "to": "area-snug",
+   "visibility": "gm",
+   "data": {
+    "relation": "overhears",
+    "seat": 19,
+    "seats": [
+     15,
+     16
+    ]
+   }
+  },
+  {
+   "from": "b_collector",
+   "type": "points_to",
+   "to": "secret-brannoc",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_oldpage",
+   "type": "leads_to",
+   "to": "brannoc-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Ask Brannoc about his page, “for the ninth: paid in full”, and the old ferry song’s “hand that was paid”.",
+     "it": "Chiedi a Brannoc della sua pagina, «per il nono: pagato per intero», e della «mano che fu pagata» della canzone del traghetto."
+    },
+    "join": "ninth",
+    "joinKind": "question",
+    "short": {
+     "en": "Ask about the ninth",
+     "it": "Chiedi del nono"
+    }
+   }
+  },
+  {
+   "from": "b_oldpage",
+   "type": "points_to",
+   "to": "secret-brannoc",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_oldpage",
+   "type": "points_to",
+   "to": "secret-ledger",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_oldpage",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_pays",
+   "type": "points_to",
+   "to": "secret-brannoc",
+   "visibility": "gm"
+  },
+  {
+   "from": "b_strongbox",
+   "type": "points_to",
+   "to": "secret-ledger",
+   "visibility": "gm"
+  },
+  {
+   "from": "brannoc",
+   "type": "appears_in",
+   "to": "ama-2",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "appears_in",
+   "to": "brannoc-1",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "appears_in",
+   "to": "brannoc-2",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "appears_in",
+   "to": "brannoc-3",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "appears_in",
+   "to": "brannoc-4",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "appears_in",
+   "to": "conv-factor-brannoc",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "has",
+   "to": "item-lease-letter",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "has",
+   "to": "item-ledger-page",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "hides",
+   "to": "secret-brannoc",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "is_in",
+   "to": "area-snug",
+   "visibility": "players",
+   "data": {
+    "seat": 15
+   }
+  },
+  {
+   "from": "brannoc",
+   "type": "knows",
+   "to": "b_collector",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "knows",
+   "to": "b_oldpage",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "knows",
+   "to": "b_pays",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "knows",
+   "to": "b_strongbox",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "offers",
+   "to": "hook-bailiffs",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc",
+   "type": "offers",
+   "to": "hook-ledger",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-1",
+   "type": "leads_to",
+   "to": "brannoc-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "brannoc-1",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-1",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-1",
+   "type": "reveals",
+   "to": "b_collector",
+   "visibility": "players",
+   "data": {
+    "line": "cm-b1d-04"
+   }
+  },
+  {
+   "from": "brannoc-2",
+   "type": "leads_to",
+   "to": "brannoc-3",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   },
+   "gm": {
+    "precondition": "join:ninth"
+   }
+  },
+  {
+   "from": "brannoc-2",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-2",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-2",
+   "type": "reveals",
+   "to": "b_oldpage",
+   "visibility": "players",
+   "data": {
+    "line": "cm-b2-03"
+   }
+  },
+  {
+   "from": "brannoc-3",
+   "type": "leads_to",
+   "to": "brannoc-4",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "brannoc-3",
+   "type": "offers",
+   "to": "hook-ledger",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-3",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-3",
+   "type": "requires",
+   "to": "b_oldpage",
+   "visibility": "players",
+   "data": {
+    "join": "ninth"
+   }
+  },
+  {
+   "from": "brannoc-3",
+   "type": "requires",
+   "to": "k_song",
+   "visibility": "players",
+   "data": {
+    "join": "ninth"
+   }
+  },
+  {
+   "from": "brannoc-3",
+   "type": "reveals",
+   "to": "b_strongbox",
+   "visibility": "players",
+   "data": {
+    "line": "cm-b3-03"
+   }
+  },
+  {
+   "from": "brannoc-4",
+   "type": "offers",
+   "to": "hook-bailiffs",
+   "visibility": "players"
+  },
+  {
+   "from": "brannoc-4",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "c_beast",
+   "type": "points_to",
+   "to": "secret-beast",
+   "visibility": "gm"
+  },
+  {
+   "from": "c_ford_station",
+   "type": "leads_to",
+   "to": "sefa-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Set a cup of smoked hearth tea for Sefa’s empty seat, as they made it at the ford station.",
+     "it": "Metti una tazza di tè affumicato per il posto vuoto di Sefa, come lo facevano alla stazione del guado."
+    },
+    "join": "teodor",
+    "joinKind": "gesture",
+    "short": {
+     "en": "Smoked tea for the empty seat",
+     "it": "Tè affumicato per il posto vuoto"
+    }
+   }
+  },
+  {
+   "from": "c_ford_station",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-ama-medicine",
+   "type": "at",
+   "to": "ama-1",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-a1s-04"
+   }
+  },
+  {
+   "from": "check-ama-medicine",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-ama-medicine",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-bailiffs-intimidation",
+   "type": "at",
+   "to": "brannoc-4",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-b4-05"
+   }
+  },
+  {
+   "from": "check-bailiffs-intimidation",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-bailiffs-intimidation",
+   "type": "relates_to",
+   "to": "grey-men",
+   "visibility": "gm",
+   "data": {
+    "relation": "against"
+   }
+  },
+  {
+   "from": "check-bailiffs-persuasion",
+   "type": "at",
+   "to": "brannoc-4",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-b4-05"
+   }
+  },
+  {
+   "from": "check-bailiffs-persuasion",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-bailiffs-persuasion",
+   "type": "relates_to",
+   "to": "grey-men",
+   "visibility": "gm",
+   "data": {
+    "relation": "against"
+   }
+  },
+  {
+   "from": "check-courier-perception",
+   "type": "at",
+   "to": "conv-courier-sefa",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-cs-04"
+   }
+  },
+  {
+   "from": "check-courier-perception",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-courier-perception",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-margin-investigation",
+   "type": "at",
+   "to": "pell-3",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-p3-03"
+   }
+  },
+  {
+   "from": "check-margin-investigation",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-margin-investigation",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-odu-insight",
+   "type": "at",
+   "to": "oduya-1",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-o1s-04"
+   }
+  },
+  {
+   "from": "check-odu-insight",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-odu-insight",
+   "type": "points_to",
+   "to": "secret-oduya",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-page-history",
+   "type": "at",
+   "to": "brannoc-2",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-b2-03"
+   }
+  },
+  {
+   "from": "check-page-history",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-page-history",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-sefa-insight",
+   "type": "at",
+   "to": "sefa-1",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-s1d-02"
+   }
+  },
+  {
+   "from": "check-sefa-insight",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-sefa-insight",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-stone-investigation",
+   "type": "at",
+   "to": "keeper-2",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-k2-02"
+   }
+  },
+  {
+   "from": "check-stone-investigation",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-stone-investigation",
+   "type": "points_to",
+   "to": "secret-chiselled",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-wardens-insight",
+   "type": "at",
+   "to": "conv-wardens",
+   "visibility": "gm",
+   "data": {
+    "line": "cm-wa-04"
+   }
+  },
+  {
+   "from": "check-wardens-insight",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-wardens-insight",
+   "type": "points_to",
+   "to": "secret-beast",
+   "visibility": "gm"
+  },
+  {
+   "from": "clerk",
+   "type": "member_of",
+   "to": "faction-reeve",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-courier-sefa",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-courier-sefa",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-courier-sefa",
+   "type": "reveals",
+   "to": "c_beast",
+   "visibility": "players",
+   "data": {
+    "line": "cm-cs-05"
+   }
+  },
+  {
+   "from": "conv-courier-sefa",
+   "type": "reveals",
+   "to": "c_ford_station",
+   "visibility": "players",
+   "data": {
+    "line": "cm-cs-04"
+   }
+  },
+  {
+   "from": "conv-factor-brannoc",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-factor-brannoc",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-factor-brannoc",
+   "type": "reveals",
+   "to": "f_arches",
+   "visibility": "players",
+   "data": {
+    "line": "cm-fb-04"
+   }
+  },
+  {
+   "from": "conv-factor-brannoc",
+   "type": "reveals",
+   "to": "f_toll_up",
+   "visibility": "players",
+   "data": {
+    "line": "cm-fb-02"
+   }
+  },
+  {
+   "from": "conv-minstrel-pell",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-minstrel-pell",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-minstrel-pell",
+   "type": "reveals",
+   "to": "r_song",
+   "visibility": "players",
+   "data": {
+    "line": "cm-mp-02"
+   }
+  },
+  {
+   "from": "conv-pilgrims",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-pilgrims",
+   "type": "reveals",
+   "to": "g_curse",
+   "visibility": "players",
+   "data": {
+    "line": "cm-pi-03"
+   }
+  },
+  {
+   "from": "conv-pilgrims",
+   "type": "reveals",
+   "to": "g_lights",
+   "visibility": "players",
+   "data": {
+    "line": "cm-pi-01"
+   }
+  },
+  {
+   "from": "conv-wardens",
+   "type": "offers",
+   "to": "lever-sergeant",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-wardens",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-wardens",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-wardens",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "conv-wardens",
+   "type": "reveals",
+   "to": "w_orders",
+   "visibility": "players",
+   "data": {
+    "line": "cm-wa-02"
+   }
+  },
+  {
+   "from": "conv-wardens",
+   "type": "reveals",
+   "to": "w_reeve_dines",
+   "visibility": "players",
+   "data": {
+    "line": "cm-wa-06"
+   }
+  },
+  {
+   "from": "corin",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "corin",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "counting-room",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "courier",
+   "type": "appears_in",
+   "to": "conv-courier-sefa",
+   "visibility": "players"
+  },
+  {
+   "from": "courier",
+   "type": "knows",
+   "to": "c_beast",
+   "visibility": "players"
+  },
+  {
+   "from": "courier",
+   "type": "knows",
+   "to": "c_ford_station",
+   "visibility": "players"
+  },
+  {
+   "from": "edda",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "edda",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-board",
+   "visibility": "players",
+   "data": {
+    "to": "table"
+   }
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-credits",
+   "visibility": "players",
+   "data": {
+    "to": "table"
+   }
+  },
+  {
+   "from": "evening-1",
+   "type": "hands_out",
+   "to": "handout-places",
+   "visibility": "players",
+   "data": {
+    "to": "table"
+   }
+  },
+  {
+   "from": "evening-1",
+   "type": "leads_to",
+   "to": "evening-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "evening-2",
+   "type": "leads_to",
+   "to": "evening-3",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "evening-3",
+   "type": "leads_to",
+   "to": "evening-4",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "evening-3",
+   "type": "offers",
+   "to": "lever-tally",
+   "visibility": "players"
+  },
+  {
+   "from": "evening-4",
+   "type": "leads_to",
+   "to": "finale",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "f_arches",
+   "type": "leads_to",
+   "to": "ama-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Tell Ama that the arches of the old bridge still stand in running water: greyroot?",
+     "it": "Di’ ad Ama che gli archi del vecchio ponte sono ancora in piedi nell’acqua corrente: radice grigia?"
+    },
+    "join": "arches",
+    "joinKind": "question",
+    "short": {
+     "en": "Tell Ama about the arches",
+     "it": "Parla ad Ama degli archi"
+    }
+   }
+  },
+  {
+   "from": "f_arches",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "faction-reed-cutters",
+   "type": "is_in",
+   "to": "reed-cutters-hut",
+   "visibility": "gm"
+  },
+  {
+   "from": "faction-varrows",
+   "type": "is_in",
+   "to": "toll-house",
+   "visibility": "players"
+  },
+  {
+   "from": "faction-varrows",
+   "type": "relates_to",
+   "to": "faction-reeve",
+   "visibility": "gm",
+   "data": {
+    "relation": "feeds"
+   },
+   "gm": {
+    "why": {
+     "en": "The reeve dines at the toll-house every week, and never pays.",
+     "it": "Il podestà cena al casello ogni settimana, e non paga mai."
+    }
+   }
+  },
+  {
+   "from": "factor",
+   "type": "appears_in",
+   "to": "conv-factor-brannoc",
+   "visibility": "players"
+  },
+  {
+   "from": "factor",
+   "type": "knows",
+   "to": "f_arches",
+   "visibility": "players"
+  },
+  {
+   "from": "factor",
+   "type": "knows",
+   "to": "f_toll_up",
+   "visibility": "players"
+  },
+  {
+   "from": "ford-station",
+   "type": "is_in",
+   "to": "low-road",
+   "visibility": "players"
+  },
+  {
+   "from": "g_curse",
+   "type": "points_to",
+   "to": "secret-edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "g_lights",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "grey-men",
+   "type": "appears_in",
+   "to": "brannoc-4",
+   "visibility": "players"
+  },
+  {
+   "from": "grey-men",
+   "type": "member_of",
+   "to": "faction-varrows",
+   "visibility": "players"
+  },
+  {
+   "from": "grey-men",
+   "type": "uses_stats",
+   "to": "statblock-tough",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-bailiffs",
+   "type": "leads_to",
+   "to": "area-yard",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-greyroot",
+   "type": "leads_to",
+   "to": "edda",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-greyroot",
+   "type": "leads_to",
+   "to": "item-greyroot",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-guide",
+   "type": "leads_to",
+   "to": "ninth-arch",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-lease",
+   "type": "leads_to",
+   "to": "item-deed",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-ledger",
+   "type": "leads_to",
+   "to": "item-strongbox-ledger",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-map",
+   "type": "leads_to",
+   "to": "item-survey-copy",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-teodor",
+   "type": "leads_to",
+   "to": "reed-cutters-hut",
+   "visibility": "gm"
+  },
+  {
+   "from": "hook-teodor",
+   "type": "leads_to",
+   "to": "teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "item-deed",
+   "type": "is_in",
+   "to": "venue",
+   "visibility": "gm"
+  },
+  {
+   "from": "item-deed",
+   "type": "points_to",
+   "to": "secret-lease",
+   "visibility": "gm"
+  },
+  {
+   "from": "item-greyroot",
+   "type": "is_in",
+   "to": "ninth-arch",
+   "visibility": "players"
+  },
+  {
+   "from": "item-lease-letter",
+   "type": "appears_in",
+   "to": "brannoc-1",
+   "visibility": "players"
+  },
+  {
+   "from": "item-lease-letter",
+   "type": "appears_in",
+   "to": "brannoc-4",
+   "visibility": "players"
+  },
+  {
+   "from": "item-ledger-page",
+   "type": "appears_in",
+   "to": "brannoc-2",
+   "visibility": "players"
+  },
+  {
+   "from": "item-strongbox-ledger",
+   "type": "is_in",
+   "to": "counting-room",
+   "visibility": "players"
+  },
+  {
+   "from": "item-survey-copy",
+   "type": "appears_in",
+   "to": "pell-1",
+   "visibility": "players"
+  },
+  {
+   "from": "item-survey-copy",
+   "type": "appears_in",
+   "to": "pell-4",
+   "visibility": "players"
+  },
+  {
+   "from": "item-teodor-letter",
+   "type": "appears_in",
+   "to": "sefa-2",
+   "visibility": "players"
+  },
+  {
+   "from": "joss",
+   "type": "appears_in",
+   "to": "keeper-4",
+   "visibility": "players"
+  },
+  {
+   "from": "joss",
+   "type": "offers",
+   "to": "lever-cellar",
+   "visibility": "players"
+  },
+  {
+   "from": "k_lease",
+   "type": "points_to",
+   "to": "secret-lease",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_song",
+   "type": "leads_to",
+   "to": "brannoc-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Ask Brannoc about his page, “for the ninth: paid in full”, and the old ferry song’s “hand that was paid”.",
+     "it": "Chiedi a Brannoc della sua pagina, «per il nono: pagato per intero», e della «mano che fu pagata» della canzone del traghetto."
+    },
+    "join": "ninth",
+    "joinKind": "question",
+    "short": {
+     "en": "Ask about the ninth",
+     "it": "Chiedi del nono"
+    }
+   }
+  },
+  {
+   "from": "k_song",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_tally",
+   "type": "points_to",
+   "to": "secret-charter",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_tally",
+   "type": "points_to",
+   "to": "secret-chiselled",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_tally",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "k_worn",
+   "type": "points_to",
+   "to": "secret-chiselled",
+   "visibility": "gm"
+  },
+  {
+   "from": "keeper-1",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "keeper-1",
+   "type": "reveals",
+   "to": "k_lease",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k1-02"
+   }
+  },
+  {
+   "from": "keeper-1",
+   "type": "reveals",
+   "to": "secret-lease",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k1-03"
+   }
+  },
+  {
+   "from": "keeper-2",
+   "type": "offers",
+   "to": "lever-carry",
+   "visibility": "players",
+   "gm": {
+    "flag": "wenna_chisel"
+   }
+  },
+  {
+   "from": "keeper-2",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "keeper-2",
+   "type": "reveals",
+   "to": "k_song",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k2-04"
+   }
+  },
+  {
+   "from": "keeper-2",
+   "type": "reveals",
+   "to": "k_worn",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k2-02"
+   }
+  },
+  {
+   "from": "keeper-2",
+   "type": "reveals",
+   "to": "secret-chiselled",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k2-06"
+   }
+  },
+  {
+   "from": "keeper-3",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "keeper-3",
+   "type": "reveals",
+   "to": "k_tally",
+   "visibility": "players",
+   "data": {
+    "line": "cm-k3-03"
+   }
+  },
+  {
+   "from": "keeper-4",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "kit",
+   "type": "appears_in",
+   "to": "keeper-1",
+   "visibility": "players"
+  },
+  {
+   "from": "kit",
+   "type": "appears_in",
+   "to": "keeper-2",
+   "visibility": "players"
+  },
+  {
+   "from": "kit",
+   "type": "appears_in",
+   "to": "keeper-3",
+   "visibility": "players"
+  },
+  {
+   "from": "kit",
+   "type": "knows",
+   "to": "k_song",
+   "visibility": "players"
+  },
+  {
+   "from": "kit",
+   "type": "knows",
+   "to": "k_worn",
+   "visibility": "players"
+  },
+  {
+   "from": "low-road-gate",
+   "type": "is_in",
+   "to": "low-road",
+   "visibility": "players"
+  },
+  {
+   "from": "milestone",
+   "type": "is_in",
+   "to": "area-hearth",
+   "visibility": "players"
+  },
+  {
+   "from": "minstrel",
+   "type": "appears_in",
+   "to": "conv-minstrel-pell",
+   "visibility": "players"
+  },
+  {
+   "from": "minstrel",
+   "type": "knows",
+   "to": "r_song",
+   "visibility": "players"
+  },
+  {
+   "from": "ninefold-bridge",
+   "type": "is_in",
+   "to": "low-road",
+   "visibility": "players"
+  },
+  {
+   "from": "ninth-arch",
+   "type": "is_in",
+   "to": "ninefold-bridge",
+   "visibility": "players"
+  },
+  {
+   "from": "o_lastcaravan",
+   "type": "leads_to",
+   "to": "oduya-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Ask Oduya about the Low Road on Pell’s map, the one she last crossed thirty years ago.",
+     "it": "Chiedi a Oduya della Strada Bassa sulla mappa di Pell, quella che ha attraversato l’ultima volta trent’anni fa."
+    },
+    "join": "lowroad",
+    "joinKind": "question",
+    "short": {
+     "en": "Ask about the Low Road",
+     "it": "Chiedi della Strada Bassa"
+    }
+   }
+  },
+  {
+   "from": "o_lastcaravan",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_lastcaravan",
+   "type": "points_to",
+   "to": "secret-oduya",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_ninth_pier",
+   "type": "points_to",
+   "to": "secret-oduya",
+   "visibility": "gm"
+  },
+  {
+   "from": "o_ninth_pier",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "oduya",
+   "type": "appears_in",
+   "to": "oduya-1",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "appears_in",
+   "to": "oduya-2",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "appears_in",
+   "to": "oduya-3",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "appears_in",
+   "to": "oduya-4",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "hides",
+   "to": "secret-oduya",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "is_in",
+   "to": "area-hearth",
+   "visibility": "players",
+   "data": {
+    "seat": 1
+   }
+  },
+  {
+   "from": "oduya",
+   "type": "knows",
+   "to": "o_lastcaravan",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "knows",
+   "to": "o_ninth_pier",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya",
+   "type": "offers",
+   "to": "hook-guide",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-1",
+   "type": "leads_to",
+   "to": "oduya-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "oduya-1",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-1",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-1",
+   "type": "reveals",
+   "to": "o_lastcaravan",
+   "visibility": "players",
+   "data": {
+    "line": "cm-o1s-04"
+   }
+  },
+  {
+   "from": "oduya-2",
+   "type": "leads_to",
+   "to": "oduya-3",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   },
+   "gm": {
+    "precondition": "join:lowroad"
+   }
+  },
+  {
+   "from": "oduya-2",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-2",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-2",
+   "type": "reveals",
+   "to": "p_fourth_road",
+   "visibility": "players",
+   "data": {
+    "line": "cm-op-03"
+   }
+  },
+  {
+   "from": "oduya-3",
+   "type": "leads_to",
+   "to": "oduya-4",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "oduya-3",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-3",
+   "type": "requires",
+   "to": "o_lastcaravan",
+   "visibility": "players",
+   "data": {
+    "join": "lowroad"
+   }
+  },
+  {
+   "from": "oduya-3",
+   "type": "requires",
+   "to": "p_fourth_road",
+   "visibility": "players",
+   "data": {
+    "join": "lowroad"
+   }
+  },
+  {
+   "from": "oduya-3",
+   "type": "reveals",
+   "to": "o_ninth_pier",
+   "visibility": "players",
+   "data": {
+    "line": "cm-o3-03"
+   }
+  },
+  {
+   "from": "oduya-4",
+   "type": "offers",
+   "to": "hook-guide",
+   "visibility": "players"
+  },
+  {
+   "from": "oduya-4",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "p_clerk",
+   "type": "leads_to",
+   "to": "pell-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Ask Pell why the reeve’s clerk wants a road off the map, when the reeve dines at the toll-house.",
+     "it": "Chiedi a Pell perché il cancelliere vuole togliere una strada dalla mappa, se il podestà cena al casello."
+    },
+    "join": "reeve",
+    "joinKind": "question",
+    "short": {
+     "en": "Ask about the clerk",
+     "it": "Chiedi del cancelliere"
+    }
+   }
+  },
+  {
+   "from": "p_clerk",
+   "type": "points_to",
+   "to": "secret-pell",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_clerk",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_fourth_road",
+   "type": "leads_to",
+   "to": "oduya-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Ask Oduya about the Low Road on Pell’s map, the one she last crossed thirty years ago.",
+     "it": "Chiedi a Oduya della Strada Bassa sulla mappa di Pell, quella che ha attraversato l’ultima volta trent’anni fa."
+    },
+    "join": "lowroad",
+    "joinKind": "question",
+    "short": {
+     "en": "Ask about the Low Road",
+     "it": "Chiedi della Strada Bassa"
+    }
+   }
+  },
+  {
+   "from": "p_fourth_road",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_margin",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_margin",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "p_survey",
+   "type": "points_to",
+   "to": "secret-low-road",
+   "visibility": "gm"
+  },
+  {
+   "from": "pell",
+   "type": "appears_in",
+   "to": "conv-minstrel-pell",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "appears_in",
+   "to": "oduya-2",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "appears_in",
+   "to": "pell-1",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "appears_in",
+   "to": "pell-2",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "appears_in",
+   "to": "pell-3",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "appears_in",
+   "to": "pell-4",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "has",
+   "to": "item-survey-copy",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "hides",
+   "to": "secret-pell",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "is_in",
+   "to": "area-counter",
+   "visibility": "players",
+   "data": {
+    "seat": 12
+   }
+  },
+  {
+   "from": "pell",
+   "type": "knows",
+   "to": "p_clerk",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "knows",
+   "to": "p_fourth_road",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "knows",
+   "to": "p_margin",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "knows",
+   "to": "p_survey",
+   "visibility": "players"
+  },
+  {
+   "from": "pell",
+   "type": "offers",
+   "to": "hook-map",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-1",
+   "type": "leads_to",
+   "to": "pell-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "pell-1",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-1",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-1",
+   "type": "reveals",
+   "to": "p_clerk",
+   "visibility": "players",
+   "data": {
+    "line": "cm-p1o-03"
+   }
+  },
+  {
+   "from": "pell-1",
+   "type": "reveals",
+   "to": "p_survey",
+   "visibility": "players",
+   "data": {
+    "line": "cm-p1d-03"
+   }
+  },
+  {
+   "from": "pell-2",
+   "type": "leads_to",
+   "to": "pell-3",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   },
+   "gm": {
+    "precondition": "join:reeve"
+   }
+  },
+  {
+   "from": "pell-2",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-2",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-2",
+   "type": "reveals",
+   "to": "s_brother",
+   "visibility": "players",
+   "data": {
+    "line": "cm-ps-04"
+   }
+  },
+  {
+   "from": "pell-3",
+   "type": "leads_to",
+   "to": "pell-4",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "pell-3",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-3",
+   "type": "requires",
+   "to": "p_clerk",
+   "visibility": "players",
+   "data": {
+    "join": "reeve"
+   }
+  },
+  {
+   "from": "pell-3",
+   "type": "requires",
+   "to": "w_reeve_dines",
+   "visibility": "players",
+   "data": {
+    "join": "reeve"
+   }
+  },
+  {
+   "from": "pell-3",
+   "type": "reveals",
+   "to": "p_margin",
+   "visibility": "players",
+   "data": {
+    "line": "cm-p3-03"
+   }
+  },
+  {
+   "from": "pell-4",
+   "type": "offers",
+   "to": "hook-map",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-4",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "pell-4",
+   "type": "reveals",
+   "to": "secret-charter",
+   "visibility": "players",
+   "data": {
+    "line": "cm-p4-03"
+   }
+  },
+  {
+   "from": "pilgrim-elder",
+   "type": "appears_in",
+   "to": "conv-pilgrims",
+   "visibility": "players"
+  },
+  {
+   "from": "pilgrim-young",
+   "type": "appears_in",
+   "to": "conv-pilgrims",
+   "visibility": "players"
+  },
+  {
+   "from": "pilgrim-young",
+   "type": "knows",
+   "to": "g_curse",
+   "visibility": "players"
+  },
+  {
+   "from": "pilgrim-young",
+   "type": "knows",
+   "to": "g_lights",
+   "visibility": "players"
+  },
+  {
+   "from": "r_song",
+   "type": "points_to",
+   "to": "secret-sabotage",
+   "visibility": "gm"
+  },
+  {
+   "from": "reed-cutters-hut",
+   "type": "is_in",
+   "to": "ninth-arch",
+   "visibility": "gm"
+  },
+  {
+   "from": "reeve",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "reeve",
+   "type": "member_of",
+   "to": "faction-reeve",
+   "visibility": "players"
+  },
+  {
+   "from": "s_brother",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_brother",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_hut",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_letter",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_letter",
+   "type": "points_to",
+   "to": "secret-teodor",
+   "visibility": "gm"
+  },
+  {
+   "from": "s_twocups",
+   "type": "leads_to",
+   "to": "sefa-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Set a cup of smoked hearth tea for Sefa’s empty seat, as they made it at the ford station.",
+     "it": "Metti una tazza di tè affumicato per il posto vuoto di Sefa, come lo facevano alla stazione del guado."
+    },
+    "join": "teodor",
+    "joinKind": "gesture",
+    "short": {
+     "en": "Smoked tea for the empty seat",
+     "it": "Tè affumicato per il posto vuoto"
+    }
+   }
+  },
+  {
+   "from": "s_twocups",
+   "type": "points_to",
+   "to": "secret-sefa",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-beast",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-charter",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-chiselled",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-edda",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-lease",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-ledger",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-low-road",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-sabotage",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-survey",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "secret-teodor",
+   "type": "part_of",
+   "to": "undercurrent",
+   "visibility": "gm"
+  },
+  {
+   "from": "sefa",
+   "type": "appears_in",
+   "to": "conv-courier-sefa",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "appears_in",
+   "to": "pell-2",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "appears_in",
+   "to": "sefa-1",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "appears_in",
+   "to": "sefa-2",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "appears_in",
+   "to": "sefa-3",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "appears_in",
+   "to": "sefa-4",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "has",
+   "to": "item-teodor-letter",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "hides",
+   "to": "secret-sefa",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "is_in",
+   "to": "area-nook",
+   "visibility": "players",
+   "data": {
+    "seat": 13
+   }
+  },
+  {
+   "from": "sefa",
+   "type": "knows",
+   "to": "s_brother",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "knows",
+   "to": "s_hut",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "knows",
+   "to": "s_letter",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "knows",
+   "to": "s_twocups",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "member_of",
+   "to": "faction-coast",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa",
+   "type": "offers",
+   "to": "hook-teodor",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-1",
+   "type": "leads_to",
+   "to": "sefa-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "sefa-1",
+   "type": "part_of",
+   "to": "evening-1",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-1",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-1",
+   "type": "reveals",
+   "to": "s_twocups",
+   "visibility": "players",
+   "data": {
+    "line": "cm-s1d-01"
+   }
+  },
+  {
+   "from": "sefa-2",
+   "type": "leads_to",
+   "to": "sefa-3",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   },
+   "gm": {
+    "precondition": "join:teodor"
+   }
+  },
+  {
+   "from": "sefa-2",
+   "type": "part_of",
+   "to": "evening-2",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-2",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-2",
+   "type": "reveals",
+   "to": "s_letter",
+   "visibility": "players",
+   "data": {
+    "line": "cm-s2-02"
+   }
+  },
+  {
+   "from": "sefa-3",
+   "type": "leads_to",
+   "to": "sefa-4",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "sefa-3",
+   "type": "part_of",
+   "to": "evening-3",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-3",
+   "type": "requires",
+   "to": "c_ford_station",
+   "visibility": "players",
+   "data": {
+    "join": "teodor"
+   }
+  },
+  {
+   "from": "sefa-3",
+   "type": "requires",
+   "to": "s_twocups",
+   "visibility": "players",
+   "data": {
+    "join": "teodor"
+   }
+  },
+  {
+   "from": "sefa-3",
+   "type": "reveals",
+   "to": "s_hut",
+   "visibility": "players",
+   "data": {
+    "line": "cm-s3-04"
+   }
+  },
+  {
+   "from": "sefa-4",
+   "type": "offers",
+   "to": "hook-teodor",
+   "visibility": "players"
+  },
+  {
+   "from": "sefa-4",
+   "type": "part_of",
+   "to": "evening-4",
+   "visibility": "players"
+  },
+  {
+   "from": "statblock-guard",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "statblock-tough",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "teodor",
+   "type": "is_in",
+   "to": "reed-cutters-hut",
+   "visibility": "gm"
+  },
+  {
+   "from": "teodor",
+   "type": "member_of",
+   "to": "faction-coast",
+   "visibility": "players"
+  },
+  {
+   "from": "tinker",
+   "type": "offers",
+   "to": "lever-tinker",
+   "visibility": "players"
+  },
+  {
+   "from": "toll-bridge",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "toll-house",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "venue",
+   "type": "is_in",
+   "to": "wendle-cross",
+   "visibility": "players"
+  },
+  {
+   "from": "venue-plan",
+   "type": "depicts",
+   "to": "venue",
+   "visibility": "players"
+  },
+  {
+   "from": "w_orders",
+   "type": "points_to",
+   "to": "secret-beast",
+   "visibility": "gm"
+  },
+  {
+   "from": "w_reeve_dines",
+   "type": "leads_to",
+   "to": "pell-3",
+   "visibility": "players",
+   "data": {
+    "ask": {
+     "en": "Ask Pell why the reeve’s clerk wants a road off the map, when the reeve dines at the toll-house.",
+     "it": "Chiedi a Pell perché il cancelliere vuole togliere una strada dalla mappa, se il podestà cena al casello."
+    },
+    "join": "reeve",
+    "joinKind": "question",
+    "short": {
+     "en": "Ask about the clerk",
+     "it": "Chiedi del cancelliere"
+    }
+   }
+  },
+  {
+   "from": "w_reeve_dines",
+   "type": "points_to",
+   "to": "secret-survey",
+   "visibility": "gm"
+  },
+  {
+   "from": "warden-recruit",
+   "type": "appears_in",
+   "to": "conv-wardens",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-recruit",
+   "type": "member_of",
+   "to": "faction-wardens",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-recruit",
+   "type": "uses_stats",
+   "to": "statblock-guard",
+   "visibility": "gm"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "appears_in",
+   "to": "conv-wardens",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "knows",
+   "to": "w_orders",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "knows",
+   "to": "w_reeve_dines",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "member_of",
+   "to": "faction-wardens",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "offers",
+   "to": "lever-sergeant",
+   "visibility": "players"
+  },
+  {
+   "from": "warden-sergeant",
+   "type": "uses_stats",
+   "to": "statblock-guard",
+   "visibility": "gm"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "ama-1",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "brannoc-1",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "brannoc-2",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "brannoc-4",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "finale",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "keeper-1",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "keeper-2",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "keeper-3",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "keeper-4",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "oduya-1",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "pell-1",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "sefa-1",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "appears_in",
+   "to": "sefa-3",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "has",
+   "to": "item-tally",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "knows",
+   "to": "k_lease",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "knows",
+   "to": "k_tally",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "hook-lease",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-carry",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-room",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-stable",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-tally",
+   "visibility": "players"
+  },
+  {
+   "from": "wenna",
+   "type": "offers",
+   "to": "lever-yard",
+   "visibility": "players"
+  }
+ ],
+ "issues": [
+  {
+   "id": "clue_no_target:dfc2b73a22",
+   "kind": "clue_no_target",
+   "severity": "warning",
+   "detail": "Clue The toll (Caravan factor) points to no secret and leads to no scene.",
+   "nodes": [
+    "f_toll_up"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_nowhere:a8968add56",
+   "kind": "npc_nowhere",
+   "severity": "warning",
+   "detail": "NPC Tinker appears in no scene or act (linked from lever-tinker).",
+   "nodes": [
+    "tinker"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_nowhere:d73598912b",
+   "kind": "npc_nowhere",
+   "severity": "warning",
+   "detail": "NPC Drover appears in no scene or act and nothing links to them.",
+   "nodes": [
+    "drover"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_offstage:0ebb395b8c",
+   "kind": "npc_offstage",
+   "severity": "info",
+   "detail": "Edda Varrow is offstage (data.offstage): in no scene, reached only through hook-greyroot, toll-house.",
+   "nodes": [
+    "edda"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_offstage:2db1c015ad",
+   "kind": "npc_offstage",
+   "severity": "info",
+   "detail": "Teodor Ilun is offstage (data.offstage): in no scene, reached only through hook-teodor, reed-cutters-hut.",
+   "nodes": [
+    "teodor"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_offstage:837a3dc44a",
+   "kind": "npc_offstage",
+   "severity": "info",
+   "detail": "Aldous Varrow is offstage (data.offstage): in no scene, and nothing links to them.",
+   "nodes": [
+    "aldous"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_offstage:a2a548a128",
+   "kind": "npc_offstage",
+   "severity": "info",
+   "detail": "The reeve’s clerk is offstage (data.offstage): in no scene, and nothing links to them.",
+   "nodes": [
+    "clerk"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_offstage:f17db21d2e",
+   "kind": "npc_offstage",
+   "severity": "info",
+   "detail": "Corin Varrow is offstage (data.offstage): in no scene, reached only through toll-house.",
+   "nodes": [
+    "corin"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_offstage:f35f3d6cc5",
+   "kind": "npc_offstage",
+   "severity": "info",
+   "detail": "Reeve Haskett is offstage (data.offstage): in no scene, reached only through wendle-cross.",
+   "nodes": [
+    "reeve"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "three_clue_rule:0dfa46fb47",
+   "kind": "three_clue_rule",
+   "severity": "warning",
+   "detail": "Secret Pell’s secret has 1 clue leading to it (p_clerk); the three clue rule asks for at least 3.",
+   "nodes": [
+    "secret-pell",
+    "p_clerk"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "three_clue_rule:103dae33e1",
+   "kind": "three_clue_rule",
+   "severity": "warning",
+   "detail": "Secret Ama’s secret has 1 clue leading to it (a_widow); the three clue rule asks for at least 3.",
+   "nodes": [
+    "secret-ama",
+    "a_widow"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "three_clue_rule:1fbb071ad6",
+   "kind": "three_clue_rule",
+   "severity": "warning",
+   "detail": "Secret The charter holds only while no other road crosses has 2 clues leading to it (k_tally, pell-4); the three clue rule asks for at least 3.",
+   "nodes": [
+    "secret-charter",
+    "k_tally",
+    "pell-4"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "three_clue_rule:fa13b57834",
+   "kind": "three_clue_rule",
+   "severity": "warning",
+   "detail": "Secret The ledger names the pier men has 2 clues leading to it (b_strongbox, b_oldpage); the three clue rule asks for at least 3.",
+   "nodes": [
+    "secret-ledger",
+    "b_strongbox",
+    "b_oldpage"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "three_clue_rule_rules:866c4f6a6c",
+   "kind": "three_clue_rule_rules",
+   "severity": "info",
+   "detail": "Secret There is no beast has 3 clues (w_orders, check-wardens-insight, c_beast), but only 2 without the optional rules checks: a table playing without rules has 2. 1 of them a false rumour (c_beast).",
+   "nodes": [
+    "secret-beast",
+    "w_orders",
+    "check-wardens-insight",
+    "c_beast"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "three_clue_rule_rules:a5cfa2778f",
+   "kind": "three_clue_rule_rules",
+   "severity": "info",
+   "detail": "Secret Oduya’s secret has 3 clues (o_ninth_pier, o_lastcaravan, check-odu-insight), but only 2 without the optional rules checks: a table playing without rules has 2.",
+   "nodes": [
+    "secret-oduya",
+    "o_ninth_pier",
+    "o_lastcaravan",
+    "check-odu-insight"
+   ],
+   "status": "open"
+  }
+ ]
+}

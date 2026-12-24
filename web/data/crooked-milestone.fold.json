@@ -1,0 +1,77 @@
+{
+ "format": "ofm-adventure-fold/1",
+ "adventure": "crooked-milestone",
+ "through": 14,
+ "table": {
+  "brannoc": {
+   "state": "seen",
+   "seq": 9
+  },
+  "evening-1": {
+   "state": "resolved",
+   "seq": 13
+  },
+  "handout-credits": {
+   "state": "revealed",
+   "seq": 4
+  },
+  "keeper-1": {
+   "state": "resolved",
+   "seq": 13
+  },
+  "kit": {
+   "state": "seen",
+   "seq": 6
+  },
+  "oduya": {
+   "state": "seen",
+   "seq": 9
+  },
+  "oduya-1": {
+   "state": "resolved",
+   "seq": 13
+  },
+  "wenna": {
+   "state": "seen",
+   "seq": 6
+  }
+ },
+ "seats": {
+  "s1": {
+   "k_lease": {
+    "state": "revealed",
+    "seq": 7
+   },
+   "milestone": {
+    "state": "seen",
+    "seq": 11
+   },
+   "o_lastcaravan": {
+    "state": "revealed",
+    "seq": 7
+   }
+  },
+  "s2": {
+   "f_arches": {
+    "state": "revealed",
+    "seq": 8
+   },
+   "f_toll_up": {
+    "state": "revealed",
+    "seq": 8
+   },
+   "item-lease-letter": {
+    "state": "revealed",
+    "seq": 8
+   }
+  }
+ },
+ "gm": {
+  "secret-chiselled": {
+   "state": "seen",
+   "seq": 12
+  }
+ },
+ "current": [],
+ "foreign": []
+}

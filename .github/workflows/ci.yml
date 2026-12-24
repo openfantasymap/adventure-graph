@@ -1,0 +1,37 @@
+name: CI
+
+# Tests, the committed renders (rebuilt from adventure.json and compared), Relate's WASM build under
+# Node, and the viewer in Chromium at desktop and phone widths.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: pytest
+        run: uv run pytest -q
+      - name: The committed adventure and renders are what the code builds
+        run: uv run advgraph build adventures/crooked-milestone --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Relate WASM smoke test
+        run: node tests/web_smoke.mjs
+      - name: Viewer in Chromium
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8843 --bind 127.0.0.1 -d web &
+          SHOTS=shots node tests/viewer.e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewer-screenshots
+          path: shots/
