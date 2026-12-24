@@ -131,11 +131,8 @@ private repositories. Details: MODEL.md §6 and GM-CENTRAL.md §5. The tests use
 
 ## Licences
 
-**Proposed, open for the user to decide:**
-
-- **Code: Apache-2.0** ([LICENSE](LICENSE)), as Strata and Relate. The alternative is
-  GPL-3.0-or-later, as Tabula and OpenIzakaya's engine: it would keep forks of the tooling open, at the
-  price of making the library harder to embed in other people's tools (gm-central, a Foundry module).
+- **Code: Apache-2.0** ([LICENSE](LICENSE)), as Strata and Relate, so other tools (gm-central, a Foundry
+  module, a VTT) can embed the library and read the format.
 - **The model, the schema and the docs: CC BY 4.0** ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)),
   as Tabula's spec.
 - **Adventures:** their own licence; The Crooked Milestone is CC BY 4.0 (its [CREDITS](adventures/crooked-milestone/CREDITS.md)).
