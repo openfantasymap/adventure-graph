@@ -344,12 +344,6 @@
    "layout": {
     "x": 250,
     "y": -200
-   },
-   "data": {
-    "role": {
-     "en": "keeper",
-     "it": "oste"
-    }
    }
   },
   {
@@ -453,12 +447,6 @@
     "x": -250,
     "y": 450
    },
-   "data": {
-    "role": {
-     "en": "regular",
-     "it": "cliente abituale"
-    }
-   },
    "gm": {
     "wants": {
      "en": "What they want tonight, and what they are hiding.",
@@ -486,12 +474,6 @@
     "x": 0,
     "y": 450
    },
-   "data": {
-    "role": {
-     "en": "regular",
-     "it": "cliente abituale"
-    }
-   },
    "gm": {
     "wants": {
      "en": "What they want tonight, and what they are hiding.",
@@ -518,12 +500,6 @@
    "layout": {
     "x": 250,
     "y": 450
-   },
-   "data": {
-    "role": {
-     "en": "regular",
-     "it": "cliente abituale"
-    }
    },
    "gm": {
     "wants": {

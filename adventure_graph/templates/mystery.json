@@ -282,12 +282,6 @@
     "x": 450,
     "y": 600
    },
-   "data": {
-    "role": {
-     "en": "[role]",
-     "it": "[ruolo]"
-    }
-   },
    "gm": {
     "wants": {
      "en": "What they want, and what they are afraid of.",
@@ -314,12 +308,6 @@
    "layout": {
     "x": 450,
     "y": 760
-   },
-   "data": {
-    "role": {
-     "en": "[role]",
-     "it": "[ruolo]"
-    }
    },
    "gm": {
     "wants": {
