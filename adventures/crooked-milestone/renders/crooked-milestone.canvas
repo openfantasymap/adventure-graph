@@ -151,10 +151,20 @@
    "color": "#4f6670"
   },
   {
-   "id": "50f964664f5b69cc",
+   "id": "97c8224e10af743c",
    "type": "group",
    "x": 4720,
    "y": 4780,
+   "width": 760,
+   "height": 260,
+   "label": "Honours",
+   "color": "#a8841f"
+  },
+  {
+   "id": "50f964664f5b69cc",
+   "type": "group",
+   "x": 0,
+   "y": 5340,
    "width": 420,
    "height": 260,
    "label": "Rules",
@@ -163,7 +173,7 @@
   {
    "id": "44fd5d5308008fa7",
    "type": "group",
-   "x": 0,
+   "x": 500,
    "y": 5340,
    "width": 1440,
    "height": 620,
@@ -173,7 +183,7 @@
   {
    "id": "54446a529b943046",
    "type": "group",
-   "x": 1520,
+   "x": 2020,
    "y": 5340,
    "width": 760,
    "height": 260,
@@ -1671,14 +1681,24 @@
    "text": "**The Crooked Milestone: the floor plan**\n\n*map*"
   },
   {
-   "id": "9f5468b62c75dbe0",
+   "id": "ce81cafb899d9444",
    "x": 4780,
    "y": 4840,
    "width": 300,
    "height": 140,
-   "color": "#555555",
+   "color": "#a8841f",
    "type": "text",
-   "text": "**SRD 5.2.1**\n\n*ruleset*\n\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creative…"
+   "text": "**Walked the Low Road**\n\n*honour*\n\nWent down the Low Road that the milestone stopped counting, and came back to say it can be walked."
+  },
+  {
+   "id": "279752ea97d3ec28",
+   "x": 5120,
+   "y": 4840,
+   "width": 300,
+   "height": 140,
+   "color": "#a8841f",
+   "type": "text",
+   "text": "**Witness at the bedside**\n\n*honour*\n\nSat with Widow Varrow and wrote down what she had kept for thirty years."
   },
   {
    "id": "644064dc0826528f",
@@ -1761,8 +1781,18 @@
    "text": "**The strongbox ledger**\n\n*item*\n\nThe rest of that year’s toll-house ledger."
   },
   {
-   "id": "5a94bfa09c5ecc9e",
+   "id": "9f5468b62c75dbe0",
    "x": 60,
+   "y": 5400,
+   "width": 300,
+   "height": 140,
+   "color": "#555555",
+   "type": "text",
+   "text": "**SRD 5.2.1**\n\n*ruleset*\n\nThis work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creative…"
+  },
+  {
+   "id": "5a94bfa09c5ecc9e",
+   "x": 560,
    "y": 5400,
    "width": 300,
    "height": 140,
@@ -1772,7 +1802,7 @@
   },
   {
    "id": "990315029b9d47a7",
-   "x": 400,
+   "x": 900,
    "y": 5400,
    "width": 300,
    "height": 140,
@@ -1782,7 +1812,7 @@
   },
   {
    "id": "5af2b87db6cb0478",
-   "x": 740,
+   "x": 1240,
    "y": 5400,
    "width": 300,
    "height": 140,
@@ -1792,7 +1822,7 @@
   },
   {
    "id": "c6f151691518dc57",
-   "x": 1080,
+   "x": 1580,
    "y": 5400,
    "width": 300,
    "height": 140,
@@ -1802,7 +1832,7 @@
   },
   {
    "id": "d83069ef0d793ba6",
-   "x": 1580,
+   "x": 2080,
    "y": 5400,
    "width": 300,
    "height": 140,
@@ -1812,7 +1842,7 @@
   },
   {
    "id": "8534e43e71a78576",
-   "x": 1920,
+   "x": 2420,
    "y": 5400,
    "width": 300,
    "height": 140,
@@ -1822,7 +1852,7 @@
   },
   {
    "id": "14e396dab50acdff",
-   "x": 60,
+   "x": 560,
    "y": 5580,
    "width": 300,
    "height": 140,
@@ -1832,7 +1862,7 @@
   },
   {
    "id": "35f7855ddff74ecf",
-   "x": 400,
+   "x": 900,
    "y": 5580,
    "width": 300,
    "height": 140,
@@ -1842,7 +1872,7 @@
   },
   {
    "id": "a0eb510963170771",
-   "x": 740,
+   "x": 1240,
    "y": 5580,
    "width": 300,
    "height": 140,
@@ -1852,7 +1882,7 @@
   },
   {
    "id": "6a567d170ae82c16",
-   "x": 1080,
+   "x": 1580,
    "y": 5580,
    "width": 300,
    "height": 140,
@@ -1862,7 +1892,7 @@
   },
   {
    "id": "3d2bb91dc11cd5e1",
-   "x": 60,
+   "x": 560,
    "y": 5760,
    "width": 300,
    "height": 140,
@@ -1872,7 +1902,7 @@
   },
   {
    "id": "738f5f2a28c95961",
-   "x": 400,
+   "x": 900,
    "y": 5760,
    "width": 300,
    "height": 140,
@@ -1971,9 +2001,9 @@
   {
    "id": "068a83445108b1f2",
    "fromNode": "738f5f2a28c95961",
-   "fromSide": "right",
+   "fromSide": "top",
    "toNode": "d634425fac4354a2",
-   "toSide": "left",
+   "toSide": "bottom",
    "toEnd": "arrow",
    "label": "points to",
    "color": "1"
@@ -2084,9 +2114,9 @@
   {
    "id": "1149a1791b58fd7c",
    "fromNode": "3d2bb91dc11cd5e1",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -2672,9 +2702,9 @@
   {
    "id": "423dfab9970e306a",
    "fromNode": "738f5f2a28c95961",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -2792,9 +2822,9 @@
   {
    "id": "4e3fd3631e38f1aa",
    "fromNode": "a0eb510963170771",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -2811,9 +2841,9 @@
   {
    "id": "4ea397fa29102e1e",
    "fromNode": "c6f151691518dc57",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -2944,6 +2974,15 @@
    "label": "hands out"
   },
   {
+   "id": "5758d3203a5bf5de",
+   "fromNode": "ce81cafb899d9444",
+   "fromSide": "top",
+   "toNode": "d322f044c2269888",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "relates to"
+  },
+  {
    "id": "578443c499e49ffa",
    "fromNode": "9acac16cf578dcfd",
    "fromSide": "bottom",
@@ -2965,9 +3004,9 @@
   {
    "id": "58e46660f0769925",
    "fromNode": "8534e43e71a78576",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -3376,9 +3415,9 @@
   {
    "id": "7429aa52009bf17e",
    "fromNode": "6a567d170ae82c16",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -3457,6 +3496,15 @@
    "toEnd": "arrow",
    "label": "points to",
    "color": "1"
+  },
+  {
+   "id": "7bb67454681b6f2b",
+   "fromNode": "279752ea97d3ec28",
+   "fromSide": "top",
+   "toNode": "106a753bd9066d6e",
+   "toSide": "bottom",
+   "toEnd": "arrow",
+   "label": "relates to"
   },
   {
    "id": "7c29b5289b6d44a2",
@@ -3538,9 +3586,9 @@
   {
    "id": "830e81eb97bfa7d3",
    "fromNode": "5a94bfa09c5ecc9e",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -3866,9 +3914,9 @@
   {
    "id": "94177516b1fea8aa",
    "fromNode": "5af2b87db6cb0478",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -3979,9 +4027,9 @@
   {
    "id": "9aae1f3e20ee02bc",
    "fromNode": "990315029b9d47a7",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -4253,9 +4301,9 @@
   {
    "id": "b3a90b88e9a1b86b",
    "fromNode": "d83069ef0d793ba6",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -4880,9 +4928,9 @@
   {
    "id": "e15827776cd93668",
    "fromNode": "35f7855ddff74ecf",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },
@@ -4964,9 +5012,9 @@
   {
    "id": "e8a9d4bf9385044b",
    "fromNode": "14e396dab50acdff",
-   "fromSide": "right",
+   "fromSide": "left",
    "toNode": "9f5468b62c75dbe0",
-   "toSide": "left",
+   "toSide": "right",
    "toEnd": "arrow",
    "label": "in rules"
   },

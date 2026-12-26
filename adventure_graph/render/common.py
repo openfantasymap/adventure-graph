@@ -9,16 +9,18 @@ from .. import model as M
 from ..tabula import known_to
 
 KIND_ORDER = ["act", "scene", "location", "npc", "faction", "clue", "secret", "hook", "lever", "item", "handout",
-              "map", "pregen", "clock", "tracker", "asset", "ruleset", "check", "statblock"]
+              "map", "pregen", "clock", "tracker", "asset", "honour", "ruleset", "check", "statblock"]
 KIND_TITLE = {
     "en": {"act": "Acts", "scene": "Scenes", "location": "Locations", "npc": "NPCs", "faction": "Factions",
            "clue": "Clues", "secret": "Secrets", "hook": "Hooks", "lever": "Levers", "item": "Items",
            "handout": "Handouts", "map": "Maps", "pregen": "Pregenerated characters", "clock": "Clocks",
-           "tracker": "Trackers", "asset": "Files", "ruleset": "Rules", "check": "Checks", "statblock": "Statblocks"},
+           "tracker": "Trackers", "asset": "Files", "honour": "Honours", "ruleset": "Rules", "check": "Checks",
+           "statblock": "Statblocks"},
     "it": {"act": "Atti", "scene": "Scene", "location": "Luoghi", "npc": "PNG", "faction": "Fazioni",
            "clue": "Indizi", "secret": "Segreti", "hook": "Agganci", "lever": "Leve", "item": "Oggetti",
            "handout": "Consegne", "map": "Mappe", "pregen": "Personaggi pregenerati", "clock": "Orologi",
-           "tracker": "Tracce", "asset": "File", "ruleset": "Regole", "check": "Prove", "statblock": "Statistiche"},
+           "tracker": "Tracce", "asset": "File", "honour": "Onorificenze", "ruleset": "Regole", "check": "Prove",
+           "statblock": "Statistiche"},
 }
 REL_WORDS = {
     "en": {"leads_to": "leads to", "reveals": "reveals", "points_to": "points to", "knows": "knows", "hides": "hides",

@@ -21,15 +21,15 @@
 // {advgraph: "source-lookup", requestId, nodeId, sourceId, productId, packId, pageLabel, section, query}.
 import * as O from "./ops.js";
 import { evaluate, diffIssues } from "./checks.js";
-import { esc, kindLabel, kindClass, newBtn } from "./ui.js";
+import { esc, kindLabel, kindClass, newBtn, HONOUR_ICONS, honourIcon } from "./ui.js";
 
 const TIMEOUT = 20000;
 const DRAFT = "advgraph.draft";
-const HOME_OF = { scene: "story", act: "story", secret: "mystery", clue: "mystery", check: "mystery", npc: "cast", faction: "cast", location: "places" };
-const GM_KEY = { clue: "behind", npc: "wants", hook: "text", lever: "condition" };
+const HOME_OF = { scene: "story", act: "story", secret: "mystery", clue: "mystery", check: "mystery", npc: "cast", faction: "cast", honour: "cast", location: "places" };
+const GM_KEY = { clue: "behind", npc: "wants", hook: "text", lever: "condition", honour: "notes" };
 const GM_LABEL = { behind: "What is really behind it", wants: "What they want", text: "Where it leads", condition: "On what condition", notes: "Notes" };
-const NAME_LABEL = { clue: "What the players find", secret: "The secret, in a few words", scene: "Scene", act: "Act", npc: "Name", faction: "Faction", location: "Place" };
-const TEXT_LABEL = { clue: "The clue as the players get it", secret: "What is really going on", scene: "What happens", npc: "Who they are, as the players see them", location: "What the place is like" };
+const NAME_LABEL = { clue: "What the players find", secret: "The secret, in a few words", scene: "Scene", act: "Act", npc: "Name", faction: "Faction", location: "Place", honour: "The honour's name" };
+const TEXT_LABEL = { clue: "The clue as the players get it", secret: "What is really going on", scene: "What happens", npc: "Who they are, as the players see them", location: "What the place is like", honour: "What it means, as the player reads it once given" };
 const LANG_NAME = { en: "English", it: "Italiano" };
 const REL_HINT = {
   leads_to: "comes next in play", reveals: "the players can learn it there", points_to: "it suggests that secret", knows: "can tell it", hides: "keeps it secret",
@@ -382,7 +382,7 @@ export function initEditor(app) {
     storyPositions: "Editing: + scene adds a scene; drag a card to move it, or its round handle onto another card to link them.",
     storyOutline: "Editing: + scene adds a scene to an act or a row; pick a scene to write it, and link it from its Details.",
     mystery: "Editing: start with a secret, give it three clues, and say where each clue is found. The count on each secret turns green at 3/3.",
-    cast: "Editing: add NPCs to a faction (or to none), then link each one to the scenes they appear in with the round handle.",
+    cast: "Editing: add NPCs to a faction (or to none), then link each one to the scenes they appear in with the round handle. Honours, below, are what the GM may give players at the end.",
     places: "Editing: add places, and places inside places; link who and what is there with the round handle.",
   };
   function lensHint(lens) {
@@ -395,7 +395,7 @@ export function initEditor(app) {
   }
 
   function toolsHTML(lens) {
-    const b = { story: [["scene", "scene"], ["act", "act"]], mystery: [["secret", "secret"]], cast: [["npc", "NPC"], ["faction", "faction"]], places: [["location", "place"]] }[lens];
+    const b = { story: [["scene", "scene"], ["act", "act"]], mystery: [["secret", "secret"]], cast: [["npc", "NPC"], ["faction", "faction"], ["honour", "honour"]], places: [["location", "place"]] }[lens];
     return `<div class="new-tools" role="group" aria-label="Add">${b.map(([k, l]) => newBtn(k, l, {}, "tool")).join("")}</div>`;
   }
 
@@ -408,7 +408,7 @@ export function initEditor(app) {
     const E = {
       story: ["No scenes yet.", "A scene is a moment of play; an act groups the scenes of one evening or chapter.", [["scene", "scene"], ["act", "act"]]],
       mystery: ["No secrets yet.", "A mystery starts with a secret: what the players can find out. Then give it three clues, and say where each is found.", [["secret", "secret"]]],
-      cast: ["No NPCs yet.", "Add the people the GM plays, in a faction or on their own.", [["npc", "NPC"], ["faction", "faction"]]],
+      cast: ["No NPCs yet.", "Add the people the GM plays, in a faction or on their own; honours are what the GM may give players at the end.", [["npc", "NPC"], ["faction", "faction"], ["honour", "honour"]]],
       places: ["No places yet.", "Add the places of the adventure; a place can be inside another.", [["location", "place"]]],
     }[lens];
     return `<div class="empty-state ed-empty"><p class="empty-title">${esc(E[0])}</p><p>${esc(E[1])}</p><div class="ed-row center">${E[2].map(([k, l]) => newBtn(k, l, {}, "big")).join("")}</div></div>`;
@@ -468,6 +468,11 @@ export function initEditor(app) {
       out.push(field("truth", "Is it true? (GM only)", `<select data-field="truth">${[["true", "True"], ["half", "Half true"], ["false", "A false rumour"]].map(([v, l]) => `<option value="${v}" ${v === t ? "selected" : ""}>${l}</option>`).join("")}</select>`));
     }
     if (k === "scene" || k === "act") out.push(`<label class="ed-check"><input type="checkbox" data-field="start" ${(n.data || {}).start === true ? "checked" : ""}> Play starts here</label>`);
+    if (k === "honour") {
+      const crit = (n.data || {}).criteria;
+      out.push(field("criteria", "What earns it", `<textarea data-field="criteria" rows="2" lang="${esc(L)}">${esc(textIn(crit, L))}</textarea>`, otherLang(crit, L)));
+      out.push(`<fieldset class="ed-icons-box"><legend>Icon</legend>${iconsHTML(honourIcon((n.data || {}).icon), "icon")}</fieldset>`);
+    }
     out.push(sourceHTML(n));
     // add from here
     const here = {
@@ -667,6 +672,14 @@ export function initEditor(app) {
       if (chosen.length) commit(O.visibilityOps(ed.doc, id, "pcs", "revealed", chosen), { select: false });
     } else if (f === "truth") {
       commit(O.updateOps(ed.doc, id, { gm: { truth: v } }, `whether “${nm(id)}” is true`), { select: false });
+    } else if (f === "criteria") {
+      const cur = (n.data || {}).criteria, t = v.trim();
+      if (t === textIn(cur, L)) return;
+      const obj = typeof cur === "string" ? { en: cur } : { ...(cur || {}) };
+      if (t) obj[L] = t; else delete obj[L];
+      commit(O.updateOps(ed.doc, id, { data: { criteria: Object.keys(obj).length ? obj : null } }, `what earns “${nm(id)}”`), { select: false });
+    } else if (f === "icon") {
+      if (v !== (n.data || {}).icon) commit(O.updateOps(ed.doc, id, { data: { icon: v } }, `the icon of “${nm(id)}”`), { select: false });
     } else if (f === "start") {
       if (e.target.checked) commit(O.updateOps(ed.doc, id, { data: { start: true } }, `play starts at “${nm(id)}”`), { select: false });
       else if (n.data && n.data.start !== undefined) commit(O.updateOps(ed.doc, id, { data: { start: null } }, `play no longer starts at “${nm(id)}”`), { select: false });
@@ -765,6 +778,25 @@ export function initEditor(app) {
   const nothingStarts = () => !ed.doc.nodes.some((n) => (n.kind === "scene" || n.kind === "act") && (n.data || {}).start === true);
   /** The first scene of an adventure without acts is where play starts. */
   const firstPlay = (kind) => (kind === "scene" && nothingStarts() && !ofKind("scene").length && !ofKind("act").length ? { start: true } : undefined);
+
+  /** The honour icons as radio buttons (the details panel's `icon` field). */
+  function iconsHTML(current, field) {
+    return `<div class="ed-icons" role="radiogroup" aria-label="Icon">${HONOUR_ICONS.map(([k, label]) =>
+      `<label title="${esc(label)}"><input type="radio" name="${esc(field)}-honour-icon" data-field="${esc(field)}" value="${esc(k)}" ${k === current ? "checked" : ""}>` +
+      `<img src="icons/honours/${esc(k)}.svg" alt="">${esc(label)}</label>`).join("")}</div>`;
+  }
+
+  function newHonour() {
+    form({ title: "New honour", intro: "Something the GM may give a player at the end of the adventure, for what their character did. Players see it only once it is given.", submit: "Add the honour",
+      fields: [{ name: "name", label: "The honour's name", required: true, placeholder: "Walked the Low Road" },
+        { name: "criteria", label: "What earns it (optional)", type: "textarea", placeholder: "Travelled the Low Road to the ninth arch" },
+        { name: "icon", label: "Icon", type: "select", options: HONOUR_ICONS.map(([k, l]) => [k, l]), value: "laurel" }],
+      onSubmit: (v) => {
+        const data = { icon: honourIcon(v.icon) };
+        if (v.criteria.trim()) data.criteria = { [ed.lang]: v.criteria.trim() };
+        commit(O.addOps(ed.doc, "honour", v.name.trim(), {}, { ...roles(), data }));
+      } });
+  }
 
   function newSecret() {
     form({ title: "New secret", intro: "A truth the players can uncover. Then give it three clues.", submit: "Add the secret",
@@ -911,6 +943,7 @@ export function initEditor(app) {
     else if (k === "faction") newFaction();
     else if (k === "location") newPlace({ in: d.in });
     else if (k === "check") newCheck({ secret: d.secret, at: d.at });
+    else if (k === "honour") newHonour();
   }
 
   // ------------------------------------------------------------- linking --

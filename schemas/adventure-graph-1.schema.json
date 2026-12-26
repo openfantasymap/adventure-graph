@@ -286,7 +286,7 @@
     "kind": {
      "type": "string",
      "pattern": "^[a-z][a-z0-9]*$",
-     "description": "One of act, scene, location, npc, faction, clue, secret, item, handout, map, pregen, hook, lever, clock, tracker, asset, ruleset, check, statblock (readers treat an unknown kind as a generic node)."
+     "description": "One of act, scene, location, npc, faction, clue, secret, item, handout, map, pregen, hook, lever, clock, tracker, asset, honour (1.1), ruleset, check, statblock (readers treat an unknown kind as a generic node)."
     },
     "name": {
      "$ref": "#/$defs/localised"

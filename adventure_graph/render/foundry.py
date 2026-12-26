@@ -38,7 +38,7 @@ WALL = {"wall": dict(move=20, sight=20, light=20, sound=20, door=0),
         "water": dict(move=0, sight=0, light=0, sound=0, door=0)}
 FT_PER_M = 3.281
 GROUPS = [("act", "scene"), ("location", "map"), ("npc", "faction"), ("clue",), ("secret",), ("hook", "lever"),
-          ("item", "handout"), ("pregen",), ("clock", "tracker", "asset"), ("ruleset", "check", "statblock")]
+          ("item", "handout"), ("pregen",), ("clock", "tracker", "asset"), ("honour",), ("ruleset", "check", "statblock")]
 
 
 def stable_id(key: str) -> str:

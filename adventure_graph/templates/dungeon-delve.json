@@ -1,6 +1,6 @@
 {
  "format": "ofm-adventure/1",
- "revision": "1.0",
+ "revision": "1.1",
  "adventure": {
   "id": "template-dungeon-delve",
   "title": {
@@ -424,6 +424,37 @@
    "layout": {
     "x": 880,
     "y": 400
+   }
+  },
+  {
+   "id": "honour-first-through-the-door",
+   "kind": "honour",
+   "name": {
+    "en": "First through the door",
+    "it": "Primo oltre la soglia"
+   },
+   "text": {
+    "en": "For the player whose character led the way into the dark.",
+    "it": "Per chi, con il proprio personaggio, ha aperto la strada nel buio."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "layout": {
+    "x": 0,
+    "y": 820
+   },
+   "data": {
+    "criteria": {
+     "en": "Went first into the unknown so that the others could follow.",
+     "it": "È entrato per primo nell'ignoto perché gli altri potessero seguirlo."
+    },
+    "icon": "shield"
+   },
+   "gm": {
+    "notes": {
+     "en": "Look for who opened the first lock, or who stood in front when it went wrong.",
+     "it": "Guarda chi ha aperto la prima serratura, o chi si è messo davanti quando le cose sono andate storte."
+    }
    }
   }
  ],

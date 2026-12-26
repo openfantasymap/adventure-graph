@@ -137,3 +137,26 @@ Not on `party.sync`, `key.publish`, `accept`, `reject`, `receipt`, `adventure.at
   because the view is computed from the players-visible part of the graph only.
 - **Foundry, Obsidian, PDF** are renderers: Foundry pages carry `flags.adventure-graph.ref`, so a
   Foundry module (tabula-foundry) can send `adventure.mark` when the GM shares a page.
+
+## 5. Honours given at the table
+
+An adventure may suggest honours (MODEL.md §2.3). When the GM gives one at the end of the
+adventure, the award is play, so it goes in the log, with **no new message type**: a public
+`handout.send` from the master to `table`, which cites the honour's node when the players may see
+it, and so reveals it to them (it then shows in the players' view):
+
+```json
+{"v": "tabula/0.2", "type": "handout.send", "to": ["table"], "refs": ["adv:crooked-milestone/h_low_road"],
+ "body": {"title": "Table honour: Walked the Low Road",
+          "public": {"text": "Marta gave Ana Cutter “Walked the Low Road” at the end of The Crooked Milestone: for keeping Oduya alive.",
+                     "media": ["https://aotm-api.fantasymaps.org/api/honour-icons/boot.svg"]}}}
+```
+
+- One handout per honour; the title starts with the honour's name, the text names the character
+  (never the player's account or agent code) and the GM's short note.
+- A GM-only honour (`visibility: gm`) is given the same way, **without** `refs` (SPEC §21.3); a
+  free-form honour the GM wrote at the table has no node, so no `refs` either.
+- The log is the table's memory; the signed credential the player keeps is issued by the platform
+  (AOTM signs it as an Open Badges award "given by the game master … at the table …"), which also
+  keeps who may give one, the limits, and revocation. A revoked honour stays in the log as it
+  happened; the credential's status says it was revoked.

@@ -22,6 +22,7 @@ Oduya will guide anyone who comes down the Low Road to the ninth arch, two days,
 
 - [[oduya|Oduya Fenn]] offers
 - [[oduya-4|First light]] offers
+- [[honour-low-road|Walked the Low Road]] relates to
 
 ## For the GM
 

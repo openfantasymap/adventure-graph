@@ -1,6 +1,6 @@
 {
  "format": "ofm-adventure/1",
- "revision": "1.0",
+ "revision": "1.1",
  "adventure": {
   "id": "template-heist",
   "title": {
@@ -656,6 +656,37 @@
    "layout": {
     "x": 900,
     "y": 300
+   }
+  },
+  {
+   "id": "honour-clean-getaway",
+   "kind": "honour",
+   "name": {
+    "en": "Clean getaway",
+    "it": "Fuga pulita"
+   },
+   "text": {
+    "en": "For the player whose character got the crew out.",
+    "it": "Per chi, con il proprio personaggio, ha portato fuori la banda."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "layout": {
+    "x": 0,
+    "y": 1200
+   },
+   "data": {
+    "criteria": {
+     "en": "Got the crew and the prize out before the alarm.",
+     "it": "Ha portato fuori banda e bottino prima dell'allarme."
+    },
+    "icon": "key"
+   },
+   "gm": {
+    "notes": {
+     "en": "If the alarm went off, give it to whoever turned the getaway around.",
+     "it": "Se l'allarme è scattato, dallo a chi ha salvato la fuga."
+    }
    }
   }
  ],

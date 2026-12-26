@@ -21,7 +21,7 @@ COLOURS = {
     "act": "#8a4b1f", "scene": "#c07a2c", "location": "#4f7a5a", "npc": "#3d6c99", "faction": "#5a4f99",
     "clue": "#b89b2e", "secret": "#9b3b3b", "hook": "#2e8a8a", "lever": "#5d8a2e", "item": "#7a6a52",
     "handout": "#8a7a3d", "map": "#4f6670", "pregen": "#6b2c5a", "clock": "#99503d", "tracker": "#3d8a73",
-    "asset": "#6f6b62", "ruleset": "#555555", "check": "#666666", "statblock": "#777777",
+    "asset": "#6f6b62", "honour": "#a8841f", "ruleset": "#555555", "check": "#666666", "statblock": "#777777",
 }
 EDGE_COLOURS = {"leads_to": "4", "reveals": "3", "points_to": "1", "requires": "2", "hides": "6", "offers": "5"}
 W, H, GAP, PAD = 300, 140, 40, 60

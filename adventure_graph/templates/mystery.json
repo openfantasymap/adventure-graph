@@ -1,6 +1,6 @@
 {
  "format": "ofm-adventure/1",
- "revision": "1.0",
+ "revision": "1.1",
  "adventure": {
   "id": "template-mystery",
   "title": {
@@ -461,6 +461,37 @@
    "layout": {
     "x": 900,
     "y": 440
+   }
+  },
+  {
+   "id": "honour-saw-through",
+   "kind": "honour",
+   "name": {
+    "en": "Saw through it",
+    "it": "Ha visto oltre"
+   },
+   "text": {
+    "en": "For the player whose character put the clues together.",
+    "it": "Per chi, con il proprio personaggio, ha messo insieme gli indizi."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "layout": {
+    "x": 0,
+    "y": 980
+   },
+   "data": {
+    "criteria": {
+     "en": "Named the truth behind the case before anyone told it.",
+     "it": "Ha detto la verità del caso prima che qualcuno la rivelasse."
+    },
+    "icon": "eye"
+   },
+   "gm": {
+    "notes": {
+     "en": "Give it to whoever first says Secret A out loud, even as a guess.",
+     "it": "Dallo a chi per primo dice ad alta voce il Segreto A, anche come ipotesi."
+    }
    }
   }
  ],

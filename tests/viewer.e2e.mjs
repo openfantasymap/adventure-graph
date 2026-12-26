@@ -231,5 +231,6 @@ const gcDoc = {
 }
 }
 await import("./editor.e2e.part.mjs").then((m) => m.run({ browser, open, expect, lens, noHScroll, leaks, gmStrings, BASE, SHOTS, BLOCKED, doc }));
+if (!ONLY || ONLY === "honours") await import("./honours.e2e.part.mjs").then((m) => m.run({ browser, open, expect, lens, noHScroll, SHOTS }));
 await browser.close();
 process.exit(failed ? 1 : 0);
