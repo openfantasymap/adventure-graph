@@ -46,7 +46,7 @@ const SRC_T = {
     lookupHelp: "Shows the passages of your book's index around the page or section.",
     adding: (t) => `Adding “${t}” to this adventure's sources…`, added: (t) => `“${t}” is now one of this adventure's sources.`,
     notAdded: "Not added", noAnswer: "The page around this one did not answer within 20 seconds. Try again.",
-    pickFirst: "Pick the book first.", asked: "Looking it up: the passages show beside the adventure.",
+    pickFirst: "Pick the book first.", asked: "Looking it up: the passages show above the adventure.",
   },
   it: {
     legend: "Fonte", help: "Il libro da cui viene questa scheda, e dove (solo per il GM: i giocatori non la vedono mai).",
@@ -55,7 +55,7 @@ const SRC_T = {
     lookupHelp: "Mostra i passi dell'indice del tuo libro intorno alla pagina o alla sezione.",
     adding: (t) => `Aggiungo “${t}” alle fonti di questa avventura…`, added: (t) => `“${t}” è ora una delle fonti di questa avventura.`,
     notAdded: "Non aggiunto", noAnswer: "La pagina intorno a questa non ha risposto entro 20 secondi. Riprova.",
-    pickFirst: "Scegli prima il libro.", asked: "Cerco: i passi compaiono accanto all'avventura.",
+    pickFirst: "Scegli prima il libro.", asked: "Cerco: i brani compaiono sopra l'avventura.",
   },
 };
 const SUGGEST = { secret: ["clues", "Suggest clues"], scene: ["next-scene", "Suggest the next scene"], faction: ["npc", "Suggest an NPC"] };
