@@ -110,12 +110,15 @@ def test_itch_io_owned_keys_become_entitlements():
     t = StubTransport({ITCH_OWNED_KEYS: [
         {"per_page": 2, "page": 1, "owned_keys": [
             {"id": 1, "game_id": 501, "purchase_id": 9, "game": {"id": 501, "title": "A bought zine", "url": "https://x.itch.io/a"}},
-            {"id": 2, "game_id": 502, "purchase_id": None, "game": {"id": 502, "title": "A claimed freebie"}}]},
+            {"id": 2, "game_id": 502, "purchase_id": None, "game": {"id": 502, "title": "A claimed freebie",
+                                                                   "classification": "assets", "type": "default"}}]},
         {"per_page": 2, "page": 2, "owned_keys": [{"id": 3, "game_id": 503, "purchase_id": 10, "game": {"title": "Another"}}]},
     ]})
     products = ItchClient(t).products("token")
     assert [p.product_id for p in products] == ["itchio:501", "itchio:502", "itchio:503"]
     assert entitlements(products, purchased_only=True) == {"itchio:501", "itchio:503"}
+    # what itch.io says each one is: the application may hide an asset pack (gm-central's editors)
+    assert [(p.classification, p.kind) for p in products] == [("", ""), ("assets", "default"), ("", "")]
     assert [c[1]["page"] for c in t.calls] == [1, 2, 3]    # read until an empty page
     assert caller_from("u", products).products == {"itchio:501", "itchio:502", "itchio:503"}
     verifier, challenge = pkce_pair()

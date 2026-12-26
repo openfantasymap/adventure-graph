@@ -7,7 +7,7 @@ so tests never touch a real endpoint.
 
 **itch.io** (verified): ``GET https://api.itch.io/profile/owned-keys`` with an OAuth token of
 scope ``profile:owned`` ("games the user has purchased or claimed"). Each key has ``game_id``,
-``purchase_id`` (set only when the game was bought) and ``game {title, url}``. Use OAuth
+``purchase_id`` (set only when the game was bought) and ``game {title, url, classification, type}``. Use OAuth
 (authorization code with PKCE, opened in the system browser) and ask for ``profile:owned`` only:
 a user's settings API key is unscoped (the whole account). ``game:view:uploads`` is needed only
 to download files, which this does not do.
@@ -40,6 +40,11 @@ class Product:
     title: str = ""
     url: str = ""
     purchased: bool = True     # itch.io: False for a key that was claimed, not bought
+    # what the store says the product is, when it says: itch.io's game.classification (game,
+    # assets, tool, game_mod, physical_game, soundtrack, comic, book, other) and game.type;
+    # DriveThruRPG's library API gives none today (an application may read one it is given)
+    classification: str = ""
+    kind: str = ""
 
     @property
     def product_id(self) -> str:
@@ -103,7 +108,8 @@ class ItchClient:
                 if gid is None:
                     continue
                 p = Product("itchio", str(gid), g.get("title", ""), g.get("url", ""),
-                            purchased=k.get("purchase_id") is not None)
+                            purchased=k.get("purchase_id") is not None,
+                            classification=str(g.get("classification") or ""), kind=str(g.get("type") or ""))
                 if p.product_id not in best or (p.purchased and not best[p.product_id].purchased):
                     best[p.product_id] = p
         return [best[k] for k in sorted(best)]
@@ -127,7 +133,9 @@ class DriveThruRPGClient:
             items = list(self.parse(self.transport.get(self.library_url, token=token, params={"page": page})))
             if not items:
                 break
-            out += [Product("drivethrurpg", str(p["id"]), p.get("title", ""), p.get("url", "")) for p in items]
+            out += [Product("drivethrurpg", str(p["id"]), p.get("title", ""), p.get("url", ""),
+                            classification=str(p.get("classification") or ""), kind=str(p.get("kind") or ""))
+                    for p in items]
         return sorted(set(out), key=lambda p: p.product_id)
 
 
