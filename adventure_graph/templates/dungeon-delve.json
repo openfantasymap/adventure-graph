@@ -1,0 +1,612 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "template-dungeon-delve",
+  "title": {
+   "en": "Dungeon delve",
+   "it": "Esplorazione di un sotterraneo"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "public",
+  "licence": "CC0-1.0",
+  "credits": [
+   {
+    "licence": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "text": "adventure-graph template, dedicated to the public domain (CC0 1.0): use, change and publish it with no attribution needed."
+   }
+  ],
+  "sources": [
+   {
+    "id": "template-dungeon-delve",
+    "platform": "open",
+    "licence": "open",
+    "publisher": "adventure-graph",
+    "title": "adventure-graph template: Dungeon delve",
+    "url": "https://github.com/openfantasymap/adventure-graph"
+   }
+  ],
+  "description": {
+   "en": "A five-room dungeon: rooms are locations, each explored in a scene; two locks (a locked door and a sealed vault) are scenes that `require` their keys (an item and a word). Replace every [bracketed] name.",
+   "it": "Un sotterraneo in cinque stanze: le stanze sono luoghi, ciascuno esplorato in una scena; due serrature (una porta chiusa e una cripta sigillata) sono scene che richiedono (`requires`) le loro chiavi (un oggetto e una parola). Sostituisci ogni nome [tra parentesi]."
+  },
+  "x-template": {
+   "id": "dungeon-delve",
+   "version": "1",
+   "placeholderTag": "placeholder",
+   "about": {
+    "en": "Add a room: a location, a scene is_in it, a leads_to from the room before; a lock is a requires edge from the scene to its key.",
+    "it": "Per aggiungere una stanza: un luogo, una scena is_in quel luogo, un leads_to dalla stanza prima; una serratura è un arco requires dalla scena alla sua chiave."
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "crossroads",
+   "kind": "scene",
+   "name": {
+    "en": "[Explore: the crossroads hall]",
+    "it": "[Esplorare: la sala del crocevia]"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 440,
+    "y": 50
+   },
+   "gm": {
+    "notes": {
+     "en": "Show both doors. A side passage loops back to the entrance.",
+     "it": "Mostra entrambe le porte. Un passaggio laterale riporta all’ingresso."
+    }
+   }
+  },
+  {
+   "id": "dungeon",
+   "kind": "location",
+   "name": {
+    "en": "[The dungeon]",
+    "it": "[Il sotterraneo]"
+   },
+   "text": {
+    "en": "What it was built for, and by whom.",
+    "it": "Per che cosa fu costruito, e da chi."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 440,
+    "y": -350
+   }
+  },
+  {
+   "id": "enter",
+   "kind": "scene",
+   "name": {
+    "en": "[Explore: the entrance]",
+    "it": "[Esplorare: l’ingresso]"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": 50
+   },
+   "data": {
+    "start": true
+   },
+   "gm": {
+    "notes": {
+     "en": "A trap or a warning: the dungeon says what it is.",
+     "it": "Una trappola o un avvertimento: il sotterraneo dice che cos’è."
+    }
+   }
+  },
+  {
+   "id": "fight-guard",
+   "kind": "scene",
+   "name": {
+    "en": "[Explore: the guardroom]",
+    "it": "[Esplorare: il corpo di guardia]"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 220,
+    "y": 50
+   },
+   "gm": {
+    "notes": {
+     "en": "The guardian can be fought, fooled or bargained with. It carries the iron key.",
+     "it": "Il guardiano si può combattere, ingannare o corrompere. Porta con sé la chiave di ferro."
+    }
+   }
+  },
+  {
+   "id": "guardian",
+   "kind": "npc",
+   "name": {
+    "en": "[The guardian]",
+    "it": "[Il guardiano]"
+   },
+   "text": {
+    "en": "What keeps the guardroom: a beast, a construct, a patient ghost.",
+    "it": "Chi custodisce il corpo di guardia: una bestia, un costrutto, un fantasma paziente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 220,
+    "y": 250
+   },
+   "gm": {
+    "wants": {
+     "en": "What it wants, if it can be talked to.",
+     "it": "Che cosa vuole, se ci si può parlare."
+    }
+   }
+  },
+  {
+   "id": "history",
+   "kind": "secret",
+   "name": {
+    "en": "[The dungeon’s story]",
+    "it": "[La storia del sotterraneo]"
+   },
+   "text": {
+    "en": "Why it was sealed. For the GM: let the rooms tell it.",
+    "it": "Perché fu sigillato. Per il GM: lascia che lo raccontino le stanze."
+   },
+   "visibility": "gm",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 440,
+    "y": 600
+   }
+  },
+  {
+   "id": "keeper-of-the-vault",
+   "kind": "npc",
+   "name": {
+    "en": "[What waits in the vault]",
+    "it": "[Ciò che attende nella cripta]"
+   },
+   "text": {
+    "en": "The last guardian, or the dungeon’s maker.",
+    "it": "L’ultimo guardiano, o chi ha costruito il sotterraneo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 880,
+    "y": 250
+   }
+  },
+  {
+   "id": "key-iron",
+   "kind": "item",
+   "name": {
+    "en": "[Key 1: the iron key]",
+    "it": "[Chiave 1: la chiave di ferro]"
+   },
+   "text": {
+    "en": "Opens the shrine.",
+    "it": "Apre il santuario."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "key",
+    "placeholder"
+   ],
+   "layout": {
+    "x": 330,
+    "y": 400
+   }
+  },
+  {
+   "id": "key-word",
+   "kind": "clue",
+   "name": {
+    "en": "[Key 2: the word that opens the vault]",
+    "it": "[Chiave 2: la parola che apre la cripta]"
+   },
+   "text": {
+    "en": "Carved in the shrine, or spoken by its ghost.",
+    "it": "Incisa nel santuario, o pronunciata dal suo fantasma."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "key",
+    "placeholder"
+   ],
+   "layout": {
+    "x": 660,
+    "y": 400
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "open-shrine",
+   "kind": "scene",
+   "name": {
+    "en": "[Open the shrine]",
+    "it": "[Aprire il santuario]"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 660,
+    "y": 50
+   },
+   "gm": {
+    "notes": {
+     "en": "Needs the iron key.",
+     "it": "Serve la chiave di ferro."
+    }
+   }
+  },
+  {
+   "id": "open-vault",
+   "kind": "scene",
+   "name": {
+    "en": "[Open the vault]",
+    "it": "[Aprire la cripta]"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 880,
+    "y": 50
+   },
+   "gm": {
+    "notes": {
+     "en": "Needs the word from the shrine. The final encounter.",
+     "it": "Serve la parola del santuario. L’incontro finale."
+    }
+   }
+  },
+  {
+   "id": "room-entrance",
+   "kind": "location",
+   "name": {
+    "en": "[Room 1: the entrance]",
+    "it": "[Stanza 1: l’ingresso]"
+   },
+   "text": {
+    "en": "How the way down looks from outside, and the first room inside.",
+    "it": "Come appare l’ingresso da fuori, e la prima stanza dentro."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": -150
+   }
+  },
+  {
+   "id": "room-guardroom",
+   "kind": "location",
+   "name": {
+    "en": "[Room 2: the guardroom]",
+    "it": "[Stanza 2: il corpo di guardia]"
+   },
+   "text": {
+    "en": "Something guards the way. It keeps a key.",
+    "it": "Qualcosa sorveglia il passaggio. Custodisce una chiave."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 220,
+    "y": -150
+   }
+  },
+  {
+   "id": "room-hall",
+   "kind": "location",
+   "name": {
+    "en": "[Room 3: the crossroads hall]",
+    "it": "[Stanza 3: la sala del crocevia]"
+   },
+   "text": {
+    "en": "Three ways on. One door is locked, one is sealed by a word.",
+    "it": "Tre strade. Una porta è chiusa a chiave, una è sigillata da una parola."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 440,
+    "y": -150
+   }
+  },
+  {
+   "id": "room-shrine",
+   "kind": "location",
+   "name": {
+    "en": "[Room 4: the locked shrine]",
+    "it": "[Stanza 4: il santuario chiuso]"
+   },
+   "text": {
+    "en": "Behind the locked door. The word that opens the vault is written here.",
+    "it": "Dietro la porta chiusa. Qui è scritta la parola che apre la cripta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 660,
+    "y": -150
+   }
+  },
+  {
+   "id": "room-vault",
+   "kind": "location",
+   "name": {
+    "en": "[Room 5: the sealed vault]",
+    "it": "[Stanza 5: la cripta sigillata]"
+   },
+   "text": {
+    "en": "What the delve was for, and what waits with it.",
+    "it": "Lo scopo della discesa, e che cosa lo custodisce."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 880,
+    "y": -150
+   }
+  },
+  {
+   "id": "treasure",
+   "kind": "item",
+   "name": {
+    "en": "[The treasure]",
+    "it": "[Il tesoro]"
+   },
+   "text": {
+    "en": "What the party came for.",
+    "it": "Ciò per cui il gruppo è venuto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 880,
+    "y": 400
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "crossroads",
+   "type": "is_in",
+   "to": "room-hall",
+   "visibility": "players"
+  },
+  {
+   "from": "crossroads",
+   "type": "leads_to",
+   "to": "enter",
+   "visibility": "players",
+   "data": {
+    "flow": "optional"
+   }
+  },
+  {
+   "from": "crossroads",
+   "type": "leads_to",
+   "to": "open-shrine",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   }
+  },
+  {
+   "from": "crossroads",
+   "type": "leads_to",
+   "to": "open-vault",
+   "visibility": "players",
+   "data": {
+    "flow": "branch"
+   }
+  },
+  {
+   "from": "enter",
+   "type": "is_in",
+   "to": "room-entrance",
+   "visibility": "players"
+  },
+  {
+   "from": "enter",
+   "type": "leads_to",
+   "to": "fight-guard",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "fight-guard",
+   "type": "is_in",
+   "to": "room-guardroom",
+   "visibility": "players"
+  },
+  {
+   "from": "fight-guard",
+   "type": "leads_to",
+   "to": "crossroads",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "fight-guard",
+   "type": "reveals",
+   "to": "key-iron",
+   "visibility": "players"
+  },
+  {
+   "from": "guardian",
+   "type": "appears_in",
+   "to": "fight-guard",
+   "visibility": "players"
+  },
+  {
+   "from": "guardian",
+   "type": "has",
+   "to": "key-iron",
+   "visibility": "players"
+  },
+  {
+   "from": "keeper-of-the-vault",
+   "type": "appears_in",
+   "to": "open-vault",
+   "visibility": "players"
+  },
+  {
+   "from": "key-iron",
+   "type": "leads_to",
+   "to": "open-shrine",
+   "visibility": "players"
+  },
+  {
+   "from": "key-word",
+   "type": "leads_to",
+   "to": "open-vault",
+   "visibility": "players"
+  },
+  {
+   "from": "open-shrine",
+   "type": "is_in",
+   "to": "room-shrine",
+   "visibility": "players"
+  },
+  {
+   "from": "open-shrine",
+   "type": "leads_to",
+   "to": "open-vault",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "open-shrine",
+   "type": "requires",
+   "to": "key-iron",
+   "visibility": "players"
+  },
+  {
+   "from": "open-shrine",
+   "type": "reveals",
+   "to": "key-word",
+   "visibility": "players"
+  },
+  {
+   "from": "open-vault",
+   "type": "is_in",
+   "to": "room-vault",
+   "visibility": "players"
+  },
+  {
+   "from": "open-vault",
+   "type": "requires",
+   "to": "key-word",
+   "visibility": "players"
+  },
+  {
+   "from": "open-vault",
+   "type": "reveals",
+   "to": "treasure",
+   "visibility": "players"
+  },
+  {
+   "from": "room-entrance",
+   "type": "part_of",
+   "to": "dungeon",
+   "visibility": "players"
+  },
+  {
+   "from": "room-guardroom",
+   "type": "part_of",
+   "to": "dungeon",
+   "visibility": "players"
+  },
+  {
+   "from": "room-hall",
+   "type": "part_of",
+   "to": "dungeon",
+   "visibility": "players"
+  },
+  {
+   "from": "room-shrine",
+   "type": "part_of",
+   "to": "dungeon",
+   "visibility": "players"
+  },
+  {
+   "from": "room-vault",
+   "type": "part_of",
+   "to": "dungeon",
+   "visibility": "players"
+  },
+  {
+   "from": "treasure",
+   "type": "is_in",
+   "to": "room-vault",
+   "visibility": "players"
+  }
+ ]
+}

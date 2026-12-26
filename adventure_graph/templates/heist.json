@@ -1,0 +1,862 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "template-heist",
+  "title": {
+   "en": "Heist",
+   "it": "Colpo"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "public",
+  "licence": "CC0-1.0",
+  "credits": [
+   {
+    "licence": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "text": "adventure-graph template, dedicated to the public domain (CC0 1.0): use, change and publish it with no attribution needed."
+   }
+  ],
+  "sources": [
+   {
+    "id": "template-heist",
+    "platform": "open",
+    "licence": "open",
+    "publisher": "adventure-graph",
+    "title": "adventure-graph template: Heist",
+    "url": "https://github.com/openfantasymap/adventure-graph"
+   }
+  ],
+  "description": {
+   "en": "A heist skeleton: a target, the crew’s roles, three obstacles, two complications and the getaway, with an alarm clock. Replace every [bracketed] name.",
+   "it": "Uno scheletro di colpo: un obiettivo, i ruoli della banda, tre ostacoli, due complicazioni e la fuga, con un orologio dell’allarme. Sostituisci ogni nome [tra parentesi]."
+  },
+  "x-template": {
+   "id": "heist",
+   "version": "1",
+   "placeholderTag": "placeholder",
+   "about": {
+    "en": "Crew roles are pregens tagged 'crew-role': give one to each player, or merge them.",
+    "it": "I ruoli della banda sono personaggi con l’etichetta 'crew-role': danne uno a ogni giocatore, o uniscili."
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "alarm",
+   "kind": "clock",
+   "name": {
+    "en": "Alarm",
+    "it": "Allarme"
+   },
+   "text": {
+    "en": "Fills as the crew is noticed. Full: the getaway becomes a chase.",
+    "it": "Si riempie quando la banda viene notata. Pieno: la fuga diventa un inseguimento."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "layout": {
+    "x": 700,
+    "y": 100
+   },
+   "data": {
+    "clockType": "danger",
+    "totalSegments": 6
+   }
+  },
+  {
+   "id": "catch",
+   "kind": "secret",
+   "name": {
+    "en": "[The catch: what the client did not say]",
+    "it": "[L’inganno: che cosa non ha detto il committente]"
+   },
+   "text": {
+    "en": "Why this job is not what it seems.",
+    "it": "Perché questo lavoro non è quello che sembra."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 700,
+    "y": 600
+   }
+  },
+  {
+   "id": "client",
+   "kind": "npc",
+   "name": {
+    "en": "[The client: who hires the crew]",
+    "it": "[Il committente: chi assolda la banda]"
+   },
+   "text": {
+    "en": "They pay well and explain little.",
+    "it": "Paga bene e spiega poco."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 200,
+    "y": -150
+   },
+   "gm": {
+    "wants": {
+     "en": "Why they really want the target.",
+     "it": "Perché vuole davvero il colpo."
+    }
+   }
+  },
+  {
+   "id": "complication-1",
+   "kind": "scene",
+   "name": {
+    "en": "[Complication 1: something goes wrong]",
+    "it": "[Complicazione 1: qualcosa va storto]"
+   },
+   "text": {
+    "en": "Someone who should not be there is there.",
+    "it": "Qualcuno che non doveva esserci c’è."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 350,
+    "y": 700
+   },
+   "gm": {
+    "notes": {
+     "en": "Use it when the alarm clock is half full.",
+     "it": "Usala quando l’orologio dell’allarme è a metà."
+    }
+   }
+  },
+  {
+   "id": "complication-2",
+   "kind": "scene",
+   "name": {
+    "en": "[Complication 2: the double cross]",
+    "it": "[Complicazione 2: il doppio gioco]"
+   },
+   "text": {
+    "en": "Someone the crew trusted changes sides.",
+    "it": "Qualcuno di cui la banda si fidava cambia parte."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 200,
+    "y": 840
+   },
+   "gm": {
+    "notes": {
+     "en": "The client, the insider, or a rival crew.",
+     "it": "Il committente, l’infiltrato, o una banda rivale."
+    }
+   }
+  },
+  {
+   "id": "getaway",
+   "kind": "scene",
+   "name": {
+    "en": "[The getaway]",
+    "it": "[La fuga]"
+   },
+   "text": {
+    "en": "Out of the site, out of the city, out of reach.",
+    "it": "Fuori dal luogo, fuori dalla città, fuori portata."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 350,
+    "y": 980
+   },
+   "gm": {
+    "notes": {
+     "en": "A chase if the alarm clock is full, a quiet ride if it is not.",
+     "it": "Un inseguimento se l’orologio dell’allarme è pieno, una partenza tranquilla se non lo è."
+    }
+   }
+  },
+  {
+   "id": "hideout",
+   "kind": "location",
+   "name": {
+    "en": "[The hideout]",
+    "it": "[Il covo]"
+   },
+   "text": {
+    "en": "Where the crew meets, plans and splits the take.",
+    "it": "Dove la banda si incontra, pianifica e divide il bottino."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": -150
+   }
+  },
+  {
+   "id": "insider",
+   "kind": "npc",
+   "name": {
+    "en": "[The insider: a contact inside the site]",
+    "it": "[L’infiltrato: un contatto dentro il luogo]"
+   },
+   "text": {
+    "en": "A guard, a servant, a clerk: someone who can open a door, once.",
+    "it": "Una guardia, un servitore, un impiegato: qualcuno che può aprire una porta, una volta."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 450
+   }
+  },
+  {
+   "id": "intel-1",
+   "kind": "clue",
+   "name": {
+    "en": "[Intel 1: the guard rotation]",
+    "it": "[Informazione 1: i turni delle guardie]"
+   },
+   "text": {
+    "en": "Write what the crew learns.",
+    "it": "Scrivi che cosa scopre la banda."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 550,
+    "y": 450
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "intel-2",
+   "kind": "clue",
+   "name": {
+    "en": "[Intel 2: what the insider knows]",
+    "it": "[Informazione 2: che cosa sa l’infiltrato]"
+   },
+   "text": {
+    "en": "Write what the crew learns.",
+    "it": "Scrivi che cosa scopre la banda."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 550,
+    "y": 540
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "intel-3",
+   "kind": "clue",
+   "name": {
+    "en": "[Intel 3: what is really in the vault]",
+    "it": "[Informazione 3: che cosa c’è davvero nel caveau]"
+   },
+   "text": {
+    "en": "Write what the crew learns.",
+    "it": "Scrivi che cosa scopre la banda."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 550,
+    "y": 630
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "job",
+   "kind": "scene",
+   "name": {
+    "en": "[The job: the client’s offer]",
+    "it": "[Il lavoro: l’offerta del committente]"
+   },
+   "text": {
+    "en": "The client names the target, the price and the deadline.",
+    "it": "Il committente indica il colpo, il prezzo e la scadenza."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 200,
+    "y": 0
+   },
+   "data": {
+    "start": true
+   },
+   "gm": {
+    "notes": {
+     "en": "Let the players haggle. Hint at the catch.",
+     "it": "Lascia che i giocatori contrattino. Accenna all’inganno."
+    }
+   }
+  },
+  {
+   "id": "legwork",
+   "kind": "scene",
+   "name": {
+    "en": "[Legwork: casing the site]",
+    "it": "[Sopralluogo: studiare il luogo]"
+   },
+   "text": {
+    "en": "The crew watches, asks around and finds a way in.",
+    "it": "La banda osserva, fa domande e trova un modo per entrare."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 350,
+    "y": 140
+   },
+   "gm": {
+    "notes": {
+     "en": "Each piece of intel the crew finds lets them skip or soften one obstacle.",
+     "it": "Ogni informazione trovata permette di evitare o ammorbidire un ostacolo."
+    }
+   }
+  },
+  {
+   "id": "mark",
+   "kind": "npc",
+   "name": {
+    "en": "[The mark: who owns the target]",
+    "it": "[La vittima: chi possiede il colpo]"
+   },
+   "text": {
+    "en": "Rich, careful, and with people who answer to them.",
+    "it": "Ricco, prudente, e con gente che risponde a lui."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 1100,
+    "y": 300
+   },
+   "gm": {
+    "wants": {
+     "en": "What they will do when they find out.",
+     "it": "Che cosa farà quando lo scoprirà."
+    }
+   }
+  },
+  {
+   "id": "obstacle-1",
+   "kind": "scene",
+   "name": {
+    "en": "[Obstacle 1: the way in]",
+    "it": "[Ostacolo 1: l’ingresso]"
+   },
+   "text": {
+    "en": "A wall, a gate, a guest list.",
+    "it": "Un muro, un cancello, una lista degli invitati."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 200,
+    "y": 280
+   },
+   "gm": {
+    "notes": {
+     "en": "Several ways through: by force, by talk, by stealth.",
+     "it": "Diversi modi per passare: con la forza, con le parole, di nascosto."
+    }
+   }
+  },
+  {
+   "id": "obstacle-2",
+   "kind": "scene",
+   "name": {
+    "en": "[Obstacle 2: the guards]",
+    "it": "[Ostacolo 2: le guardie]"
+   },
+   "text": {
+    "en": "People who are paid to notice.",
+    "it": "Gente pagata per accorgersi delle cose."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 350,
+    "y": 420
+   },
+   "gm": {
+    "notes": {
+     "en": "Tick the alarm clock when the crew is careless.",
+     "it": "Fai avanzare l’orologio dell’allarme quando la banda è imprudente."
+    }
+   }
+  },
+  {
+   "id": "obstacle-3",
+   "kind": "scene",
+   "name": {
+    "en": "[Obstacle 3: the lock]",
+    "it": "[Ostacolo 3: la serratura]"
+   },
+   "text": {
+    "en": "The last thing between the crew and the target.",
+    "it": "L’ultima cosa tra la banda e il colpo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 200,
+    "y": 560
+   },
+   "gm": {
+    "notes": {
+     "en": "It needs the combination, the key or the insider.",
+     "it": "Servono la combinazione, la chiave o l’infiltrato."
+    }
+   }
+  },
+  {
+   "id": "role-face",
+   "kind": "pregen",
+   "name": {
+    "en": "[Crew role: the face]",
+    "it": "[Ruolo: la faccia]"
+   },
+   "text": {
+    "en": "Talks the crew past people.",
+    "it": "Fa passare la banda parlando con la gente."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "crew-role",
+    "placeholder"
+   ],
+   "layout": {
+    "x": -300,
+    "y": 120
+   },
+   "data": {
+    "role": {
+     "en": "[Crew role: the face]",
+     "it": "[Ruolo: la faccia]"
+    }
+   }
+  },
+  {
+   "id": "role-infiltrator",
+   "kind": "pregen",
+   "name": {
+    "en": "[Crew role: the infiltrator]",
+    "it": "[Ruolo: chi si infiltra]"
+   },
+   "text": {
+    "en": "Gets in where nobody else can: locks, walls, rooftops.",
+    "it": "Entra dove nessun altro può: serrature, muri, tetti."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "crew-role",
+    "placeholder"
+   ],
+   "layout": {
+    "x": -300,
+    "y": 240
+   },
+   "data": {
+    "role": {
+     "en": "[Crew role: the infiltrator]",
+     "it": "[Ruolo: chi si infiltra]"
+    }
+   }
+  },
+  {
+   "id": "role-muscle",
+   "kind": "pregen",
+   "name": {
+    "en": "[Crew role: the muscle]",
+    "it": "[Ruolo: i muscoli]"
+   },
+   "text": {
+    "en": "When it goes loud.",
+    "it": "Quando si fa rumore."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "crew-role",
+    "placeholder"
+   ],
+   "layout": {
+    "x": -300,
+    "y": 360
+   },
+   "data": {
+    "role": {
+     "en": "[Crew role: the muscle]",
+     "it": "[Ruolo: i muscoli]"
+    }
+   }
+  },
+  {
+   "id": "role-planner",
+   "kind": "pregen",
+   "name": {
+    "en": "[Crew role: the planner]",
+    "it": "[Ruolo: chi pianifica]"
+   },
+   "text": {
+    "en": "Knows the plan, and what to do when it fails.",
+    "it": "Conosce il piano, e cosa fare quando fallisce."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "crew-role",
+    "placeholder"
+   ],
+   "layout": {
+    "x": -300,
+    "y": 0
+   },
+   "data": {
+    "role": {
+     "en": "[Crew role: the planner]",
+     "it": "[Ruolo: chi pianifica]"
+    }
+   }
+  },
+  {
+   "id": "role-wheel",
+   "kind": "pregen",
+   "name": {
+    "en": "[Crew role: the wheel]",
+    "it": "[Ruolo: chi guida]"
+   },
+   "text": {
+    "en": "The getaway: horses, a boat, a coach, a road out.",
+    "it": "La fuga: cavalli, una barca, una carrozza, una strada."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "crew-role",
+    "placeholder"
+   ],
+   "layout": {
+    "x": -300,
+    "y": 480
+   },
+   "data": {
+    "role": {
+     "en": "[Crew role: the wheel]",
+     "it": "[Ruolo: chi guida]"
+    }
+   }
+  },
+  {
+   "id": "site",
+   "kind": "location",
+   "name": {
+    "en": "[The site: where the target is kept]",
+    "it": "[Il luogo: dove è custodito il colpo]"
+   },
+   "text": {
+    "en": "A vault, a manor, a moving train, a temple.",
+    "it": "Un caveau, una villa, un treno in corsa, un tempio."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 900,
+    "y": 100
+   }
+  },
+  {
+   "id": "target",
+   "kind": "item",
+   "name": {
+    "en": "[The target: what the crew is after]",
+    "it": "[Il colpo: che cosa vuole la banda]"
+   },
+   "text": {
+    "en": "A thing, a person, a secret: small enough to carry, valuable enough to risk it all.",
+    "it": "Una cosa, una persona, un segreto: piccolo abbastanza da portarlo via, prezioso abbastanza da rischiare tutto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 900,
+    "y": 300
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "alarm",
+   "type": "attached_to",
+   "to": "obstacle-2",
+   "visibility": "players"
+  },
+  {
+   "from": "client",
+   "type": "appears_in",
+   "to": "job",
+   "visibility": "players"
+  },
+  {
+   "from": "complication-1",
+   "type": "leads_to",
+   "to": "obstacle-3",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "complication-2",
+   "type": "leads_to",
+   "to": "getaway",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "insider",
+   "type": "appears_in",
+   "to": "legwork",
+   "visibility": "players"
+  },
+  {
+   "from": "insider",
+   "type": "is_in",
+   "to": "site",
+   "visibility": "players"
+  },
+  {
+   "from": "insider",
+   "type": "reveals",
+   "to": "intel-2",
+   "visibility": "players"
+  },
+  {
+   "from": "intel-1",
+   "type": "leads_to",
+   "to": "obstacle-2",
+   "visibility": "players",
+   "data": {
+    "join": true
+   }
+  },
+  {
+   "from": "intel-1",
+   "type": "points_to",
+   "to": "catch",
+   "visibility": "players"
+  },
+  {
+   "from": "intel-2",
+   "type": "points_to",
+   "to": "catch",
+   "visibility": "players"
+  },
+  {
+   "from": "intel-3",
+   "type": "points_to",
+   "to": "catch",
+   "visibility": "players"
+  },
+  {
+   "from": "job",
+   "type": "is_in",
+   "to": "hideout",
+   "visibility": "players"
+  },
+  {
+   "from": "job",
+   "type": "leads_to",
+   "to": "legwork",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "legwork",
+   "type": "is_in",
+   "to": "site",
+   "visibility": "players"
+  },
+  {
+   "from": "legwork",
+   "type": "leads_to",
+   "to": "obstacle-1",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "legwork",
+   "type": "reveals",
+   "to": "intel-1",
+   "visibility": "players"
+  },
+  {
+   "from": "mark",
+   "type": "appears_in",
+   "to": "complication-2",
+   "visibility": "players"
+  },
+  {
+   "from": "mark",
+   "type": "has",
+   "to": "target",
+   "visibility": "players"
+  },
+  {
+   "from": "obstacle-1",
+   "type": "is_in",
+   "to": "site",
+   "visibility": "players"
+  },
+  {
+   "from": "obstacle-1",
+   "type": "leads_to",
+   "to": "obstacle-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "obstacle-2",
+   "type": "is_in",
+   "to": "site",
+   "visibility": "players"
+  },
+  {
+   "from": "obstacle-2",
+   "type": "leads_to",
+   "to": "complication-1",
+   "visibility": "players",
+   "data": {
+    "flow": "optional"
+   }
+  },
+  {
+   "from": "obstacle-2",
+   "type": "leads_to",
+   "to": "obstacle-3",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "obstacle-3",
+   "type": "is_in",
+   "to": "site",
+   "visibility": "players"
+  },
+  {
+   "from": "obstacle-3",
+   "type": "leads_to",
+   "to": "complication-2",
+   "visibility": "players",
+   "data": {
+    "flow": "optional"
+   }
+  },
+  {
+   "from": "obstacle-3",
+   "type": "leads_to",
+   "to": "getaway",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "obstacle-3",
+   "type": "reveals",
+   "to": "intel-3",
+   "visibility": "players"
+  },
+  {
+   "from": "target",
+   "type": "is_in",
+   "to": "site",
+   "visibility": "players"
+  }
+ ]
+}

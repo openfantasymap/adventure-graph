@@ -147,6 +147,17 @@ gm-central (and anything else) uses the package directly: `api.open_adventure(pa
 then `query`, `describe`, `check`, `propose`, `revert`, `render`, `fold`, `players_view`, `export`
 ([adventure_graph/api.py](adventure_graph/api.py)). Every call goes through the caller's entitlements.
 
+## Templates
+
+Four starting points, `ofm-adventure/1` skeletons in [adventure_graph/templates/](adventure_graph/templates/),
+original, in English and Italian, dedicated to the public domain (CC0 1.0): **mystery** (3 secrets x 3
+clues across 3 scenes and 2 NPCs), **heist** (target, crew roles, obstacles, complications, the
+getaway), **tavern-evening** (regulars, rumours as clues, the undercurrent; shaped like an OpenIzakaya
+module) and **dungeon-delve** (rooms as locations, keys and locks as `requires`). Every check passes on
+each as it is; the names in [brackets], on nodes tagged `placeholder`, are what the GM replaces.
+`templates.instantiate("mystery", adventure_id=..., owner=..., title=...)` makes an adventure of
+one's own from one (gm-central serves them as adventure presets).
+
 ## Purchased content
 
 Graphs derived from a bought product (DriveThruRPG, itch.io) are `entitled`: personal use of the

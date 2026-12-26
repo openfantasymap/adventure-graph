@@ -1,0 +1,912 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "template-tavern-evening",
+  "title": {
+   "en": "Tavern evening",
+   "it": "Una serata alla locanda"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "public",
+  "licence": "CC0-1.0",
+  "credits": [
+   {
+    "licence": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "text": "adventure-graph template, dedicated to the public domain (CC0 1.0): use, change and publish it with no attribution needed."
+   }
+  ],
+  "sources": [
+   {
+    "id": "template-tavern-evening",
+    "platform": "open",
+    "licence": "open",
+    "publisher": "adventure-graph",
+    "title": "adventure-graph template: Tavern evening",
+    "url": "https://github.com/openfantasymap/adventure-graph"
+   }
+  ],
+  "description": {
+   "en": "An evening at an inn: the keeper, three regulars, four rumours (one false) and the undercurrent they all touch. Shaped like an OpenIzakaya module (the evening is an act, the regulars’ beats are scenes, the rumours are clues). Replace every [bracketed] name.",
+   "it": "Una serata in una locanda: l’oste, tre clienti abituali, quattro voci (una falsa) e la tensione nascosta che toccano tutte. Ha la forma di un modulo OpenIzakaya (la serata è un atto, i momenti dei clienti sono scene, le voci sono indizi). Sostituisci ogni nome [tra parentesi]."
+  },
+  "x-template": {
+   "id": "tavern-evening",
+   "version": "1",
+   "placeholderTag": "placeholder",
+   "about": {
+    "en": "Copy the evening act to make more evenings; rumours are clues tagged 'rumour'.",
+    "it": "Copia l’atto della serata per altre serate; le voci sono indizi con l’etichetta 'rumour'."
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "area-booth",
+   "kind": "location",
+   "name": {
+    "en": "[The quiet booth]",
+    "it": "[Il séparé tranquillo]"
+   },
+   "text": {
+    "en": "Where people sit, and who can overhear whom.",
+    "it": "Dove ci si siede, e chi può sentire chi."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 250,
+    "y": -80
+   },
+   "data": {
+    "seats": 4
+   }
+  },
+  {
+   "id": "area-counter",
+   "kind": "location",
+   "name": {
+    "en": "[The counter]",
+    "it": "[Il bancone]"
+   },
+   "text": {
+    "en": "Where people sit, and who can overhear whom.",
+    "it": "Dove ci si siede, e chi può sentire chi."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": -250,
+    "y": -80
+   },
+   "data": {
+    "seats": 4
+   }
+  },
+  {
+   "id": "area-hearth",
+   "kind": "location",
+   "name": {
+    "en": "[The hearth]",
+    "it": "[Il focolare]"
+   },
+   "text": {
+    "en": "Where people sit, and who can overhear whom.",
+    "it": "Dove ci si siede, e chi può sentire chi."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": -80
+   },
+   "data": {
+    "seats": 4
+   }
+  },
+  {
+   "id": "beat-1",
+   "kind": "scene",
+   "name": {
+    "en": "[Beat: regular 1]",
+    "it": "[Momento: cliente 1]"
+   },
+   "text": {
+    "en": "The regular’s moment: what they say, ask or let slip when served.",
+    "it": "Il momento del cliente: che cosa dice, chiede o lascia sfuggire quando viene servito."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": -170,
+    "y": 280
+   },
+   "gm": {
+    "notes": {
+     "en": "A good listener at the right seat hears the rumour.",
+     "it": "Chi ascolta bene dal posto giusto sente la voce."
+    }
+   }
+  },
+  {
+   "id": "beat-2",
+   "kind": "scene",
+   "name": {
+    "en": "[Beat: regular 2]",
+    "it": "[Momento: cliente 2]"
+   },
+   "text": {
+    "en": "The regular’s moment: what they say, ask or let slip when served.",
+    "it": "Il momento del cliente: che cosa dice, chiede o lascia sfuggire quando viene servito."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": -40,
+    "y": 200
+   },
+   "gm": {
+    "notes": {
+     "en": "A good listener at the right seat hears the rumour.",
+     "it": "Chi ascolta bene dal posto giusto sente la voce."
+    }
+   }
+  },
+  {
+   "id": "beat-3",
+   "kind": "scene",
+   "name": {
+    "en": "[Beat: regular 3]",
+    "it": "[Momento: cliente 3]"
+   },
+   "text": {
+    "en": "The regular’s moment: what they say, ask or let slip when served.",
+    "it": "Il momento del cliente: che cosa dice, chiede o lascia sfuggire quando viene servito."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 90,
+    "y": 280
+   },
+   "gm": {
+    "notes": {
+     "en": "A good listener at the right seat hears the rumour.",
+     "it": "Chi ascolta bene dal posto giusto sente la voce."
+    }
+   }
+  },
+  {
+   "id": "closing",
+   "kind": "scene",
+   "name": {
+    "en": "[Closing time]",
+    "it": "[Ora di chiusura]"
+   },
+   "text": {
+    "en": "Chairs on tables. Who stays, who leaves, who has not paid.",
+    "it": "Sedie sui tavoli. Chi resta, chi se ne va, chi non ha pagato."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 350,
+    "y": 280
+   },
+   "gm": {
+    "notes": {
+     "en": "Pay off the undercurrent, or leave it for the next evening.",
+     "it": "Risolvi la tensione nascosta, o lasciala per la prossima serata."
+    }
+   }
+  },
+  {
+   "id": "evening",
+   "kind": "act",
+   "name": {
+    "en": "[The evening]",
+    "it": "[La serata]"
+   },
+   "text": {
+    "en": "What day it is, what the weather does, who is in town.",
+    "it": "Che giorno è, che tempo fa, chi c’è in città."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": 0
+   },
+   "data": {
+    "n": 1,
+    "start": true
+   },
+   "gm": {
+    "coming": {
+     "en": "Who comes in, in what order, and what they talk about.",
+     "it": "Chi entra, in che ordine, e di che cosa parla."
+    }
+   }
+  },
+  {
+   "id": "false-truth",
+   "kind": "secret",
+   "name": {
+    "en": "[What is behind the false rumour]",
+    "it": "[Che cosa c’è dietro la voce falsa]"
+   },
+   "text": {
+    "en": "Why someone spreads it.",
+    "it": "Perché qualcuno la mette in giro."
+   },
+   "visibility": "gm",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 700,
+    "y": 450
+   }
+  },
+  {
+   "id": "hook-next",
+   "kind": "hook",
+   "name": {
+    "en": "[A lead out of the evening]",
+    "it": "[Una pista oltre la serata]"
+   },
+   "text": {
+    "en": "What the players could do tomorrow.",
+    "it": "Che cosa potrebbero fare i giocatori domani."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 250,
+    "y": 650
+   },
+   "gm": {
+    "text": {
+     "en": "Where it goes if they follow it.",
+     "it": "Dove porta se la seguono."
+    }
+   }
+  },
+  {
+   "id": "inn",
+   "kind": "location",
+   "name": {
+    "en": "[The inn]",
+    "it": "[La locanda]"
+   },
+   "text": {
+    "en": "Its name, its sign, what it smells of when the door opens.",
+    "it": "Il suo nome, l’insegna, l’odore quando si apre la porta."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": -200
+   }
+  },
+  {
+   "id": "keeper",
+   "kind": "npc",
+   "name": {
+    "en": "[The keeper]",
+    "it": "[L’oste]"
+   },
+   "text": {
+    "en": "Who runs the place, and what they will not have under their roof.",
+    "it": "Chi manda avanti il locale, e che cosa non tollera sotto il suo tetto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 250,
+    "y": -200
+   },
+   "data": {
+    "role": {
+     "en": "keeper",
+     "it": "oste"
+    }
+   }
+  },
+  {
+   "id": "lever-room",
+   "kind": "lever",
+   "name": {
+    "en": "[What the inn offers: a room, a job, a favour]",
+    "it": "[Che cosa offre la locanda: una stanza, un lavoro, un favore]"
+   },
+   "text": {
+    "en": "What the keeper gives the party, and at what price.",
+    "it": "Che cosa dà l’oste al gruppo, e a che prezzo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 450,
+    "y": -200
+   },
+   "data": {
+    "lever": "room"
+   }
+  },
+  {
+   "id": "opening",
+   "kind": "scene",
+   "name": {
+    "en": "[Opening: the room fills]",
+    "it": "[Apertura: la sala si riempie]"
+   },
+   "text": {
+    "en": "The first customers, the first orders, the noise of the street.",
+    "it": "I primi clienti, le prime ordinazioni, il rumore della strada."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": -300,
+    "y": 200
+   },
+   "data": {
+    "start": true
+   },
+   "gm": {
+    "notes": {
+     "en": "Seat the players. Let each regular come in and order.",
+     "it": "Fai sedere i giocatori. Fai entrare e ordinare ogni cliente."
+    }
+   }
+  },
+  {
+   "id": "overheard",
+   "kind": "scene",
+   "name": {
+    "en": "[Overheard: a conversation at the next table]",
+    "it": "[Sentito per caso: una conversazione al tavolo accanto]"
+   },
+   "text": {
+    "en": "Two people talk low. One of them is scared.",
+    "it": "Due persone parlano a bassa voce. Una delle due ha paura."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 220,
+    "y": 200
+   },
+   "gm": {
+    "notes": {
+     "en": "Only players sitting near the booth hear it.",
+     "it": "La sentono solo i giocatori seduti vicino al séparé."
+    }
+   }
+  },
+  {
+   "id": "regular-1",
+   "kind": "npc",
+   "name": {
+    "en": "[Regular 1: the one who talks]",
+    "it": "[Cliente 1: chi parla]"
+   },
+   "text": {
+    "en": "Comes in early, sits at the counter, has an opinion on everything.",
+    "it": "Arriva presto, si siede al bancone, ha un’opinione su tutto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": -250,
+    "y": 450
+   },
+   "data": {
+    "role": {
+     "en": "regular",
+     "it": "cliente abituale"
+    }
+   },
+   "gm": {
+    "wants": {
+     "en": "What they want tonight, and what they are hiding.",
+     "it": "Che cosa vuole stasera, e che cosa nasconde."
+    }
+   }
+  },
+  {
+   "id": "regular-2",
+   "kind": "npc",
+   "name": {
+    "en": "[Regular 2: the one who listens]",
+    "it": "[Cliente 2: chi ascolta]"
+   },
+   "text": {
+    "en": "Quiet, by the hearth, hears everything.",
+    "it": "Silenzioso, vicino al focolare, sente tutto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": 450
+   },
+   "data": {
+    "role": {
+     "en": "regular",
+     "it": "cliente abituale"
+    }
+   },
+   "gm": {
+    "wants": {
+     "en": "What they want tonight, and what they are hiding.",
+     "it": "Che cosa vuole stasera, e che cosa nasconde."
+    }
+   }
+  },
+  {
+   "id": "regular-3",
+   "kind": "npc",
+   "name": {
+    "en": "[Regular 3: the one who worries]",
+    "it": "[Cliente 3: chi è in pensiero]"
+   },
+   "text": {
+    "en": "Waits in the booth for someone who is late.",
+    "it": "Aspetta nel séparé qualcuno che è in ritardo."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 250,
+    "y": 450
+   },
+   "data": {
+    "role": {
+     "en": "regular",
+     "it": "cliente abituale"
+    }
+   },
+   "gm": {
+    "wants": {
+     "en": "What they want tonight, and what they are hiding.",
+     "it": "Che cosa vuole stasera, e che cosa nasconde."
+    }
+   }
+  },
+  {
+   "id": "rumour-1",
+   "kind": "clue",
+   "name": {
+    "en": "[Rumour 1: true]",
+    "it": "[Voce 1: vera]"
+   },
+   "text": {
+    "en": "Write it as the regular would say it.",
+    "it": "Scrivila come la direbbe il cliente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder",
+    "rumour"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 100
+   },
+   "data": {
+    "subject": "undercurrent"
+   },
+   "gm": {
+    "behind": {
+     "en": "What is really behind it.",
+     "it": "Che cosa c’è davvero dietro."
+    },
+    "truth": "true"
+   }
+  },
+  {
+   "id": "rumour-2",
+   "kind": "clue",
+   "name": {
+    "en": "[Rumour 2: half true]",
+    "it": "[Voce 2: mezza verità]"
+   },
+   "text": {
+    "en": "Write it as the regular would say it.",
+    "it": "Scrivila come la direbbe il cliente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder",
+    "rumour"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 200
+   },
+   "data": {
+    "subject": "undercurrent"
+   },
+   "gm": {
+    "behind": {
+     "en": "What is really behind it.",
+     "it": "Che cosa c’è davvero dietro."
+    },
+    "truth": "half"
+   }
+  },
+  {
+   "id": "rumour-3",
+   "kind": "clue",
+   "name": {
+    "en": "[Rumour 3: overheard]",
+    "it": "[Voce 3: sentita per caso]"
+   },
+   "text": {
+    "en": "Write it as the regular would say it.",
+    "it": "Scrivila come la direbbe il cliente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder",
+    "rumour"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 300
+   },
+   "data": {
+    "subject": "undercurrent"
+   },
+   "gm": {
+    "behind": {
+     "en": "What is really behind it.",
+     "it": "Che cosa c’è davvero dietro."
+    },
+    "truth": "true"
+   }
+  },
+  {
+   "id": "rumour-4",
+   "kind": "clue",
+   "name": {
+    "en": "[Rumour 4: false]",
+    "it": "[Voce 4: falsa]"
+   },
+   "text": {
+    "en": "Write it as the regular would say it.",
+    "it": "Scrivila come la direbbe il cliente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder",
+    "rumour"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 400
+   },
+   "data": {
+    "subject": "false-rumour"
+   },
+   "gm": {
+    "behind": {
+     "en": "What is really behind it.",
+     "it": "Che cosa c’è davvero dietro."
+    },
+    "truth": "false"
+   }
+  },
+  {
+   "id": "undercurrent",
+   "kind": "secret",
+   "name": {
+    "en": "[The undercurrent: what nobody says aloud]",
+    "it": "[La tensione nascosta: ciò che nessuno dice ad alta voce]"
+   },
+   "text": {
+    "en": "The one thing every regular’s story touches.",
+    "it": "L’unica cosa che tocca la storia di ogni cliente."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 700,
+    "y": 200
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "area-booth",
+   "type": "part_of",
+   "to": "inn",
+   "visibility": "players"
+  },
+  {
+   "from": "area-counter",
+   "type": "part_of",
+   "to": "inn",
+   "visibility": "players"
+  },
+  {
+   "from": "area-hearth",
+   "type": "part_of",
+   "to": "inn",
+   "visibility": "players"
+  },
+  {
+   "from": "beat-1",
+   "type": "leads_to",
+   "to": "beat-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "beat-1",
+   "type": "part_of",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "beat-1",
+   "type": "reveals",
+   "to": "rumour-1",
+   "visibility": "players"
+  },
+  {
+   "from": "beat-2",
+   "type": "leads_to",
+   "to": "beat-3",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "beat-2",
+   "type": "part_of",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "beat-2",
+   "type": "reveals",
+   "to": "rumour-2",
+   "visibility": "players"
+  },
+  {
+   "from": "beat-3",
+   "type": "leads_to",
+   "to": "overheard",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "beat-3",
+   "type": "part_of",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "beat-3",
+   "type": "reveals",
+   "to": "rumour-4",
+   "visibility": "players"
+  },
+  {
+   "from": "closing",
+   "type": "offers",
+   "to": "hook-next",
+   "visibility": "players"
+  },
+  {
+   "from": "closing",
+   "type": "part_of",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "inn",
+   "type": "offers",
+   "to": "lever-room",
+   "visibility": "players"
+  },
+  {
+   "from": "keeper",
+   "type": "appears_in",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "keeper",
+   "type": "is_in",
+   "to": "area-counter",
+   "visibility": "players"
+  },
+  {
+   "from": "opening",
+   "type": "leads_to",
+   "to": "beat-1",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "opening",
+   "type": "part_of",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "overheard",
+   "type": "is_in",
+   "to": "area-booth",
+   "visibility": "players"
+  },
+  {
+   "from": "overheard",
+   "type": "leads_to",
+   "to": "closing",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "overheard",
+   "type": "part_of",
+   "to": "evening",
+   "visibility": "players"
+  },
+  {
+   "from": "overheard",
+   "type": "reveals",
+   "to": "rumour-3",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-1",
+   "type": "appears_in",
+   "to": "beat-1",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-1",
+   "type": "is_in",
+   "to": "area-counter",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-2",
+   "type": "appears_in",
+   "to": "beat-2",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-2",
+   "type": "is_in",
+   "to": "area-hearth",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-2",
+   "type": "offers",
+   "to": "hook-next",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-3",
+   "type": "appears_in",
+   "to": "beat-3",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-3",
+   "type": "appears_in",
+   "to": "overheard",
+   "visibility": "players"
+  },
+  {
+   "from": "regular-3",
+   "type": "is_in",
+   "to": "area-booth",
+   "visibility": "players"
+  },
+  {
+   "from": "rumour-1",
+   "type": "points_to",
+   "to": "undercurrent",
+   "visibility": "players"
+  },
+  {
+   "from": "rumour-2",
+   "type": "points_to",
+   "to": "undercurrent",
+   "visibility": "players"
+  },
+  {
+   "from": "rumour-3",
+   "type": "points_to",
+   "to": "undercurrent",
+   "visibility": "players"
+  },
+  {
+   "from": "rumour-4",
+   "type": "points_to",
+   "to": "false-truth",
+   "visibility": "gm"
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "template-mystery",
+  "title": {
+   "en": "Mystery",
+   "it": "Mistero"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "public",
+  "licence": "CC0-1.0",
+  "credits": [
+   {
+    "licence": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "text": "adventure-graph template, dedicated to the public domain (CC0 1.0): use, change and publish it with no attribution needed."
+   }
+  ],
+  "sources": [
+   {
+    "id": "template-mystery",
+    "platform": "open",
+    "licence": "open",
+    "publisher": "adventure-graph",
+    "title": "adventure-graph template: Mystery",
+    "url": "https://github.com/openfantasymap/adventure-graph"
+   }
+  ],
+  "description": {
+   "en": "A mystery skeleton: three secrets, three clues for each, spread over three scenes and two NPCs (the three clue rule). Replace every [bracketed] name.",
+   "it": "Uno scheletro di mistero: tre segreti, tre indizi per ciascuno, distribuiti su tre scene e due PNG (la regola dei tre indizi). Sostituisci ogni nome [tra parentesi]."
+  },
+  "x-template": {
+   "id": "mystery",
+   "version": "1",
+   "placeholderTag": "placeholder",
+   "about": {
+    "en": "Nodes tagged 'placeholder' are still the template's: rename them and drop the tag.",
+    "it": "I nodi con l’etichetta 'placeholder' sono ancora quelli del modello: rinominali e togli l’etichetta."
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "clue-a1",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue A1: points to Secret A]",
+    "it": "[Indizio A1: porta al Segreto A]"
+   },
+   "text": {
+    "en": "What the players learn (found at scene 1). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (trovato in scena 1). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 0
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-a2",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue A2: points to Secret A]",
+    "it": "[Indizio A2: porta al Segreto A]"
+   },
+   "text": {
+    "en": "What the players learn (found at scene 2). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (trovato in scena 2). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 90
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-a3",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue A3: points to Secret A]",
+    "it": "[Indizio A3: porta al Segreto A]"
+   },
+   "text": {
+    "en": "What the players learn (told by NPC 1). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (detto da PNG 1). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 180
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-b1",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue B1: points to Secret B]",
+    "it": "[Indizio B1: porta al Segreto B]"
+   },
+   "text": {
+    "en": "What the players learn (found at scene 2). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (trovato in scena 2). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 270
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-b2",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue B2: points to Secret B]",
+    "it": "[Indizio B2: porta al Segreto B]"
+   },
+   "text": {
+    "en": "What the players learn (let slip by NPC 2). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (lasciato sfuggire da PNG 2). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 360
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-b3",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue B3: points to Secret B]",
+    "it": "[Indizio B3: porta al Segreto B]"
+   },
+   "text": {
+    "en": "What the players learn (found at scene 3). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (trovato in scena 3). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 450
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-c1",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue C1: points to Secret C]",
+    "it": "[Indizio C1: porta al Segreto C]"
+   },
+   "text": {
+    "en": "What the players learn (found at scene 1). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (trovato in scena 1). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 540
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-c2",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue C2: points to Secret C]",
+    "it": "[Indizio C2: porta al Segreto C]"
+   },
+   "text": {
+    "en": "What the players learn (told by NPC 1). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (detto da PNG 1). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 630
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "clue-c3",
+   "kind": "clue",
+   "name": {
+    "en": "[Clue C3: points to Secret C]",
+    "it": "[Indizio C3: porta al Segreto C]"
+   },
+   "text": {
+    "en": "What the players learn (found at scene 3). Write it as they would see or hear it.",
+    "it": "Che cosa scoprono i giocatori (trovato in scena 3). Scrivilo come lo vedrebbero o sentirebbero."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 650,
+    "y": 720
+   },
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "npc-1",
+   "kind": "npc",
+   "name": {
+    "en": "[NPC 1: the witness]",
+    "it": "[PNG 1: il testimone]"
+   },
+   "text": {
+    "en": "Someone who saw something and will talk, for a price or a favour.",
+    "it": "Qualcuno che ha visto qualcosa e parlerà, in cambio di un prezzo o di un favore."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 600
+   },
+   "data": {
+    "role": {
+     "en": "[role]",
+     "it": "[ruolo]"
+    }
+   },
+   "gm": {
+    "wants": {
+     "en": "What they want, and what they are afraid of.",
+     "it": "Che cosa vuole, e di che cosa ha paura."
+    }
+   }
+  },
+  {
+   "id": "npc-2",
+   "kind": "npc",
+   "name": {
+    "en": "[NPC 2: the one with something to hide]",
+    "it": "[PNG 2: chi ha qualcosa da nascondere]"
+   },
+   "text": {
+    "en": "Friendly, helpful, and not telling everything.",
+    "it": "Cordiale, disponibile, e non dice tutto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 450,
+    "y": 760
+   },
+   "data": {
+    "role": {
+     "en": "[role]",
+     "it": "[ruolo]"
+    }
+   },
+   "gm": {
+    "wants": {
+     "en": "They hide Secret B. Decide how much they lie, and when they break.",
+     "it": "Nasconde il Segreto B. Decidi quanto mente, e quando cede."
+    }
+   }
+  },
+  {
+   "id": "scene-1",
+   "kind": "scene",
+   "name": {
+    "en": "[Scene 1: where it starts]",
+    "it": "[Scena 1: dove comincia]"
+   },
+   "text": {
+    "en": "The players meet the mystery: the place where it happened, or the person who asks for help.",
+    "it": "I giocatori incontrano il mistero: il luogo dove è successo, o la persona che chiede aiuto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": 0
+   },
+   "data": {
+    "start": true
+   },
+   "gm": {
+    "notes": {
+     "en": "Give at least two clues here. Let the players choose where to go next.",
+     "it": "Dai qui almeno due indizi. Lascia che i giocatori scelgano dove andare dopo."
+    }
+   }
+  },
+  {
+   "id": "scene-2",
+   "kind": "scene",
+   "name": {
+    "en": "[Scene 2: where the trail leads]",
+    "it": "[Scena 2: dove porta la pista]"
+   },
+   "text": {
+    "en": "A second place the clues point to: a house, an archive, a market, a ruin.",
+    "it": "Un secondo luogo indicato dagli indizi: una casa, un archivio, un mercato, una rovina."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": 220
+   },
+   "gm": {
+    "notes": {
+     "en": "Any clue from scene 1 can lead here. Nothing here should be the only way forward.",
+     "it": "Qualsiasi indizio della scena 1 può portare qui. Niente qui deve essere l’unica strada."
+    }
+   }
+  },
+  {
+   "id": "scene-3",
+   "kind": "scene",
+   "name": {
+    "en": "[Scene 3: where it comes to a head]",
+    "it": "[Scena 3: dove tutto si decide]"
+   },
+   "text": {
+    "en": "The players face the truth, and the one behind it.",
+    "it": "I giocatori affrontano la verità, e chi c’è dietro."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 0,
+    "y": 440
+   },
+   "gm": {
+    "notes": {
+     "en": "Reached once the players have put two of the three secrets together.",
+     "it": "Ci si arriva quando i giocatori hanno messo insieme due dei tre segreti."
+    }
+   }
+  },
+  {
+   "id": "secret-a",
+   "kind": "secret",
+   "name": {
+    "en": "[Secret A: what really happened]",
+    "it": "[Segreto A: che cosa è successo davvero]"
+   },
+   "text": {
+    "en": "Write the first truth the players must work out: the event behind the mystery, in one sentence.",
+    "it": "Scrivi la prima verità che i giocatori devono capire: il fatto dietro il mistero, in una frase."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 900,
+    "y": 0
+   }
+  },
+  {
+   "id": "secret-b",
+   "kind": "secret",
+   "name": {
+    "en": "[Secret B: who is behind it]",
+    "it": "[Segreto B: chi c’è dietro]"
+   },
+   "text": {
+    "en": "Write who did it, or who profits from it.",
+    "it": "Scrivi chi è stato, o chi ne trae vantaggio."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 900,
+    "y": 220
+   }
+  },
+  {
+   "id": "secret-c",
+   "kind": "secret",
+   "name": {
+    "en": "[Secret C: why, and what happens next]",
+    "it": "[Segreto C: perché, e che cosa succederà]"
+   },
+   "text": {
+    "en": "Write the motive, and what the culprit will do if nobody stops them.",
+    "it": "Scrivi il movente, e che cosa farà il colpevole se nessuno lo ferma."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "tags": [
+    "placeholder"
+   ],
+   "layout": {
+    "x": 900,
+    "y": 440
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "clue-a1",
+   "type": "points_to",
+   "to": "secret-a",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-a2",
+   "type": "leads_to",
+   "to": "scene-3",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-a2",
+   "type": "points_to",
+   "to": "secret-a",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-a3",
+   "type": "points_to",
+   "to": "secret-a",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-b1",
+   "type": "points_to",
+   "to": "secret-b",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-b2",
+   "type": "points_to",
+   "to": "secret-b",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-b3",
+   "type": "points_to",
+   "to": "secret-b",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-c1",
+   "type": "leads_to",
+   "to": "scene-2",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-c1",
+   "type": "points_to",
+   "to": "secret-c",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-c2",
+   "type": "points_to",
+   "to": "secret-c",
+   "visibility": "players"
+  },
+  {
+   "from": "clue-c3",
+   "type": "points_to",
+   "to": "secret-c",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-1",
+   "type": "appears_in",
+   "to": "scene-1",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-1",
+   "type": "appears_in",
+   "to": "scene-2",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-1",
+   "type": "knows",
+   "to": "secret-a",
+   "visibility": "gm"
+  },
+  {
+   "from": "npc-1",
+   "type": "reveals",
+   "to": "clue-a3",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-1",
+   "type": "reveals",
+   "to": "clue-c2",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-2",
+   "type": "appears_in",
+   "to": "scene-2",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-2",
+   "type": "appears_in",
+   "to": "scene-3",
+   "visibility": "players"
+  },
+  {
+   "from": "npc-2",
+   "type": "hides",
+   "to": "secret-b",
+   "visibility": "gm"
+  },
+  {
+   "from": "npc-2",
+   "type": "reveals",
+   "to": "clue-b2",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-1",
+   "type": "leads_to",
+   "to": "scene-2",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "scene-1",
+   "type": "reveals",
+   "to": "clue-a1",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-1",
+   "type": "reveals",
+   "to": "clue-c1",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-2",
+   "type": "leads_to",
+   "to": "scene-3",
+   "visibility": "players",
+   "data": {
+    "flow": "linear"
+   }
+  },
+  {
+   "from": "scene-2",
+   "type": "reveals",
+   "to": "clue-a2",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-2",
+   "type": "reveals",
+   "to": "clue-b1",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-3",
+   "type": "reveals",
+   "to": "clue-b3",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-3",
+   "type": "reveals",
+   "to": "clue-c3",
+   "visibility": "players"
+  }
+ ]
+}
