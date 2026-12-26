@@ -205,7 +205,9 @@ The rules (`adventure_graph/access.py`):
    marked public (a `.adventure-graph-public` file, which this repository has at its root).
 6. **Commercial OnToRag datasets live only in private repositories.** Any graph or dataset reference
    with `licence: commercial` points only to a private repo; the `commercial_dataset_public` check is
-   an error when a commercial source's `datasetVisibility` is `public` or unknown.
+   an error when a commercial source names a dataset (`dataset`, `packId` or `datasetVisibility`)
+   whose `datasetVisibility` is `public` or unknown. A commercial source with no dataset at all (a
+   book the GM has not indexed) is not flagged: there is nothing that could be public.
 
 Checks: `commercial_in_public` (a public graph with commercial-sourced text) and
 `commercial_dataset_public` are errors.

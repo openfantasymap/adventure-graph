@@ -146,6 +146,21 @@ def test_missing_translation():
     assert "missing_translation" in k and all(i["severity"] == "info" for i in k["missing_translation"])
 
 
+def test_commercial_dataset_public_only_when_a_dataset_is_named():
+    def issues(src):
+        d = clean()
+        d["adventure"]["sources"] = [{"id": "buy", "platform": "drivethrurpg", "productId": "drivethrurpg:1",
+                                      "licence": "commercial", **src}]
+        d["adventure"].update(tier="entitled", owner="u")
+        return {i["kind"] for i in api.load_document(d, caller=api.Caller.of("u", ["drivethrurpg:1"])).check()["issues_list"]}
+    assert "commercial_dataset_public" not in issues({})  # a book with no index: nothing public
+    assert "commercial_dataset_public" in issues({"dataset": "github:someone/index", "datasetVisibility": "public"})
+    assert "commercial_dataset_public" in issues({"dataset": "github:someone/index"})  # unknown
+    assert "commercial_dataset_public" in issues({"packId": "invented-pack"})  # a pack, somewhere unknown
+    assert "commercial_dataset_public" not in issues({"dataset": "github:someone/index", "packId": "invented-pack",
+                                                      "datasetVisibility": "private"})
+
+
 def test_commercial_in_public_and_dataset_repo():
     d = clean()
     d["adventure"]["sources"] = [{"id": "buy", "platform": "itchio", "productId": "itchio:1", "licence": "commercial",

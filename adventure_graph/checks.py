@@ -19,7 +19,7 @@ requirement_unrevealable   warning   a scene requires a clue that nothing reveal
 dangling_ref               error     a [[link]], a *Ref field or visible_to names no node
 gm_leak                    error     GM-only content reachable from a players-visible node
 commercial_in_public       error     a public adventure holds commercial-sourced content
-commercial_dataset_public  error     a commercial source's dataset repo is public or not known private
+commercial_dataset_public  error     a commercial source names a dataset (repo or pack) not known private
 missing_translation        info      a players-visible text lacks one of the adventure's languages
 =========================  ========  ===========================================================
 
@@ -58,8 +58,9 @@ ABOUT = {
     "gm_leak": "GM-only content is reachable from a players-visible node: a players-visible edge to a "
                "GM-only node, a [[link]] in players' text to a GM-only node, or GM-only text copied into it.",
     "commercial_in_public": "A public adventure holds commercial-sourced content.",
-    "commercial_dataset_public": "A commercial source whose OnToRag dataset repository is public, or not known to "
-                                 "be private: commercial datasets live only in private repositories.",
+    "commercial_dataset_public": "A commercial source that names an OnToRag dataset (a repository or a pack) "
+                                 "that is public, or not known to be private: commercial datasets live only in "
+                                 "private repositories. A source with no dataset is not flagged.",
     "missing_translation": "A players-visible name or text lacks one of adventure.languages.",
 }
 THREE = 3
@@ -302,7 +303,10 @@ def _commercial(store: Store, adv: dict) -> list[dict]:
     out = [_issue("commercial_dataset_public", [], f"Commercial source {s.get('title') or sid} ({s.get('productId')}): "
                   f"its dataset repository {s.get('dataset') or '(none given)'} is "
                   f"{s.get('datasetVisibility') or 'unknown'}; commercial datasets live only in private repositories.",
-                  extra=sid) for sid, s in sorted(commercial.items()) if s.get("datasetVisibility") != "private"]
+                  extra=sid) for sid, s in sorted(commercial.items())
+           # a source that names no dataset (no repo, no pack, no visibility) has nothing public
+           if (s.get("dataset") or s.get("packId") or s.get("datasetVisibility"))
+           and s.get("datasetVisibility") != "private"]
     if tier_of(adv) != "public":
         return out
     out += [_issue("commercial_in_public", [], f"Source {s.get('title') or sid} ({s.get('productId')}) is commercial, "

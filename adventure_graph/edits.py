@@ -93,6 +93,13 @@ def _merge(a: dict, b: dict) -> dict:
 
 def _apply(store: Store, ops: list[dict], ids: set[str], before_nodes: dict, before_edges: dict) -> list[str]:
     touched: list[str] = []
+    meta = json.loads(store.value("MATCH (a:Adventure) RETURN a.meta") or "{}")
+    source_ids = {x.get("id") for x in meta.get("sources") or []}
+
+    def check_source(n: dict, problems: list[str]) -> None:
+        src = (n.get("provenance") or {}).get("source")
+        if src and src not in source_ids:
+            problems.append(f"provenance.source {src!r} is not one of the adventure's sources")
 
     def snap_node(nid: str) -> None:
         if nid not in before_nodes:
@@ -109,6 +116,7 @@ def _apply(store: Store, ops: list[dict], ids: set[str], before_nodes: dict, bef
         if kind == "add_node":
             node = op.get("node") or {}
             M.validate_node(node, problems)
+            check_source(node, problems)
             if node.get("id") in ids:
                 problems.append(f"node {node.get('id')!r} already exists (use update_node)")
             if problems:
@@ -125,6 +133,8 @@ def _apply(store: Store, ops: list[dict], ids: set[str], before_nodes: dict, bef
             if new.get("kind") != cur["kind"] or new.get("id") != cur["id"]:
                 raise Rejected(f"Operation {i}: a node's id and kind cannot change (remove it and add another).")
             M.validate_node(new, problems)
+            if (new.get("provenance") or {}).get("source") != (cur.get("provenance") or {}).get("source"):
+                check_source(new, problems)
             if problems:
                 raise Rejected(f"Operation {i} (update_node {cur['id']}) is not valid: " + "; ".join(problems),
                                problems=problems)

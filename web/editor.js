@@ -12,6 +12,13 @@
 // out; {advgraph: "proposal", proposalId, ops, provenance, licence, issues, summary} in, shown as a
 // ghost preview; {advgraph: "proposal-accept", proposalId, clientId, ops} or
 // {advgraph: "proposal-dismiss", proposalId} out. An accepted proposal is answered like an edit.
+//
+// A node's source (GM only): {advgraph: "books", books: [{productId, title}], lang} in (the GM's
+// books, offered beside the adventure's sources); picking one that is not a source yet posts
+// {advgraph: "source-add", requestId, productId, nodeId, pageLabel?, section?}, answered by
+// applied {clientId: null, doc} then {advgraph: "source-added", requestId, sourceId} or
+// {advgraph: "source-refused", requestId, reason}; "Look it up in your book" posts
+// {advgraph: "source-lookup", requestId, nodeId, sourceId, productId, packId, pageLabel, section, query}.
 import * as O from "./ops.js";
 import { evaluate, diffIssues } from "./checks.js";
 import { esc, kindLabel, kindClass, newBtn } from "./ui.js";
@@ -29,6 +36,28 @@ const REL_HINT = {
   appears_in: "on stage there", part_of: "inside it", is_in: "it is there", requires: "must be found first", member_of: "belongs to it", relates_to: "any other way",
   at: "rolled there", hands_out: "given to the players there", offers: "the players can take it up",
 };
+// The Source field's own words, in the host's language ({advgraph: "books", lang}); the rest of the
+// editor is in English.
+const SRC_T = {
+  en: {
+    legend: "Source", help: "The book this card comes from, and where in it (GM only: players never see it).",
+    book: "Book", none: "None", ours: "This adventure's sources", theirs: "Your other books (adds it to this adventure's sources)",
+    page: "Page", section: "Section", sectionPh: "Part 1 > The Lamp Room", lookup: "Look it up in your book",
+    lookupHelp: "Shows the passages of your book's index around the page or section.",
+    adding: (t) => `Adding “${t}” to this adventure's sources…`, added: (t) => `“${t}” is now one of this adventure's sources.`,
+    notAdded: "Not added", noAnswer: "The page around this one did not answer within 20 seconds. Try again.",
+    pickFirst: "Pick the book first.", asked: "Looking it up: the passages show beside the adventure.",
+  },
+  it: {
+    legend: "Fonte", help: "Il libro da cui viene questa scheda, e dove (solo per il GM: i giocatori non la vedono mai).",
+    book: "Libro", none: "Nessuna", ours: "Le fonti di questa avventura", theirs: "I tuoi altri libri (lo aggiunge alle fonti dell'avventura)",
+    page: "Pagina", section: "Sezione", sectionPh: "Parte 1 > La sala delle lanterne", lookup: "Cerca nel libro",
+    lookupHelp: "Mostra i passi dell'indice del tuo libro intorno alla pagina o alla sezione.",
+    adding: (t) => `Aggiungo “${t}” alle fonti di questa avventura…`, added: (t) => `“${t}” è ora una delle fonti di questa avventura.`,
+    notAdded: "Non aggiunto", noAnswer: "La pagina intorno a questa non ha risposto entro 20 secondi. Riprova.",
+    pickFirst: "Scegli prima il libro.", asked: "Cerco: i passi compaiono accanto all'avventura.",
+  },
+};
 const SUGGEST = { secret: ["clues", "Suggest clues"], scene: ["next-scene", "Suggest the next scene"], faction: ["npc", "Suggest an NPC"] };
 
 export function initEditor(app) {
@@ -37,7 +66,9 @@ export function initEditor(app) {
     host: app.host, doc: S.doc, confirmed: S.doc, pending: [], undo: [], redo: [], retired: new Set(),
     proposal: null, notice: null, status: null, lang: S.lang, session: Math.random().toString(36).slice(2, 8), n: 0, req: 0,
     drag: null, suppressClick: false, asked: null,
+    books: [], uiLang: "en", sourceReq: null, sourceNotice: null,
   };
+  const T = () => SRC_T[ed.uiLang] || SRC_T.en;
   document.body.classList.add("editing");
 
   // the checks, as this page runs them (a host's own answer replaces them)
@@ -437,6 +468,7 @@ export function initEditor(app) {
       out.push(field("truth", "Is it true? (GM only)", `<select data-field="truth">${[["true", "True"], ["half", "Half true"], ["false", "A false rumour"]].map(([v, l]) => `<option value="${v}" ${v === t ? "selected" : ""}>${l}</option>`).join("")}</select>`));
     }
     if (k === "scene" || k === "act") out.push(`<label class="ed-check"><input type="checkbox" data-field="start" ${(n.data || {}).start === true ? "checked" : ""}> Play starts here</label>`);
+    out.push(sourceHTML(n));
     // add from here
     const here = {
       secret: [newBtn("clue", "clue for this secret", { secret: id }), newBtn("check", "rules check", { secret: id }, "soft")],
@@ -463,6 +495,115 @@ export function initEditor(app) {
       if (el) { el.focus({ preventScroll: true }); if (caret && el.setSelectionRange) try { el.setSelectionRange(...caret); } catch { /* select */ } }
     }
     renderNotice();
+  }
+
+  // ------------------------------------------------------------ the node's source --
+  const sources = () => ed.doc.adventure.sources || [];
+  const sourceOf = (sid) => sources().find((x) => x.id === sid);
+  const otherBooks = () => {
+    const have = new Set(sources().map((x) => x.productId).filter(Boolean));
+    return ed.books.filter((b) => b && b.productId && !have.has(b.productId));
+  };
+
+  /** Book (a source of the adventure, or one of the host's books), page and section: provenance. */
+  function sourceHTML(n) {
+    const t = T(), pv = n.provenance || {};
+    const req = ed.sourceReq && ed.sourceReq.nodeId === n.id ? ed.sourceReq : null;
+    const cur = req ? `book:${req.productId}` : pv.source ? `src:${pv.source}` : "";
+    const opt = (v, label) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(label)}</option>`;
+    const ours = sources(), theirs = otherBooks();
+    let opts = opt("", t.none);
+    if (pv.source && !sourceOf(pv.source)) opts += opt(`src:${pv.source}`, pv.source);
+    if (ours.length) opts += `<optgroup label="${esc(t.ours)}">${ours.map((x) => opt(`src:${x.id}`, x.title || x.id)).join("")}</optgroup>`;
+    if (theirs.length) opts += `<optgroup label="${esc(t.theirs)}">${theirs.map((b) => opt(`book:${b.productId}`, b.title || b.productId)).join("")}</optgroup>`;
+    const off = !pv.source || req ? "disabled" : "";
+    const src = pv.source ? sourceOf(pv.source) : null;
+    const lookup = ed.host && src && !req && (src.productId || src.packId);
+    const note = ed.sourceNotice && ed.sourceNotice.nodeId === n.id ? ed.sourceNotice : null;
+    return `<fieldset class="ed-source" data-for="source" lang="${esc(ed.uiLang)}"><legend class="ed-label">${esc(t.legend)}</legend>` +
+      `<p class="hint small">${esc(t.help)}</p>` +
+      `<label class="ed-field"><span class="ed-label">${esc(t.book)}</span><select data-field="source" id="ed-source" ${req ? "disabled" : ""}>${opts}</select></label>` +
+      `<div class="ed-pair ed-source-where">` +
+      `<label class="ed-field"><span class="ed-label">${esc(t.page)}</span><input type="text" data-field="pageLabel" id="ed-source-page" value="${esc(req ? req.pageLabel || "" : pv.pageLabel || "")}" inputmode="text" autocomplete="off" ${off}></label>` +
+      `<label class="ed-field"><span class="ed-label">${esc(t.section)}</span><input type="text" data-field="section" id="ed-source-section" value="${esc(req ? req.section || "" : pv.section || "")}" placeholder="${esc(t.sectionPh)}" autocomplete="off" ${off}></label>` +
+      `</div>` +
+      (req ? `<p class="small tone-wait" role="status" data-source-wait>${esc(t.adding(req.title))}</p>` : "") +
+      (note ? `<div class="refusal" role="alert" data-source-refused><b>${esc(note.title)}</b><p>${esc(note.text)}</p><button type="button" class="btn small" data-source-ok="1">OK</button></div>` : "") +
+      (lookup ? `<div class="ed-row"><button type="button" class="btn small" id="ed-source-lookup" data-source-lookup="${esc(n.id)}">${esc(t.lookup)}</button></div><p class="hint small">${esc(t.lookupHelp)}</p>` : "") +
+      `</fieldset>`;
+  }
+
+  function onSourceChange(id, f, v) {
+    const n = node(id), pv = n.provenance || {}, t = T();
+    ed.sourceNotice = null;
+    if (f === "source") {
+      if (!v) {
+        if (!pv.source && !pv.pageLabel && !pv.section) return;
+        commit(O.updateOps(ed.doc, id, { provenance: { source: null, pageLabel: null, section: null } }, `no source for “${nm(id)}”`), { select: false });
+      } else if (v.startsWith("src:")) {
+        const sid = v.slice(4);
+        if (sid === pv.source) return;
+        commit(O.updateOps(ed.doc, id, { provenance: { source: sid } }, `the source of “${nm(id)}”: ${sourceOf(sid)?.title || sid}`), { select: false });
+      } else if (v.startsWith("book:")) {
+        const productId = v.slice(5), book = ed.books.find((b) => b.productId === productId);
+        if (!ed.host || !book) return;
+        const tab = $("tab-node");
+        const pageLabel = tab.querySelector('[data-field="pageLabel"]')?.value.trim() || undefined;
+        const section = tab.querySelector('[data-field="section"]')?.value.trim() || undefined;
+        const requestId = `${ed.session}-s${++ed.req}`;
+        ed.sourceReq = { requestId, productId, nodeId: id, title: book.title || productId, pageLabel, section,
+          timer: setTimeout(() => sourceRefused({ requestId, reason: T().noAnswer }), TIMEOUT) };
+        app.post({ advgraph: "source-add", requestId, productId, nodeId: id, ...(pageLabel ? { pageLabel } : {}), ...(section ? { section } : {}) });
+        ed.status = { text: t.adding(ed.sourceReq.title), tone: "wait" };
+        renderBar();
+      }
+      renderPanel(id);
+      return;
+    }
+    // page or section
+    const val = v.trim();
+    if (!pv.source) return;
+    if (val === (pv[f] || "")) return;
+    commit(O.updateOps(ed.doc, id, { provenance: { [f]: val || null } }, `the ${f === "pageLabel" ? "page" : "section"} of “${nm(id)}” in its source`), { select: false });
+  }
+
+  function sourceAdded(m) {
+    const r = ed.sourceReq;
+    if (!r || r.requestId !== m.requestId) return;
+    clearTimeout(r.timer);
+    ed.sourceReq = null;
+    ed.status = { text: T().added(r.title), tone: "ok" };
+    renderBar();
+    if ($("tab-node").dataset.node === r.nodeId) renderPanel(r.nodeId);
+  }
+
+  function sourceRefused(m) {
+    const r = ed.sourceReq;
+    if (!r || r.requestId !== m.requestId) return;
+    clearTimeout(r.timer);
+    ed.sourceReq = null;
+    ed.sourceNotice = { nodeId: r.nodeId, title: `${T().notAdded}: ${r.title}`, text: String(m.reason || T().noAnswer) };
+    ed.status = { text: `${T().notAdded}: ${r.title}.`, tone: "bad" };
+    renderBar();
+    if ($("tab-node").dataset.node === r.nodeId) renderPanel(r.nodeId);
+  }
+
+  function sourceLookup(id) {
+    const n = node(id), pv = (n && n.provenance) || {}, src = sourceOf(pv.source);
+    if (!src) return;
+    const query = pv.section || nm(id);
+    app.post({ advgraph: "source-lookup", requestId: `${ed.session}-l${++ed.req}`, nodeId: id, sourceId: src.id,
+      productId: src.productId || null, packId: src.packId || null, pageLabel: pv.pageLabel || null, section: pv.section || null, query });
+    ed.status = { text: T().asked, tone: "wait" };
+    renderBar();
+  }
+
+  function setBooks(m) {
+    ed.books = (Array.isArray(m.books) ? m.books : []).filter((b) => b && typeof b.productId === "string")
+      .map((b) => ({ productId: b.productId, title: String(b.title || b.productId) }));
+    if (m.lang && SRC_T[m.lang]) ed.uiLang = m.lang;
+    const id = $("tab-node").dataset.node;
+    if (id && node(id) && S.audience === "gm") renderPanel(id);
   }
 
   const field = (f, label, control, after = "") => `<label class="ed-field" data-for="${f}"><span class="ed-label">${esc(label)}</span>${control}${after}</label>`;
@@ -500,6 +641,7 @@ export function initEditor(app) {
     const n = node(id);
     if (!f || !n) return;
     const L = ed.lang, v = e.target.value;
+    if (f === "source" || f === "pageLabel" || f === "section") { onSourceChange(id, f, v); return; }
     if (f === "name") {
       const t = v.trim();
       if (!t) { e.target.value = n.name[L] || ""; refuse(`rename ${nm(id)}`, "A name cannot be empty.", [], true); return; }
@@ -1072,6 +1214,9 @@ export function initEditor(app) {
     if (r) { confirmRemove(r.dataset.remove); return; }
     const s = t.closest("[data-suggest]");
     if (s) { suggest(s.dataset.suggest, tab.dataset.node); renderPanel(tab.dataset.node); return; }
+    const sl = t.closest("[data-source-lookup]");
+    if (sl) { sourceLookup(sl.dataset.sourceLookup); return; }
+    if (t.closest("[data-source-ok]")) { ed.sourceNotice = null; renderPanel(tab.dataset.node); return; }
     const n = t.closest("[data-new]");
     if (n) { e.stopPropagation(); onNew(n); }
   }, true);
@@ -1119,10 +1264,14 @@ export function initEditor(app) {
       if (m.advgraph === "applied") applied(m);
       else if (m.advgraph === "refused") refused(m);
       else if (m.advgraph === "proposal") proposal(m);
+      else if (m.advgraph === "books") setBooks(m);
+      else if (m.advgraph === "source-added") sourceAdded(m);
+      else if (m.advgraph === "source-refused") sourceRefused(m);
     },
     // for tests and for a host that drives the editor
     get doc() { return ed.doc; }, get pending() { return ed.pending.length; }, get undoDepth() { return ed.undo.length; },
     commit, undo, redo, download, knownAfter: (scenes) => knownAfter(ed.doc, scenes), startTry, suggest,
+    get books() { return ed.books; },
     /** the GM's own edits, oldest first, as they were sent (tests replay them through the library) */
     history: () => ed.undo.map((e) => ({ label: e.label, ops: e.ops })),
   };

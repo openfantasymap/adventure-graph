@@ -343,4 +343,114 @@ export async function run({ browser, open, expect, lens, noHScroll, leaks, BASE,
     if (errors.length) console.log(errors);
     await page.close();
   }
+
+  // ------------------------------------------------ a node's source, through a host, at 390 px
+  for (const theme of ["light", "dark"]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, colorScheme: theme });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.route("**/source-host.html", (r) => r.fulfill({ contentType: "text/html", body: `<!doctype html><meta name="viewport" content="width=device-width"><title>host</title>
+      <style>body{margin:0} iframe{width:390px;height:844px;border:0}</style>
+      <iframe id="f" src="./?edit&embed&lock&lens=mystery&theme=${theme}"></iframe>
+      <script type="module">
+        import { applyOps } from "./ops.js";
+        import { evaluate } from "./checks.js";
+        const f = document.getElementById("f");
+        let doc = await (await fetch("data/crooked-milestone.json")).json();
+        doc.adventure = { ...doc.adventure, tier: "private", owner: "local" };
+        window.got = []; window.refuseAdd = true;
+        const send = (m) => setTimeout(() => f.contentWindow.postMessage(m, location.origin), 150);
+        addEventListener("message", (e) => {
+          if (e.origin !== location.origin || e.source !== f.contentWindow) return;
+          const m = e.data; window.got.push(m);
+          if (m.advgraph === "ready" && !window.loaded) {
+            window.loaded = true;
+            f.contentWindow.postMessage({ advgraph: "load", doc }, location.origin);
+            f.contentWindow.postMessage({ advgraph: "books", lang: window.lang || "en", books: [{ productId: "drivethrurpg:100201", title: "Tome of Lost Lanterns (invented)" }] }, location.origin);
+          } else if (m.advgraph === "edit") {
+            const r = applyOps(doc, m.ops); doc = { ...r.doc, issues: evaluate(r.doc) };
+            send({ advgraph: "applied", clientId: m.clientId, doc, issues: doc.issues });
+          } else if (m.advgraph === "source-add") {
+            if (window.refuseAdd) { window.refuseAdd = false; return send({ advgraph: "source-refused", requestId: m.requestId, reason: "Invented refusal: this adventure is public." }); }
+            const src = { id: "book-tome", platform: "drivethrurpg", productId: m.productId, packId: "tome-of-lost-lanterns", title: "Tome of Lost Lanterns (invented)",
+              licence: "commercial", dataset: "github:someone/tome-index", datasetVisibility: "private" };
+            doc = { ...doc, adventure: { ...doc.adventure, tier: "entitled", sources: [...doc.adventure.sources, src] } };
+            const prov = { source: "book-tome", ...(m.pageLabel ? { pageLabel: m.pageLabel } : {}), ...(m.section ? { section: m.section } : {}) };
+            const r = applyOps(doc, [{ op: "update_node", id: m.nodeId, set: { provenance: prov } }]); doc = { ...r.doc, issues: evaluate(r.doc) };
+            send({ advgraph: "applied", clientId: null, doc, issues: doc.issues });
+            setTimeout(() => f.contentWindow.postMessage({ advgraph: "source-added", requestId: m.requestId, sourceId: "book-tome" }, location.origin), 400);
+          }
+        });
+      </script>` }));
+    await page.goto(BASE + "source-host.html", { waitUntil: "load" });
+    await page.waitForFunction(() => window.got && window.got.filter((m) => m.advgraph === "ready").length >= 2, null, { timeout: 60000 });
+    const frame = page.frames().find((x) => x !== page.mainFrame());
+    const tag = `source ${theme}`;
+    await frame.evaluate(() => window.__advgraph.select("p_clerk"));
+    await frame.waitForSelector("#tab-node #ed-source", { timeout: 5000 });
+    const opts = await frame.evaluate(() => [...document.querySelectorAll("#ed-source option")].map((o) => [o.value, o.parentElement.tagName === "OPTGROUP" ? o.parentElement.label : ""]));
+    expect(`${tag}: the Source field offers none, the adventure's sources and the host's other books`,
+      opts[0][0] === "" && opts.some(([v, g]) => v === "src:crooked-milestone" && g === "This adventure's sources") && opts.some(([v, g]) => v === "book:drivethrurpg:100201" && g.startsWith("Your other books")));
+    expect(`${tag}: the node's own source is selected`, (await frame.inputValue("#ed-source")) === "src:crooked-milestone");
+    // a page on an existing source
+    await frame.fill("#ed-source-page", "13");
+    await frame.press("#ed-source-page", "Enter");
+    await frame.waitForTimeout(400);
+    const pageEdit = await page.evaluate(() => window.got.filter((m) => m.advgraph === "edit").pop());
+    expect(`${tag}: a page is an update_node of provenance.pageLabel`, pageEdit && JSON.stringify(pageEdit.ops) === JSON.stringify([{ op: "update_node", id: "p_clerk", set: { provenance: { pageLabel: "13" } } }]));
+    // a host book that is not a source yet: source-add; first refused, then added
+    await frame.fill("#ed-source-section", "The Lamp Room");
+    await frame.selectOption("#ed-source", "book:drivethrurpg:100201");
+    await frame.waitForSelector("#tab-node [data-source-refused]", { timeout: 5000 });
+    const add1 = await page.evaluate(() => window.got.filter((m) => m.advgraph === "source-add").pop());
+    expect(`${tag}: picking a new book posts source-add`, add1 && add1.productId === "drivethrurpg:100201" && add1.nodeId === "p_clerk" && add1.pageLabel === "13" && add1.requestId);
+    expect(`${tag}: a refusal is shown and the select goes back`, (await frame.textContent("[data-source-refused]")).includes("Invented refusal") && (await frame.inputValue("#ed-source")) === "src:crooked-milestone");
+    await frame.click("[data-source-ok]");
+    await frame.selectOption("#ed-source", "book:drivethrurpg:100201");
+    await frame.waitForFunction(() => document.querySelector("#ed-source")?.value === "src:book-tome" && !document.querySelector("[data-source-wait]"), null, { timeout: 5000 });
+    expect(`${tag}: added: the node's source is the new book`, (await frame.inputValue("#ed-source")) === "src:book-tome");
+    // the lookup
+    expect(`${tag}: a book with a pack offers the lookup`, (await frame.locator("#ed-source-lookup").count()) === 1);
+    await frame.locator("#tab-node .ed-source").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: `${SHOTS}/ag-source-${theme}.png` });
+    await frame.click("#ed-source-lookup");
+    const look = await page.evaluate(() => window.got.filter((m) => m.advgraph === "source-lookup").pop());
+    expect(`${tag}: lookup posts the source, its product and pack, and the place`, look && look.sourceId === "book-tome" && look.productId === "drivethrurpg:100201" &&
+      look.packId === "tome-of-lost-lanterns" && look.nodeId === "p_clerk" && look.query === (look.section || "") && look.requestId);
+    expect(`${tag}: no horizontal scroll at 390 px`, await frame.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+    // none: all three go
+    await frame.selectOption("#ed-source", "");
+    await frame.waitForTimeout(400);
+    const none = await page.evaluate(() => window.got.filter((m) => m.advgraph === "edit").pop());
+    expect(`${tag}: none removes source, page and section`, JSON.stringify(none.ops[0].set) === JSON.stringify({ provenance: { source: null, pageLabel: null, section: null } }));
+    // the players never see it
+    await frame.evaluate(() => window.__advgraph.setAudience("players"));
+    await frame.waitForTimeout(200);
+    expect(`${tag}: no Source field in the players' view`, (await frame.locator(".ed-source").count()) === 0);
+    expect(`${tag}: no page error`, errors.length === 0);
+    if (errors.length) console.log(errors);
+    await page.close();
+  }
+  // Italian labels for the field
+  {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 860 } });
+    await page.route("**/source-host-it.html", (r) => r.fulfill({ contentType: "text/html", body: `<!doctype html><title>host</title>
+      <iframe id="f" src="./?edit&embed&lock&lens=mystery" style="width:1180px;height:840px;border:0"></iframe>
+      <script type="module">
+        const f = document.getElementById("f"); window.got = [];
+        const doc = await (await fetch("data/crooked-milestone.json")).json();
+        addEventListener("message", (e) => { if (e.source !== f.contentWindow) return; window.got.push(e.data);
+          if (e.data.advgraph === "ready" && !window.loaded) { window.loaded = true; f.contentWindow.postMessage({ advgraph: "load", doc }, location.origin);
+            f.contentWindow.postMessage({ advgraph: "books", lang: "it", books: [] }, location.origin); } });
+      </script>` }));
+    await page.goto(BASE + "source-host-it.html", { waitUntil: "load" });
+    await page.waitForFunction(() => window.got && window.got.filter((m) => m.advgraph === "ready").length >= 2, null, { timeout: 60000 });
+    const frame = page.frames().find((x) => x !== page.mainFrame());
+    await frame.evaluate(() => window.__advgraph.select("p_clerk"));
+    await frame.waitForSelector("#tab-node .ed-source", { timeout: 5000 });
+    const txt = await frame.textContent("#tab-node .ed-source");
+    expect("source it: the field's labels follow the host's language", txt.includes("Fonte") && txt.includes("Pagina") && txt.includes("Sezione"));
+    await page.close();
+  }
 }

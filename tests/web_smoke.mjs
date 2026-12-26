@@ -112,6 +112,40 @@ for (const ops of batch) {
   const back = O.applyOps(after, O.inverseOps(doc, ops)).doc;
   expect(`undo of ${ops.map((o) => o.op).join(", ")} gives the document back`, canon(back) === canon(doc));
 }
+// a node's source, page and section (the Source field): set, changed, removed; each undone exactly
+{
+  const src = { id: "invented-book", platform: "own", title: "An invented book", licence: "open" };
+  const withSrc = { ...doc, adventure: { ...doc.adventure, sources: [...(doc.adventure.sources || []), src] } };
+  const target = withSrc.nodes.find((n) => !(n.provenance || {}).source) || withSrc.nodes[0];
+  const steps = [
+    ["set", { provenance: { source: src.id, pageLabel: "13", section: "Part 1 > The Lamp Room" } }],
+    ["page only", { provenance: { pageLabel: "14" } }],
+    ["none", { provenance: { source: null, pageLabel: null, section: null } }],
+  ];
+  let cur = withSrc;
+  for (const [label, set] of steps) {
+    const ops = O.updateOps(cur, target.id, set).ops;
+    const after = O.applyOps(cur, ops).doc;
+    const back = O.applyOps(after, O.inverseOps(cur, ops)).doc;
+    expect(`source field (${label}): its inverse puts the node back`, canon(back) === canon(cur));
+    cur = after;
+  }
+  const set = O.applyOps(withSrc, O.updateOps(withSrc, target.id, steps[0][1]).ops).doc;
+  const p = set.nodes.find((n) => n.id === target.id).provenance;
+  expect("source field: provenance {source, pageLabel, section}", p.source === src.id && p.pageLabel === "13" && p.section === "Part 1 > The Lamp Room");
+  expect("source field: none clears all three", !["source", "pageLabel", "section"].some((k) => (cur.nodes.find((n) => n.id === target.id).provenance || {})[k]));
+  let msg = "";
+  try { O.applyOps(withSrc, O.updateOps(withSrc, target.id, { provenance: { source: "no-such-source" } }).ops); } catch (e) { msg = e.reason || String(e); }
+  expect("source field: a source the adventure does not have is refused", msg.includes("no-such-source") || msg.includes("sources"));
+}
+// a commercial source with no dataset has nothing public; one naming a dataset not known private does
+{
+  const base = { id: "b", platform: "drivethrurpg", productId: "drivethrurpg:1", title: "Invented", licence: "commercial" };
+  const k = (s) => evaluate({ ...doc, adventure: { ...doc.adventure, tier: "entitled", owner: "u", sources: [s] } }).some((i) => i.kind === "commercial_dataset_public");
+  expect("commercial_dataset_public: not for a book with no dataset", !k(base));
+  expect("commercial_dataset_public: for a dataset not known private", k({ ...base, dataset: "github:someone/index" }) && k({ ...base, packId: "p" }));
+  expect("commercial_dataset_public: not for a private dataset", !k({ ...base, packId: "p", dataset: "github:someone/index", datasetVisibility: "private" }));
+}
 // GM-only text copied into players' text is an error the editor refuses
 const leak = O.applyOps(doc, O.updateOps(doc, clue1.id, { text: { en: `Players read: ${clue1.gm.behind.en}` } }).ops).doc;
 expect("copying GM-only text into players' text is a gm_leak error", evaluate(leak).some((i) => i.kind === "gm_leak" && i.severity === "error" && i.nodes[0] === clue1.id));

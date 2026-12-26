@@ -68,3 +68,26 @@ def test_a_null_removes_one_language_so_an_edit_can_be_undone(tmp_path):
     a.propose([{"op": "update_node", "id": "host", "set": {"name": {"it": None}, "text": {"it": None}}}])
     n = a.describe("host")["node"]
     assert n["name"] == {"en": "The host"} and "text" not in n
+
+
+def test_a_node_source_must_be_one_of_the_adventures_sources(tmp_path):
+    d = clean()
+    d["adventure"]["sources"] = [{"id": "notes", "platform": "own", "title": "Invented notes", "licence": "open"}]
+    a = api.load_document(d, path=tmp_path / "s.rl")
+    nid = d["nodes"][0]["id"]
+    try:
+        a.propose([{"op": "update_node", "id": nid, "set": {"provenance": {"source": "nope"}}}], accept_warnings=True)
+    except api.Rejected as e:
+        assert "not one of the adventure's sources" in e.reason
+    else:
+        raise AssertionError("accepted a source the adventure does not have")
+    r = a.propose([{"op": "update_node", "id": nid, "set": {"provenance": {"source": "notes", "pageLabel": "13",
+                                                                             "section": "Part 1 > A room"}}}],
+                  accept_warnings=True)
+    assert r["accepted"]
+    got = next(n for n in a.document()["nodes"] if n["id"] == nid)["provenance"]
+    assert got == {"source": "notes", "pageLabel": "13", "section": "Part 1 > A room"}
+    # none: all three go
+    a.propose([{"op": "update_node", "id": nid, "set": {"provenance": {"source": None, "pageLabel": None,
+                                                                         "section": None}}}], accept_warnings=True)
+    assert not (next(n for n in a.document()["nodes"] if n["id"] == nid).get("provenance") or {}).get("source")

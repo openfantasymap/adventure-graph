@@ -420,6 +420,13 @@ svg.story .node.ghost .card { stroke: var(--info); stroke-width: 2.5; stroke-das
 .ed-pcs { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
 .ed-pcs label { display: block; }
 .ed-pair { display: grid; grid-template-columns: 1fr 140px; gap: 8px; }
+.ed-source { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px 8px; margin: 12px 0; min-width: 0; }
+.ed-source > legend { padding: 0 4px; }
+.ed-source .hint { margin: 2px 0 4px; }
+.ed-source .ed-source-where { grid-template-columns: 110px 1fr; }
+.ed-source .ed-field { margin: 6px 0; }
+.ed-source .tone-wait { color: var(--info); }
+.ed-source .refusal { margin: 6px 0; }
 .ed-here { margin: 12px 0 4px; }
 .ed-here .ed-row { margin: 4px 0; }
 .unlink { border: 0; background: none; color: var(--muted); padding: 0 6px; margin-left: 4px; min-width: 26px; min-height: 26px; border-radius: 6px; }
