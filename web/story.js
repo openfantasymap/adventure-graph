@@ -6,7 +6,7 @@
 // the same picture on every load. A graph whose acts and scenes carry layout x/y (gm-central)
 // is drawn at those positions instead.
 import { orderedActs } from "./graph.js";
-import { esc, wrap, spanText, kindClass, kindLabel, issueBadge } from "./ui.js";
+import { esc, wrap, spanText, kindClass, kindLabel, issueBadge, newBtn, handle } from "./ui.js";
 
 export const STORY_EDGES = [
   ["next", "Next scene"],
@@ -235,9 +235,13 @@ const order = (t) => STORY_EDGES.findIndex(([k]) => k === t);
 
 export const CARD = { w: 184, h: 70 };
 const SLOT_GAP = 12, LABEL_W = 124, HEADER_H = 58, MARGIN = 22, TRACK = 7, GUTTER_MIN = 44, GAP_MIN = 26;
+const PLUS_H = 24;   // edit mode: the "+ scene" row at the foot of each thread
 
-/** Coordinates for every scene and act header, and a polyline for every edge. */
-export function layoutStory(G, model, { positions = null } = {}) {
+/**
+ * Coordinates for every scene and act header, and a polyline for every edge. `edit`: leave a row
+ * at the foot of each thread for its "+ scene" buttons (one per act column).
+ */
+export function layoutStory(G, model, { positions = null, edit = false } = {}) {
   if (positions) return layoutPositioned(G, model, positions);
   const { columns, lanes, place, actCol } = model;
   const L = lanes.length, C = columns.length;
@@ -263,7 +267,8 @@ export function layoutStory(G, model, { positions = null } = {}) {
     r.gapTrack = assign(gapTracks, r.gap, lo, hi);
   }
   const gapH = (g) => Math.max(GAP_MIN, ((gapTracks.get(g) || []).length) * TRACK + 18);
-  const laneH = (l) => lanes[l].slots * CARD.h + (lanes[l].slots - 1) * SLOT_GAP;
+  const plusH = edit ? PLUS_H + SLOT_GAP : 0;
+  const laneH = (l) => lanes[l].slots * CARD.h + (lanes[l].slots - 1) * SLOT_GAP + plusH;
   const gapTop = [], laneTop = [];
   let y = MARGIN + HEADER_H;
   for (let l = 0; l <= L; l++) {
@@ -344,7 +349,8 @@ export function layoutStory(G, model, { positions = null } = {}) {
   const headers = columns.map((c, i) => ({ ...c, x: colX[i], y: MARGIN, w: CARD.w, h: HEADER_H - 12 }));
   const bands = lanes.map((l, i) => ({ label: l.label, key: l.key, y: laneTop[i] - 8, h: laneH(i) + 16, count: l.members.length }));
   const gaps = gapTop.map((t, g) => t + gapH(g) / 2);   // the free rows between the bands, where labels fit
-  return { mode: "lanes", width, height, nodes, headers, bands, paths, gaps, labelW: LABEL_W, margin: MARGIN };
+  const plus = edit ? lanes.flatMap((l, i) => columns.map((c, j) => ({ lane: i, col: j, x: colX[j], y: laneTop[i] + laneH(i) - PLUS_H, w: CARD.w, h: PLUS_H }))) : [];
+  return { mode: "lanes", width, height, nodes, headers, bands, paths, gaps, plus, colX, gutter: GUTTER_MIN, labelW: LABEL_W, margin: MARGIN };
 }
 
 /** Interval colouring: the lowest track in `bucket` free over [lo, hi]. */
@@ -417,7 +423,8 @@ function layoutPositioned(G, model, positions) {
   });
   const all = Object.values(nodes);
   const width = Math.max(...all.map((n) => n.x + n.w)) + MARGIN + 40, height = Math.max(...all.map((n) => n.y + n.h)) + MARGIN + 20;
-  return { mode: "positions", width, height, nodes, headers: [], bands: [], paths, labelW: 0, margin: MARGIN };
+  // how a point of the drawing maps back to the author's coordinates (dragging a card in edit mode)
+  return { mode: "positions", width, height, nodes, headers: [], bands: [], paths, plus: [], labelW: 0, margin: MARGIN, origin: { x0, y0, s } };
 }
 
 // ------------------------------------------------------------------ SVG --
@@ -466,9 +473,15 @@ export function storySVG(G, model, lay, ui) {
   out.push(`<defs>${["next", "gated", "opens", "hot"].map((k) => `<marker id="m-${k}" class="mk mk-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>`).join("")}</defs>`);
   // rows
   lay.bands.forEach((b, i) => {
+    const plus = (lay.plus || []).filter((p) => p.lane === i).map((p) => {
+      const c = model.columns[p.col];
+      const where = `${c.id ? `${c.n != null ? `act ${c.n}` : c.label}` : c.label.toLowerCase()}, row ${b.label}`;
+      return `<g class="plus" data-new="scene" data-lane="${i}" data-col="${p.col}" tabindex="0" role="button" aria-label="${esc(`Add a scene: ${where}`)}" transform="translate(${p.x},${p.y})">` +
+        `<rect width="${p.w}" height="${p.h}" rx="7"/><text x="${p.w / 2}" y="${p.h / 2 + 4.5}">+ scene</text></g>`;
+    }).join("");
     out.push(`<g class="lane${i % 2 ? " odd" : ""}"><rect class="lane-bg" x="${lay.margin}" y="${b.y}" width="${lay.width - 2 * lay.margin}" height="${b.h}" rx="10"/>` +
       wrap(b.label, 14, 2).map((l, j) => `<text class="lane-name" x="${lay.margin + 12}" y="${b.y + 24 + j * 17}">${esc(l)}</text>`).join("") +
-      `<text class="lane-count" x="${lay.margin + 12}" y="${b.y + 24 + Math.min(2, wrap(b.label, 14, 2).length) * 17}">${b.count} scene${b.count > 1 ? "s" : ""}</text></g>`);
+      `<text class="lane-count" x="${lay.margin + 12}" y="${b.y + 24 + Math.min(2, wrap(b.label, 14, 2).length) * 17}">${b.count} scene${b.count > 1 ? "s" : ""}</text>${plus}</g>`);
   });
   // column heads
   for (const h of lay.headers) {
@@ -478,7 +491,7 @@ export function storySVG(G, model, lay, ui) {
       `<rect class="hdr-bg" width="${h.w}" height="${h.h}" rx="8"/>` +
       `<text class="hdr-n" x="12" y="17">${isAct && h.n != null ? `ACT ${esc(h.n)}` : ""}</text>` +
       `<text class="hdr-name" x="12" y="37">${esc(wrap(h.label, 22, 1)[0])}</text>` +
-      (isAct ? issueSvg(ui.issues.get(h.id), h.w) + foldSvg(ui.fold.get(h.id), h.w) : "") + `</g>`);
+      (isAct ? issueSvg(ui.issues.get(h.id), h.w) + foldSvg(ui.fold.get(h.id), h.w) : "") + (isAct && ui.edit ? handleSvg(h.id, h.w, h.h) : "") + `</g>`);
   }
   // edges
   const hotEdges = [];
@@ -507,7 +520,7 @@ export function storySVG(G, model, lay, ui) {
       (nd ? `<g class="lock" transform="translate(16,${n.h - 21})">${LOCK}</g>` : "") +
       (meta.length ? `<text class="meta" x="${nd ? 31 : 16}" y="${n.h - 10}">${esc(meta.join(" · "))}</text>` : "") +
       (G.gmOnly(id) && !ui.allGm ? `<g class="gm-pill" transform="translate(${n.w - 64},${n.h - 22})"><rect width="56" height="16" rx="8"/><text x="28" y="12">GM ONLY</text></g>` : "") +
-      issueSvg(ui.issues.get(id), n.w) + foldSvg(ui.fold.get(id), n.w) + `</g>`);
+      issueSvg(ui.issues.get(id), n.w) + foldSvg(ui.fold.get(id), n.w) + (ui.edit ? handleSvg(id, n.w, n.h) : "") + `</g>`);
   }
   // labels of the focused edges, on top, kept off each other and off the cards in focus
   const cards = Object.values(lay.nodes);
@@ -548,6 +561,11 @@ function nodeClass(G, id, ui, kind) {
   return c.join(" ");
 }
 
+/** Edit mode: the round handle on a card's right edge that a link is dragged from. */
+function handleSvg(id, w, h) {
+  return `<g class="handle" data-handle="${esc(id)}" transform="translate(${w},${h / 2})"><title>Drag to another card to link them, or click to choose</title><circle class="handle-hit" r="13"/><circle r="7"/><circle class="handle-dot" r="2.5"/></g>`;
+}
+
 function issueSvg(list, w) {
   if (!list || !list.length) return "";
   const sev = list.some((i) => i.severity === "error") ? "error" : list.some((i) => i.severity === "warning") ? "warning" : "info";
@@ -575,10 +593,11 @@ export function storyOutline(G, model, ui) {
     out.push(`<section class="o-col${c.id ? "" : " no-act"}"${c.id ? ` data-card="1"` : ""}>`);
     out.push(`<h3>${c.id ? `<button type="button" class="o-act ${ui.sel === c.id ? "sel" : ""}" data-sel="${esc(c.id)}" data-id="${esc(c.id)}">${c.n != null ? `<span class="o-n">Act ${esc(c.n)}</span>` : ""}${esc(c.label)}</button>${issueBadge(ui.issues.get(c.id))}` : esc(c.label)}</h3>`);
     if (!items.length) out.push(`<p class="hint">No scene starts here.</p>`);
+    const plus = (lane) => (ui.edit ? `<li class="o-plus">${newBtn("scene", "scene in this row", { col: i, lane }, "soft")}</li>` : "");
     let lane = null;
     for (const it of items) {
       if (it.lane !== lane) {
-        if (lane !== null) out.push(`</ul>`);
+        if (lane !== null) out.push(`${plus(lane)}</ul>`);
         lane = it.lane;
         out.push(`<h4 class="o-lane">${esc(model.lanes[lane].label)}</h4><ul class="o-list">`);
       }
@@ -587,7 +606,7 @@ export function storyOutline(G, model, ui) {
       const cls = ["o-scene", "node-row"];
       if (ui.sel === it.id) cls.push("sel"); else if (ui.sel && ui.near.has(it.id)) cls.push("near");
       out.push(`<li class="${cls.join(" ")}" data-id="${esc(it.id)}"><button type="button" class="o-name k-scene${G.gmOnly(it.id) ? " gm" : ""}" data-sel="${esc(it.id)}">${esc(G.name(it.id))}</button>` +
-        (G.gmOnly(it.id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(it.id)) +
+        (G.gmOnly(it.id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(it.id)) + (ui.edit ? handle(G, it.id) : "") +
         (ui.fold.get(it.id) ? `<span class="fold-chip">✓ ${esc({ resolved: "played", seen: "seen" }[ui.fold.get(it.id)] || ui.fold.get(it.id))}</span>` : "") +
         (span.length > 1 ? `<span class="o-meta">can be in ${spanWord(model)} ${esc(spanText(span.map((k) => colNumber(model, k))))}</span>` : "") +
         (nd ? `<div class="o-needs">${lockGlyph()}Needs ${nd.map((g) => `${g.clues.length > 1 && g.join ? "one of: " : ""}${g.clues.map((c) => {
@@ -595,7 +614,8 @@ export function storyOutline(G, model, ui) {
           return `<button type="button" class="link" data-sel="${esc(c)}">${esc(G.name(c))}</button>${where.length ? ` <span class="o-where">(found in ${where.map((w) => `<button type="button" class="link" data-sel="${esc(w)}">${esc(G.name(w))}</button>`).join(", ")})</span>` : ""}`;
         }).join(" or ")}`).join("; ")}</div>` : "") + `</li>`);
     }
-    if (lane !== null) out.push(`</ul>`);
+    if (lane !== null) out.push(`${plus(lane)}</ul>`);
+    if (ui.edit) out.push(`<p class="o-tools">${newBtn("scene", c.id ? "scene in this act" : "scene", { col: i })}</p>`);
     out.push(`</section>`);
   });
   out.push(`</div>`);

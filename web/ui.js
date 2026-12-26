@@ -45,3 +45,15 @@ export function issueBadge(list) {
   const title = list.map((i) => `${i.kind}: ${i.detail}`).join("\n");
   return `<span class="issue-mark sev-${sev}" title="${esc(title)}" aria-label="${list.length} check result${list.length > 1 ? "s" : ""}">${sev === "info" ? "i" : "!"}${list.length > 1 ? list.length : ""}</span>`;
 }
+
+/** In edit mode: the handle a link is dragged from (a click opens "link to…" instead). */
+export function handle(G, id) {
+  return `<button type="button" class="handle" data-handle="${esc(id)}" title="Drag to another card to link them, or click to choose" aria-label="Link ${esc(G.name(id))} to…">` +
+    `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5"/><circle class="handle-dot" cx="7" cy="7" r="2"/></svg></button>`;
+}
+
+/** In edit mode: a "+ <what>" button; `data` becomes data-* attributes the editor reads. */
+export function newBtn(kind, label, data = {}, extra = "") {
+  const attrs = Object.entries(data).map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
+  return `<button type="button" class="new-btn${extra ? " " + extra : ""}" data-new="${esc(kind)}"${attrs}><span aria-hidden="true">+</span> ${esc(label)}</button>`;
+}

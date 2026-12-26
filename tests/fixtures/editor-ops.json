@@ -1,0 +1,520 @@
+[
+ {
+  "label": "add scene “The inn at dusk”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-inn-at-dusk",
+     "kind": "scene",
+     "name": {
+      "en": "The inn at dusk"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "data": {
+      "start": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "label": "add scene “The cellar”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-cellar",
+     "kind": "scene",
+     "name": {
+      "en": "The cellar"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-inn-at-dusk",
+     "type": "leads_to",
+     "to": "the-cellar",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add scene “The mill on the weir”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-mill-on-the-weir",
+     "kind": "scene",
+     "name": {
+      "en": "The mill on the weir"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   }
+  ]
+ },
+ {
+  "label": "The inn at dusk leads to The mill on the weir",
+  "ops": [
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-inn-at-dusk",
+     "type": "leads_to",
+     "to": "the-mill-on-the-weir",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add secret “The miller poisoned the well”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-miller-poisoned-the-well",
+     "kind": "secret",
+     "name": {
+      "en": "The miller poisoned the well"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add secret “The innkeeper hides a smuggler”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-innkeeper-hides-a-smuggler",
+     "kind": "secret",
+     "name": {
+      "en": "The innkeeper hides a smuggler"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add clue “Dead fish below the weir”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "dead-fish-below-the-weir",
+     "kind": "clue",
+     "name": {
+      "en": "Dead fish below the weir"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "gm": {
+      "truth": "true"
+     }
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "dead-fish-below-the-weir",
+     "type": "points_to",
+     "to": "the-miller-poisoned-the-well",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-mill-on-the-weir",
+     "type": "reveals",
+     "to": "dead-fish-below-the-weir",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add clue “The miller's wet sleeves”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-miller-s-wet-sleeves",
+     "kind": "clue",
+     "name": {
+      "en": "The miller's wet sleeves"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "gm": {
+      "truth": "half"
+     }
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-miller-s-wet-sleeves",
+     "type": "points_to",
+     "to": "the-miller-poisoned-the-well",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_node",
+    "node": {
+     "id": "old-hob-the-miller",
+     "kind": "npc",
+     "name": {
+      "en": "Old Hob the miller"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "old-hob-the-miller",
+     "type": "reveals",
+     "to": "the-miller-s-wet-sleeves",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add clue “A receipt for arsenic”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "a-receipt-for-arsenic",
+     "kind": "clue",
+     "name": {
+      "en": "A receipt for arsenic"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "gm": {
+      "truth": "true"
+     }
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "a-receipt-for-arsenic",
+     "type": "points_to",
+     "to": "the-miller-poisoned-the-well",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_node",
+    "node": {
+     "id": "the-apothecary-s-ledger",
+     "kind": "scene",
+     "name": {
+      "en": "The apothecary's ledger"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-apothecary-s-ledger",
+     "type": "reveals",
+     "to": "a-receipt-for-arsenic",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add clue “Muddy boots in the cellar”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "muddy-boots-in-the-cellar",
+     "kind": "clue",
+     "name": {
+      "en": "Muddy boots in the cellar"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "gm": {
+      "truth": "true"
+     }
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "muddy-boots-in-the-cellar",
+     "type": "points_to",
+     "to": "the-innkeeper-hides-a-smuggler",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-cellar",
+     "type": "reveals",
+     "to": "muddy-boots-in-the-cellar",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add clue “A stranger's coat on the peg”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "a-stranger-s-coat-on-the-peg",
+     "kind": "clue",
+     "name": {
+      "en": "A stranger's coat on the peg"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "gm": {
+      "truth": "true"
+     }
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "a-stranger-s-coat-on-the-peg",
+     "type": "points_to",
+     "to": "the-innkeeper-hides-a-smuggler",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_node",
+    "node": {
+     "id": "marta-the-innkeeper",
+     "kind": "npc",
+     "name": {
+      "en": "Marta the innkeeper"
+     },
+     "visibility": "players",
+     "disclosure": "revealed"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "marta-the-innkeeper",
+     "type": "reveals",
+     "to": "a-stranger-s-coat-on-the-peg",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "add clue “A false name in the guest book”",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "a-false-name-in-the-guest-book",
+     "kind": "clue",
+     "name": {
+      "en": "A false name in the guest book"
+     },
+     "visibility": "players",
+     "disclosure": "revealed",
+     "gm": {
+      "truth": "true"
+     }
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "the-inn-at-dusk",
+     "type": "reveals",
+     "to": "a-false-name-in-the-guest-book",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "A false name in the guest book points to The innkeeper hides a smuggler",
+  "ops": [
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "a-false-name-in-the-guest-book",
+     "type": "points_to",
+     "to": "the-innkeeper-hides-a-smuggler",
+     "visibility": "gm"
+    }
+   }
+  ]
+ },
+ {
+  "label": "Old Hob the miller appears in The mill on the weir",
+  "ops": [
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "old-hob-the-miller",
+     "type": "appears_in",
+     "to": "the-mill-on-the-weir",
+     "visibility": "players"
+    }
+   }
+  ]
+ },
+ {
+  "label": "rename to “The miller poisoned the town well”",
+  "ops": [
+   {
+    "op": "update_node",
+    "id": "the-miller-poisoned-the-well",
+    "set": {
+     "name": {
+      "en": "The miller poisoned the town well"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "label": "the text of “The miller poisoned the town well”",
+  "ops": [
+   {
+    "op": "update_node",
+    "id": "the-miller-poisoned-the-well",
+    "set": {
+     "text": {
+      "en": "Hob tipped arsenic into the well to ruin the brewer."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "label": "the GM's notes on “The miller poisoned the town well”",
+  "ops": [
+   {
+    "op": "update_node",
+    "id": "the-miller-poisoned-the-well",
+    "set": {
+     "gm": {
+      "notes": {
+       "en": "He did it for the brewer's debts."
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "label": "rename to “Il mugnaio ha avvelenato il pozzo”",
+  "ops": [
+   {
+    "op": "update_node",
+    "id": "the-miller-poisoned-the-well",
+    "set": {
+     "name": {
+      "it": "Il mugnaio ha avvelenato il pozzo"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "label": "add the rules check Wisdom (Medicine), DC 15",
+  "ops": [
+   {
+    "op": "add_node",
+    "node": {
+     "id": "srd-5.2.1",
+     "kind": "ruleset",
+     "name": {
+      "en": "SRD 5.2.1",
+      "it": "SRD 5.2.1"
+     },
+     "visibility": "players",
+     "disclosure": "open",
+     "system": "srd-5.2.1",
+     "text": {
+      "en": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+     }
+    }
+   },
+   {
+    "op": "add_node",
+    "node": {
+     "id": "wisdom-medicine-dc-15",
+     "kind": "check",
+     "name": {
+      "en": "Wisdom (Medicine), DC 15",
+      "it": "Wisdom (Medicine), DC 15"
+     },
+     "visibility": "gm",
+     "data": {
+      "check": "Wisdom (Medicine)",
+      "dc": 15
+     },
+     "system": "srd-5.2.1"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "wisdom-medicine-dc-15",
+     "type": "in_rules",
+     "to": "srd-5.2.1",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "wisdom-medicine-dc-15",
+     "type": "at",
+     "to": "the-mill-on-the-weir",
+     "visibility": "gm"
+    }
+   },
+   {
+    "op": "add_edge",
+    "edge": {
+     "from": "wisdom-medicine-dc-15",
+     "type": "points_to",
+     "to": "the-miller-poisoned-the-well",
+     "visibility": "gm"
+    }
+   }
+  ]
+ }
+]

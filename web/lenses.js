@@ -1,12 +1,12 @@
 // The Mystery, Cast and Places lenses: HTML, built from the audience's graph (graph.js).
 // ui: {sel, near:Set, issues:Map id->[issue], fold:Map id->state, gm:boolean, columns:[{id,label,n}], actCol:Map}
 import { clueCount, discoverable } from "./graph.js";
-import { esc, chip, issueBadge, kindLabel, kindClass } from "./ui.js";
+import { esc, chip, issueBadge, kindLabel, kindClass, handle, newBtn } from "./ui.js";
 
 const focusCls = (ui, id) => (ui.sel === id ? " sel" : ui.sel && ui.near.has(id) ? " near" : "");
 const nameBtn = (G, id, ui, tag = "span") =>
   `<button type="button" class="name-btn ${kindClass(G.kind(id))}${focusCls(ui, id)}" data-sel="${esc(id)}" data-id="${esc(id)}">${esc(G.name(id))}</button>` +
-  (G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(id));
+  (G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(id)) + (ui.edit ? handle(G, id) : "");
 
 const TRUTH = { true: ["true", "truth-true"], half: ["half true", "truth-half"], false: ["false rumour", "truth-false"] };
 
@@ -50,9 +50,9 @@ function clueRow(G, id, ui) {
     `<div class="clue-name">${k === "clue" ? "" : `<span class="kind-word">${esc(k === "check" ? "rules check" : kindLabel(k))}</span>`}` +
     `<button type="button" class="name-btn ${kindClass(k)}" data-sel="${esc(id)}">${esc(label || G.name(id))}</button>` +
     (truth ? `<span class="truth ${truth[1]}">${truth[0]}</span>` : "") +
-    (G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(id)) + `</div>` + clueText(G, id) +
+    (G.gmOnly(id) ? `<span class="gm-mark">GM ONLY</span>` : "") + issueBadge(ui.issues.get(id)) + (ui.edit ? handle(G, id) : "") + `</div>` + clueText(G, id) +
     (k === "scene" ? `<div class="where"><span class="where-word">revealed in the scene itself</span></div>`
-      : `<div class="where"><span class="where-word">found:</span> ${whereChips(G, id, ui)}</div>`) + `</li>`;
+      : `<div class="where"><span class="where-word">found:</span> ${whereChips(G, id, ui)}${ui.edit && k === "clue" && !foundIn(G, id, ui).length ? newBtn("found", "say where", { clue: id }) : ""}</div>`) + `</li>`;
 }
 
 export function mysteryHTML(G, ui) {
@@ -112,7 +112,7 @@ function secretCard(G, s, ui) {
   if (rule) {
     const st = cc.clues >= 3 ? "ok" : cc.clues + cc.rules >= 3 ? "rules" : "short";
     const title = st === "ok" ? "At least three clues lead here" : st === "rules" ? `Three only with the optional rules checks (${cc.rules})` : "Fewer than three clues lead here: the players may never get it";
-    const count = st === "ok" ? `<b>${cc.clues}</b> clues` : `<b>${cc.clues}/3</b> clue${cc.clues === 1 ? "" : "s"}`;
+    const count = st === "ok" ? (cc.clues === 3 ? `<b>3/3</b> clues ✓` : `<b>${cc.clues}</b> clues ✓`) : `<b>${cc.clues}/3</b> clue${cc.clues === 1 ? "" : "s"}`;
     badge = `<span class="three three-${st}" title="${esc(title)}">${count}${cc.rules ? ` <small>+${cc.rules} rules check${cc.rules > 1 ? "s" : ""}</small>` : ""}</span>`;
   }
   const t = G.nodes.get(s).p[`text_${G.lang}`] || G.nodes.get(s).p.text_en;
@@ -122,7 +122,8 @@ function secretCard(G, s, ui) {
     `<h4>${nameBtn(G, s, ui)}</h4>${t ? `<p class="s-text">${esc(t)}</p>` : ""}` +
     (hiders.length ? `<p class="s-hid">Kept by ${hiders.map((h) => chip(G, h)).join(" ")}</p>` : "") +
     (cc.sources.length ? `<ul class="clue-list">${cc.sources.sort((a, b) => (G.kind(a) === "check") - (G.kind(b) === "check") || (G.name(a) < G.name(b) ? -1 : 1)).map((c) => clueRow(G, c, ui)).join("")}</ul>`
-      : `<p class="none">${ui.gm ? "No clue leads here yet." : "No clue found yet."}</p>`) + `</article>`;
+      : `<p class="none">${ui.gm ? "No clue leads here yet." : "No clue found yet."}</p>`) +
+    (ui.edit ? `<div class="card-tools">${newBtn("clue", "clue", { secret: s })}${newBtn("check", "rules check", { secret: s }, "soft")}</div>` : "") + `</article>`;
 }
 
 // ------------------------------------------------------------------ cast --
@@ -130,7 +131,7 @@ function secretCard(G, s, ui) {
 export function castHTML(G, ui) {
   const npcs = G.ofKind("npc");
   const factions = G.ofKind("faction");
-  if (!npcs.length) return empty(ui.gm ? "This adventure has no NPCs yet." : "The players have not met anyone yet.", "");
+  if (!npcs.length && !(ui.edit && factions.length)) return empty(ui.gm ? "This adventure has no NPCs yet." : "The players have not met anyone yet.", "");
   const cols = ui.columns.length ? ui.columns : [{ id: null, label: "Scenes", n: null }];
   const colOf = (id) => {
     if (ui.sceneCol?.has(id)) return ui.sceneCol.get(id);
@@ -140,7 +141,7 @@ export function castHTML(G, ui) {
   const memberOf = (n) => G.outs(n, "member_of").map((e) => e.b).sort();
   const groups = factions.map((f) => ({ f, members: npcs.filter((n) => memberOf(n)[0] === f) }));
   const none = npcs.filter((n) => !memberOf(n).length);
-  if (none.length) groups.push({ f: null, members: none });
+  if (none.length || ui.edit) groups.push({ f: null, members: none });
   const firstSeen = (n) => Math.min(99, ...G.outs(n, "appears_in").map((e) => colOf(e.b)).filter((c) => c !== null));
   const grid = `grid-template-columns: minmax(180px, 1.3fr) repeat(${cols.length}, minmax(120px, 1fr)) minmax(160px, 1fr)`;
   const out = [`<div class="cast" role="table" aria-label="Who is in which scene"><div class="c-row c-headrow" role="row" style="${grid}"><div class="c-cell" role="columnheader">Who</div>`];
@@ -148,7 +149,7 @@ export function castHTML(G, ui) {
   out.push(`<div class="c-cell" role="columnheader">Where they are</div></div>`);
   for (const g of groups) {
     out.push(`<div class="c-group" role="row" data-card="1"${g.f ? ` data-id="${esc(g.f)}"` : ""}>${g.f ? `<span class="kind-word k-faction">Faction</span> ${nameBtn(G, g.f, ui)}${factionLinks(G, g.f, ui)}` : `<span class="kind-word">No faction</span>`}` +
-      `${g.members.length ? "" : `<span class="none">no member listed</span>`}</div>`);
+      `${g.members.length ? "" : `<span class="none">no member listed</span>`}${ui.edit ? newBtn("npc", "NPC", { faction: g.f || "" }) : ""}</div>`);
     for (const n of g.members.sort((a, b) => firstSeen(a) - firstSeen(b) || (G.name(a) < G.name(b) ? -1 : 1))) {
       const cells = cols.map(() => []);
       const elsewhere = [];
@@ -213,7 +214,8 @@ export function placesHTML(G, ui) {
       `<h4>${nameBtn(G, l, ui)}${Array.isArray(seats) ? `<small class="p-seats">seats ${esc(seats.join(", "))}</small>` : typeof seats === "number" ? `<small class="p-seats">${seats} seats</small>` : ""}</h4>` +
       (items.length ? `<div class="p-things">${items.map((x) => chip(G, x, G.kind(x) === "npc" ? seatOf(G, x, l) : "")).join(" ")}</div>` : "") +
       (rel.length ? `<div class="p-rel">${rel.map((e) => `${esc(e.p.d_relation || "relates to")} ${chip(G, e.b)}`).join(" · ")}</div>` : "") +
-      kids(l).sort((a, b) => (G.name(a) < G.name(b) ? -1 : 1)).map((k) => box(k, depth + 1)).join("") + `</section>`;
+      kids(l).sort((a, b) => (G.name(a) < G.name(b) ? -1 : 1)).map((k) => box(k, depth + 1)).join("") +
+      (ui.edit ? `<div class="card-tools">${newBtn("location", "place inside", { in: l }, "soft")}</div>` : "") + `</section>`;
   };
   return `<div class="places">${roots.map((r) => box(r, 0)).join("")}</div>`;
 }

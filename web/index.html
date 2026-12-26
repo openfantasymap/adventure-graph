@@ -32,6 +32,7 @@
   </div>
 </header>
 <div id="who" class="who" role="status"></div>
+<div id="editbar" class="editbar" hidden></div>
 <div class="lensbar">
   <p id="lens-about" class="about"></p>
   <div class="stage-tools" id="stage-tools"></div>
@@ -50,6 +51,7 @@
       <button role="tab" data-tab="cypher" title="Ask the graph in Cypher, its query language">Query</button>
       <button id="sheet-close" class="icon-btn sheet-only" aria-label="Close the details">✕</button>
     </nav>
+    <div id="ed-notice" class="ed-notice" hidden></div>
     <div id="tab-node" class="tab"><p class="hint">Pick anything in the lens, or find it by name, to see it here with everything it links to.</p></div>
     <div id="tab-checks" class="tab" hidden></div>
     <div id="tab-cypher" class="tab" hidden>
@@ -61,6 +63,8 @@
     </div>
   </aside>
 </main>
+<dialog id="ed-dialog" class="ed-dialog" aria-label="Edit"></dialog>
+<svg id="ed-line" class="ed-line" hidden aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg>
 <script type="module" src="app.js"></script>
 </body>
 </html>

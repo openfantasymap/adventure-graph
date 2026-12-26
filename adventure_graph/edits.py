@@ -4,6 +4,8 @@ An edit is a list of operations::
 
     {"op": "add_node", "node": {...}}                       a node in the interchange shape
     {"op": "update_node", "id": "x", "set": {...}}           merge fields; a null removes one
+                                                             (in name, text, data, gm, play, layout:
+                                                             a null removes that language or key)
     {"op": "remove_node", "id": "x"}                         and every edge it has
     {"op": "add_edge", "edge": {"from", "type", "to", ...}}
     {"op": "remove_edge", "from": "a", "type": "reveals", "to": "b"}
@@ -79,8 +81,11 @@ def _merge(a: dict, b: dict) -> dict:
             out.pop(k, None)
         elif isinstance(v, dict) and isinstance(out.get(k), dict) and k in ("data", "gm", "play", "provenance", "layout"):
             out[k] = _merge(out[k], v)
-        elif isinstance(v, dict) and isinstance(out.get(k), dict) and k in ("name", "text"):
-            out[k] = {**out[k], **v}
+        elif isinstance(v, dict) and k in ("name", "text"):
+            # per language; a null removes that language (so an edit can be undone exactly)
+            out[k] = {lang: s for lang, s in {**(out.get(k) or {}), **v}.items() if s is not None}
+            if not out[k] and k == "text":
+                out.pop(k)
         else:
             out[k] = v
     return out

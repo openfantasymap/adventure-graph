@@ -58,3 +58,13 @@ def test_invalid_operations_are_refused():
             assert why in e.reason, e.reason
         else:
             raise AssertionError(ops)
+
+
+def test_a_null_removes_one_language_so_an_edit_can_be_undone(tmp_path):
+    a = adv(tmp_path)
+    a.propose([{"op": "update_node", "id": "host", "set": {"name": {"it": "L'oste"}, "text": {"it": "Gentile."}}}])
+    assert a.describe("host")["node"]["name"] == {"en": "The host", "it": "L'oste"}
+    # the inverse the viewer sends: each language as it was, null where there was none
+    a.propose([{"op": "update_node", "id": "host", "set": {"name": {"it": None}, "text": {"it": None}}}])
+    n = a.describe("host")["node"]
+    assert n["name"] == {"en": "The host"} and "text" not in n

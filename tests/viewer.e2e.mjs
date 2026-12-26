@@ -1,6 +1,8 @@
 // The viewer in a real browser (Playwright, Chromium): every lens, desktop and 390 px wide, light and
 // dark, GM and players; focus, edge toggles, the checks, the players' guarantee, a stable layout,
-// and gm-central's positions.
+// and gm-central's positions. Then the editor (?edit): a short mystery built from a blank page,
+// on a phone too, and through a host page that fakes gm-central (refusal, suggestion, undo).
+//   ONLY=editor runs only the editor's part.
 //   python3 -m http.server 8843 --bind 127.0.0.1 -d web &
 //   docker run --rm --network host -v "$PWD":/app -v <node_modules>:/app/node_modules -w /app \
 //     -e SHOTS=/app/shots mcr.microsoft.com/playwright:v1.49.1-noble node tests/viewer.e2e.mjs
@@ -45,7 +47,8 @@ const leaks = async (page) => {
 const storyPositions = (page) => page.evaluate(() => [...document.querySelectorAll("svg.story .node[data-id]")].map((g) => `${g.dataset.id}@${g.getAttribute("transform")}`).join("|"));
 const shownIds = (page) => page.evaluate(() => [...document.querySelectorAll("#view [data-id]")].map((e) => e.dataset.id));
 
-for (const [dev, viewport, mobile] of [["desktop", { width: 1366, height: 860 }, false], ["phone", { width: 390, height: 844 }, true]]) {
+const ONLY = process.env.ONLY || "";
+for (const [dev, viewport, mobile] of ONLY === "editor" ? [] : [["desktop", { width: 1366, height: 860 }, false], ["phone", { width: 390, height: 844 }, true]]) {
   for (const theme of ["light", "dark"]) {
     const { page, errors } = await open(viewport, mobile, theme);
     const tag = `${dev} ${theme}`;
@@ -173,6 +176,7 @@ for (const [dev, viewport, mobile] of [["desktop", { width: 1366, height: 860 },
 
 // ---- gm-central: acts and scenes drawn at their own x/y
 const gc = JSON.parse(readFileSync(new URL("./fixtures/gm-central-graph.json", import.meta.url)));
+if (ONLY !== "editor") {
 const gcDoc = {
   format: "ofm-adventure/1", revision: "1.0",
   adventure: { id: "bridge", title: { en: "The bridge" }, version: "1", languages: ["en"], tier: "private", owner: "u-gm" },
@@ -225,5 +229,7 @@ const gcDoc = {
   expect("a missing file says so instead of a blank page", (await page.evaluate(() => document.body.dataset.ready)) === "failed" && (await page.textContent("#view")).includes("could not be loaded"));
   await page.close();
 }
+}
+await import("./editor.e2e.part.mjs").then((m) => m.run({ browser, open, expect, lens, noHScroll, leaks, gmStrings, BASE, SHOTS, BLOCKED, doc }));
 await browser.close();
 process.exit(failed ? 1 : 0);

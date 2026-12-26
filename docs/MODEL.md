@@ -239,6 +239,8 @@ Changes go through `propose_edit` (library, CLI-less, MCP): a list of operations
 and after inside it; a new error, or a new warning unless `accept_warnings`, rolls it back and
 returns the new issues as evidence. An accepted edit commits with an `Edit` node holding the
 operations and what the touched nodes and edges were before, so `revert` can put them back.
+In `update_node`, a `null` removes a field, a language of `name` or `text`, or a key of `data`, `gm`
+or `layout`. The viewer's editing mode emits these operations ([EDITOR.md](EDITOR.md)).
 
 ## 9. Play state
 

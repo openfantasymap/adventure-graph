@@ -7,6 +7,8 @@ import { loadDocument } from "../web/loader.js";
 import { Q, EXAMPLES } from "../web/queries.js";
 import { readGraph, clueCount, discoverable } from "../web/graph.js";
 import { storyModel, layoutStory, storyPositions } from "../web/story.js";
+import { evaluate } from "../web/checks.js";
+import * as O from "../web/ops.js";
 
 initSync({ module: readFileSync(new URL("../web/vendor/relate-wasm/relate_bg.wasm", import.meta.url)) });
 const file = process.argv[2] || new URL(`../web/data/${JSON.parse(readFileSync(new URL("../web/data/datasets.json", import.meta.url))).datasets[0]}.json`, import.meta.url);
@@ -87,4 +89,51 @@ for (const i of (doc.issues || []).filter((x) => x.kind === "three_clue_rule")) 
   const s = i.nodes[0], c = clueCount(G, s);
   expect(`three clue count of ${s} (${c.clues}) is under three, as the check says`, discoverable(G, s) && c.clues < 3);
 }
+
+// ---- the editor's logic (web/ops.js, web/checks.js), DOM-free
+// the browser's checks find exactly what the library stored, issue ids included
+const js = evaluate(doc), stored = doc.issues || [];
+expect(`the browser's checks find the library's ${stored.length} issues, same ids and words`,
+  JSON.stringify(js.map((i) => [i.id, i.detail])) === JSON.stringify([...stored].sort((a, b) => (a.id < b.id ? -1 : 1)).map((i) => [i.id, i.detail])));
+// every kind of operation, and its inverse, gives the document back
+const clue1 = doc.nodes.find((n) => n.kind === "clue" && doc.edges.some((e) => e.to === n.id));
+const anEdge = doc.edges.find((e) => e.type === "reveals");
+const batch = [
+  O.addOps(doc, "clue", "Fresh ink", { secret: doc.nodes.find((n) => n.kind === "secret").id, foundIn: doc.nodes.find((n) => n.kind === "scene").id }).ops,
+  O.updateOps(doc, clue1.id, { name: { it: "Prova" }, text: { en: "Changed." }, gm: { truth: "half" }, layout: { x: 3, y: 4 } }).ops,
+  O.visibilityOps(doc, clue1.id, "gm").ops,
+  O.removeOps(doc, clue1.id).ops,
+  O.unlinkOps(doc, anEdge.from, anEdge.type, anEdge.to).ops,
+  O.checkOps(doc, { check: "Wisdom (Insight)", dc: 15, at: doc.nodes.find((n) => n.kind === "scene").id, pointsTo: doc.nodes.find((n) => n.kind === "secret").id }).ops,
+];
+const canon = (d) => JSON.stringify(O.canonical({ ...d, issues: [] }));
+for (const ops of batch) {
+  const after = O.applyOps(doc, ops).doc;
+  const back = O.applyOps(after, O.inverseOps(doc, ops)).doc;
+  expect(`undo of ${ops.map((o) => o.op).join(", ")} gives the document back`, canon(back) === canon(doc));
+}
+// GM-only text copied into players' text is an error the editor refuses
+const leak = O.applyOps(doc, O.updateOps(doc, clue1.id, { text: { en: `Players read: ${clue1.gm.behind.en}` } }).ops).doc;
+expect("copying GM-only text into players' text is a gm_leak error", evaluate(leak).some((i) => i.kind === "gm_leak" && i.severity === "error" && i.nodes[0] === clue1.id));
+// making a node GM-only also makes its players' links GM-only, so it leaks nothing
+const hidden = O.applyOps(doc, O.visibilityOps(doc, clue1.id, "gm").ops).doc;
+expect("making a node GM-only adds no gm_leak", !evaluate(hidden).some((i) => i.kind === "gm_leak"));
+// invalid operations are refused with the library's reasons
+for (const [ops, why] of [[[{ op: "update_node", id: clue1.id, set: { kind: "npc" } }], "cannot change"], [[{ op: "add_node", node: { id: clue1.id, kind: "clue", name: { en: "x" } } }], "already exists"],
+  [[{ op: "remove_edge", from: clue1.id, type: "knows", to: clue1.id }], "no edge"], [[{ op: "teleport" }], "unknown op"], [[{ op: "update_node", id: clue1.id, set: { name: null } }], "name must be"]]) {
+  let msg = "";
+  try { O.applyOps(doc, ops); } catch (e) { msg = e.reason || String(e); }
+  expect(`refused: ${ops[0].op} (${why})`, msg.includes(why));
+}
+// the relationship types the editor offers follow MODEL.md
+expect("clue -> secret: points to first", O.relationsFor("clue", "secret")[0] === "points_to");
+expect("scene -> clue: reveals first", O.relationsFor("scene", "clue")[0] === "reveals");
+expect("scene -> scene: leads to first", O.relationsFor("scene", "scene")[0] === "leads_to");
+expect("npc -> faction: member of", O.relationsFor("npc", "faction")[0] === "member_of");
+expect("secret -> scene: nothing but relates_to", JSON.stringify(O.relationsFor("secret", "scene")) === JSON.stringify(["relates_to"]));
+// the edit layout leaves room for "+ scene" in every row and act: no button on a card
+const ed = layoutStory(G, one.m, { positions: storyPositions(G), edit: true });
+const onCard = ed.plus.filter((p) => Object.values(ed.nodes).some((b) => p.x < b.x + b.w && b.x < p.x + p.w && p.y < b.y + b.h && b.y < p.y + p.h));
+expect(`edit mode: ${ed.plus.length} "+ scene" buttons, none on a card (${onCard.length})`, ed.plus.length === one.m.lanes.length * one.m.columns.length && onCard.length === 0);
+
 process.exit(failed ? 1 : 0);

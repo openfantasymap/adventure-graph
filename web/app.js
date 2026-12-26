@@ -4,6 +4,7 @@
 //   ?data=<url of an ofm-adventure/1 file>   (default: data/<first dataset>.json)
 //   ?lens=story|mystery|cast|places  ?players  ?seat=s1  ?lang=it  ?node=<id>  ?theme=light|dark
 //   ?embed (no title bar)  ?lock (no GM / players switch)  ?origin=<parent origin> (postMessage API)
+//   ?edit (the GM's editing mode: editor.js)  ?new (start from a blank adventure)
 import init, { RelateDb } from "./vendor/relate-wasm/relate.js";
 import { loadDocument } from "./loader.js";
 import { Q, EXAMPLES } from "./queries.js";
@@ -11,6 +12,7 @@ import { readGraph, linkParts } from "./graph.js";
 import { storyModel, layoutStory, storyPositions, storySVG, storyOutline, STORY_EDGES, LOCK } from "./story.js";
 import { mysteryHTML, castHTML, placesHTML, empty } from "./lenses.js";
 import { esc, kindLabel, kindClass } from "./ui.js";
+import { blankDocument } from "./ops.js";
 
 const $ = (id) => document.getElementById(id);
 const LENSES = ["story", "mystery", "cast", "places"];
@@ -23,8 +25,10 @@ const state = {
   db: null, doc: null, fold: null, checks: [], audience: "gm", lang: "en", lens: "story", sel: null, seat: "s1",
   known: [], G: null, model: null, layout: null, issues: [], issuesBy: new Map(), foldBy: new Map(),
   show: { next: true, gated: true, opens: false }, storyView: null, zoom: null, theme: "auto",
+  edit: params.has("edit"), tryAs: null, ghost: new Set(), preview: false,
 };
 let dragged = false;
+let editor = null;   // editor.js, in ?edit mode
 
 function q(cypher, p) {
   const res = JSON.parse(state.db.execute(cypher, p ? JSON.stringify(p) : null));
@@ -43,17 +47,24 @@ async function start() {
   setTheme(params.get("theme") || readPref("theme") || "auto", false);
   if (params.has("embed")) document.body.classList.add("embedded");
   if (params.has("lock")) document.body.classList.add("locked");
-  let url = params.get("data");
-  if (!url) {
-    const ds = await fetchJson("data/datasets.json");
-    url = `data/${ds.datasets[0]}.json`;
+  let doc, fold = null;
+  if (state.edit && params.has("new")) doc = blankDocument();
+  else {
+    let url = params.get("data");
+    if (!url) {
+      const ds = await fetchJson("data/datasets.json");
+      url = `data/${ds.datasets[0]}.json`;
+    }
+    doc = await fetchJson(url);
+    fold = await fetchJson(`${url.replace(/\.json$/, "")}.fold.json`).catch(() => null);
   }
-  const doc = await fetchJson(url);
-  const base = url.replace(/\.json$/, "");
-  const fold = await fetchJson(`${base}.fold.json`).catch(() => null);
   state.checks = await fetchJson("data/checks.json").catch(() => []);
   wire();
   loadDoc(doc, fold);
+  if (state.edit) {
+    const { initEditor } = await import("./editor.js");
+    editor = initEditor(app);
+  }
   const lens = params.get("lens");
   if (LENSES.includes(lens)) state.lens = lens;
   if (params.get("players") !== null || params.get("audience") === "players") state.audience = "players";
@@ -61,20 +72,22 @@ async function start() {
   setAudience(state.audience);
   const pick = params.get("node") || decodeURIComponent(location.hash.slice(1));
   if (pick) select(pick, { scroll: true });
-  window.__advgraph = { q, select, setAudience, setLens, setTheme, clearFocus, state };
+  window.__advgraph = { q, select, setAudience, setLens, setTheme, clearFocus, state, editor };
   document.body.dataset.ready = "1";
-  post({ advgraph: "ready", adventure: state.doc.adventure.id });
+  post({ advgraph: "ready", adventure: state.doc.adventure.id, ...(editor ? { edit: true, protocol: 1 } : {}) });
 }
 
 /** Load an ofm-adventure/1 document (and optionally a Tabula fold) into a fresh Relate database. */
-function loadDoc(doc, fold) {
-  state.db = new RelateDb();
+function loadDoc(doc, fold, { keep = false } = {}) {
+  const db = new RelateDb();
   const t = performance.now();
-  const counts = loadDocument(state.db, doc);
+  const counts = loadDocument(db, doc);   // throws before anything is replaced
+  if (state.db && state.db.free) state.db.free();
+  state.db = db;
   state.doc = doc;
-  state.fold = fold || null;
+  if (!keep) state.fold = fold || null;
   const adv = doc.adventure;
-  state.lang = params.get("lang") && adv.languages.includes(params.get("lang")) ? params.get("lang") : adv.languages[0];
+  if (!keep || !adv.languages.includes(state.lang)) state.lang = params.get("lang") && adv.languages.includes(params.get("lang")) ? params.get("lang") : adv.languages[0];
   $("lang").innerHTML = adv.languages.map((l) => `<option ${l === state.lang ? "selected" : ""}>${esc(l)}</option>`).join("");
   $("lang").hidden = adv.languages.length < 2;
   $("title").textContent = adv.title[state.lang] || adv.title.en || adv.id;
@@ -84,25 +97,50 @@ function loadDoc(doc, fold) {
   if (!seats.includes(state.seat)) state.seat = seats[0] || null;
   $("seat").innerHTML = seats.map((s) => `<option value="${esc(s)}" ${s === state.seat ? "selected" : ""}>player ${esc(s)}</option>`).join("");
   $("examples").innerHTML = `<option value="">Example queries…</option>` + EXAMPLES.map(([l], i) => `<option value="${i}">${esc(l)}</option>`).join("");
-  $("cypher").value = EXAMPLES[0][1];
   state.issues = q(Q.issues);
+  if (keep) return;
+  $("cypher").value = EXAMPLES[0][1];
   state.sel = null;
   state.zoom = null;
 }
+
+/**
+ * Show another version of the document (an edit, the host's answer, a suggestion's preview)
+ * where the GM is: same lens, selection, zoom and scroll. `ghost`: the ids a preview adds.
+ */
+function showDoc(doc, { ghost = null } = {}) {
+  const view = $("view");
+  const keep = [view.scrollLeft, view.scrollTop, window.scrollY];
+  loadDoc(doc, null, { keep: true });
+  state.ghost = ghost || new Set();
+  state.preview = !!ghost;
+  rebuild();
+  render();
+  renderChecks();
+  if (state.sel && state.G.has(state.sel)) renderPanel(state.sel);
+  else if (state.sel === null || !state.G.has(state.sel)) { state.sel = null; $("tab-node").innerHTML = panelHint(); }
+  view.scrollLeft = keep[0];
+  view.scrollTop = keep[1];
+  if (phone.matches) window.scrollTo(0, keep[2]);
+}
+const panelHint = () => (editor && state.audience === "gm" ? editor.panelHint() : `<p class="hint">${state.audience === "gm" ? HINT_GM : HINT_PLAYERS}</p>`);
 
 function rebuild() {
   const f = state.fold;
   const seat = (f && state.seat && f.seats[state.seat]) || {};
   state.known = f ? [...new Set([...Object.keys(f.table || {}), ...Object.keys(seat)])] : [];
+  // "try as a player": what a player would know after the scenes the GM picked
+  if (state.tryAs && state.audience === "players") state.known = [...new Set([...(state.tryAs.seat && f ? state.known : []), ...state.tryAs.known])];
   state.G = readGraph(q, { audience: state.audience, lang: state.lang, known: state.known });
   state.model = storyModel(state.G);
-  state.layout = layoutStory(state.G, state.model, { positions: storyPositions(state.G) });
+  state.layout = layoutStory(state.G, state.model, { positions: storyPositions(state.G), edit: !!editor && state.audience === "gm" });
   const gm = state.audience === "gm";
   state.issuesBy = new Map();
   // an issue shows on the node it is about (the first it names); the rest are its evidence
   if (gm) for (const i of state.issues) {
     const n = (i.nodes || [])[0];
     if (!n) continue;
+    if (editor && i.kind === "missing_translation") continue;   // writing: said in Details, not marked on every card
     if (!state.issuesBy.has(n)) state.issuesBy.set(n, []);
     state.issuesBy.get(n).push(i);
   }
@@ -122,8 +160,9 @@ function ui() {
     for (const e of m.edges) { if (e.a === state.sel) near.add(e.b); if (e.b === state.sel) near.add(e.a); }
   }
   const sceneCol = new Map([...m.place].map(([id, p]) => [id, p.col]));
-  return { sel: state.sel, near, show: state.show, allGm: state.allGm, issues: state.issuesBy, fold: state.foldBy, gm: state.audience === "gm",
-    columns: m.columns, actCol: m.actCol, sceneCol };
+  const gm = state.audience === "gm";
+  return { sel: state.sel, near, show: state.show, allGm: state.allGm, issues: state.issuesBy, fold: state.tryAs ? new Map() : state.foldBy, gm,
+    columns: m.columns, actCol: m.actCol, sceneCol, edit: !!editor && gm, ghost: state.ghost, model: m };
 }
 
 // ------------------------------------------------------------- the lens --
@@ -155,6 +194,7 @@ function render() {
   if (state.lens === "story" && gm && storyViewMode() === "outline") about = "The flow of play, act by act: each scene under the thread it belongs to, with the clues it needs. Pick one to see what leads to it.";
   else if (state.lens === "story" && gm && state.layout.mode === "positions") about = "The flow of play, laid out where its author placed each act and scene. Pick a scene to see what leads to it.";
   if (state.allGm) about += " Everything in this adventure is GM-only.";
+  if (editor && gm) about = editor.lensHint(state.lens) || about;
   $("lens-about").textContent = about;
   document.querySelectorAll(".lenses button").forEach((b) => {
     const on = b.dataset.lens === state.lens;
@@ -166,7 +206,7 @@ function render() {
   if (state.lens === "story") {
     const outline = storyViewMode() === "outline";
     if (!state.model.place.size && !state.model.acts.length) {
-      html = empty(gm ? "This adventure has no acts or scenes yet." : "The players have not played a scene yet.",
+      html = editor && gm ? editor.emptyHTML("story") : empty(gm ? "This adventure has no acts or scenes yet." : "The players have not played a scene yet.",
         gm ? "Add act and scene nodes, part_of edges from scenes to acts and leads_to edges between scenes." : "Scenes appear here as the Tabula log records them.");
     } else if (outline) html = storyOutline(G, state.model, u);
     else html = storySVG(G, state.model, state.layout, u);
@@ -174,8 +214,10 @@ function render() {
   } else {
     view.classList.remove("diagram");
     html = { mystery: mysteryHTML, cast: castHTML, places: placesHTML }[state.lens](G, u);
+    if (editor && gm && /class="empty-state"/.test(html) && !html.includes("data-new")) html = editor.emptyHTML(state.lens);
   }
   view.innerHTML = html;
+  if (state.ghost.size) view.querySelectorAll("[data-id]").forEach((el) => { if (state.ghost.has(el.dataset.id)) el.classList.add("ghost"); });
   view.classList.toggle("focus", !!state.sel);
   if (state.sel && state.lens !== "story") {
     // fade the cards that hold neither the selection nor its neighbours
@@ -186,6 +228,7 @@ function render() {
   view.scrollTop = keep[1];
   renderTools();
   renderLegend();
+  if (editor) editor.afterRender();
 }
 
 function storyViewMode() { return state.storyView || (phone.matches ? "outline" : "diagram"); }
@@ -198,6 +241,7 @@ function renderTools() {
     parts.push(`<div class="seg small" role="group" aria-label="Story as"><button data-view="diagram" class="${mode === "diagram" ? "on" : ""}" aria-pressed="${mode === "diagram"}">Diagram</button><button data-view="outline" class="${mode === "outline" ? "on" : ""}" aria-pressed="${mode === "outline"}">List</button></div>`);
     if (mode === "diagram") parts.push(`<div class="seg small" role="group" aria-label="Zoom"><button data-zoom="out" aria-label="Zoom out">−</button><button data-zoom="fit">Fit</button><button data-zoom="in" aria-label="Zoom in">+</button></div>`);
   }
+  if (editor && state.audience === "gm") parts.unshift(editor.toolsHTML(state.lens));
   if (state.sel) parts.push(`<button class="clear" data-clear="1">Clear focus: ${esc(state.G.name(state.sel))} ✕</button>`);
   t.innerHTML = parts.join("");
   t.hidden = !parts.length;
@@ -218,7 +262,7 @@ function renderLegend() {
     }
   }
   if (state.lens === "story" && state.model.needs.size) out.push(`<span class="key"><svg class="lock" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">${LOCK}</svg>the clues a scene needs</span>`);
-  if (state.lens === "mystery" && gm) out.push(`<span class="key"><span class="three three-ok"><b>3</b> clues</span> enough</span><span class="key"><span class="three three-short"><b>1/3</b> clue</span> too few: aim for three</span>`);
+  if (state.lens === "mystery" && gm) out.push(`<span class="key"><span class="three three-ok"><b>3/3</b> clues</span> enough</span><span class="key"><span class="three three-short"><b>1/3</b> clue</span> too few: aim for three</span>`);
   if (gm) out.push(`<span class="key"><span class="gm-mark">GM ONLY</span> players never see it</span>`);
   if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span> a design issue</span><span class="key"><span class="issue-mark sev-info">i</span> a design note (both in Issues)</span>`);
   if (state.foldBy.size) out.push(`<span class="key"><span class="fold-chip">✓ played</span> in the example evening's play log</span>`);
@@ -245,6 +289,7 @@ function fitZoom(widthOnly) {
 
 function select(id, { scroll = false, from = "" } = {}) {
   if (!state.G || !state.G.has(id)) return false;
+  if (editor) editor.beforeSelect();
   state.sel = id;
   render();
   renderPanel(id);
@@ -266,7 +311,7 @@ function select(id, { scroll = false, from = "" } = {}) {
 function clearFocus() {
   state.sel = null;
   render();
-  $("tab-node").innerHTML = `<p class="hint">${state.audience === "gm" ? HINT_GM : HINT_PLAYERS}</p>`;
+  $("tab-node").innerHTML = panelHint();
   post({ advgraph: "selected", id: null });
 }
 
@@ -320,6 +365,7 @@ function fieldRows(p, prefix) {
 }
 
 function renderPanel(id) {
+  if (editor && state.audience === "gm") { editor.renderPanel(id); return; }
   const G = state.G, gm = state.audience === "gm";
   const p = G.nodes.get(id).p;   // from the audience's graph: the players' rows hold nothing GM-only
   const text = p[`text_${state.lang}`] || p.text_en || "";
@@ -420,24 +466,31 @@ function setAudience(a, seat) {
   $("as-players").classList.toggle("on", !gm);
   $("as-gm").setAttribute("aria-pressed", gm);
   $("as-players").setAttribute("aria-pressed", !gm);
-  $("seat").hidden = gm || !$("seat").options.length;
+  $("seat").hidden = gm || !$("seat").options.length || (!!state.tryAs && !state.tryAs.seat);
   $("seat").value = state.seat || "";
   document.body.dataset.audience = state.audience;
   const w = $("who");
   w.className = "who " + (gm ? "is-gm" : "is-players");
+  if (gm) state.tryAs = null;
+  if (!gm) for (const x of ["result", "live"]) if ($(x)) $(x).innerHTML = "";   // nothing the GM ran stays in the page
   w.innerHTML = gm
-    ? `<b>GM view:</b> everything, including what only the GM knows (marked <span class="gm-mark">GM ONLY</span>). Don't show this screen to the players.`
+    ? `<b>GM view${editor ? ", editing" : ""}:</b> everything, including what only the GM knows (marked <span class="gm-mark">GM ONLY</span>). Don't show this screen to the players.`
+    : state.tryAs
+      ? `<b>Trying as a player:</b> what a player would know after ${esc(state.tryAs.label)}. Nothing GM-only is in this view. <button type="button" class="link" id="try-back">Back to editing</button>`
     : state.fold
       ? `<b>Players' view, for player ${esc(state.seat)}:</b> only what is open to everyone, and what the table and that player have found so far (the example evening's play log, through entry ${esc(state.fold.through)}).`
       : `<b>Players' view:</b> only what is open to everyone.`;
   document.querySelector('[data-tab="cypher"]').hidden = !gm;
   document.querySelector('[data-tab="checks"]').hidden = !gm;
   if (!gm) showTab("node");
+  if (editor) editor.audienceChanged(state.audience);
   rebuild();
   render();
   renderChecks();
-  if (state.sel) renderPanel(state.sel);
-  else $("tab-node").innerHTML = `<p class="hint">${gm ? HINT_GM : HINT_PLAYERS}</p>`;
+  if (state.sel && state.G.has(state.sel)) renderPanel(state.sel);
+  else { state.sel = null; $("tab-node").innerHTML = panelHint(); }
+  const back = $("try-back");
+  if (back) back.onclick = () => setAudience("gm");
 }
 
 function setLens(l) {
@@ -477,7 +530,12 @@ window.addEventListener("message", (e) => {
   else if (m.advgraph === "lens") setLens(m.lens);
   else if (m.advgraph === "audience") setAudience(m.audience, m.seat);
   else if (m.advgraph === "theme") setTheme(m.theme, false);
-  else if (m.advgraph === "load" && m.doc) { loadDoc(m.doc, m.fold); setAudience(state.audience); post({ advgraph: "ready", adventure: m.doc.adventure.id }); }
+  else if (m.advgraph === "load" && m.doc) {
+    loadDoc(m.doc, m.fold);
+    if (editor) editor.loaded(m.doc);
+    setAudience(state.audience);
+    post({ advgraph: "ready", adventure: m.doc.adventure.id, ...(editor ? { edit: true, protocol: 1 } : {}) });
+  } else if (editor) editor.message(m);
 });
 
 // ---------------------------------------------------------------- wiring --
@@ -510,7 +568,7 @@ function wire() {
     const g = e.target.closest("svg .node[data-id]");
     if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(g.dataset.id); }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.sel && e.target.tagName !== "INPUT") clearFocus(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.sel && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) && !document.querySelector("dialog[open]")) clearFocus(); });
   $("stage-tools").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -567,6 +625,13 @@ function wire() {
   window.addEventListener("pointerup", () => { drag = null; view.classList.remove("dragging"); setTimeout(() => (dragged = false), 0); });
   phone.addEventListener("change", () => { if (!state.storyView) render(); });
 }
+
+// what editor.js may use
+const app = {
+  state, $, q, post, select, clearFocus, render, renderPanel, showDoc, setAudience, setLens, jumpToIssue, showTab, openSheet, checkWords, detailText,
+  loadDoc: (doc) => loadDoc(doc, null, { keep: true }),
+  host: window.parent !== window, phone, params, LENSES, HOME,
+};
 
 start().catch((err) => {
   console.error(err);

@@ -1,0 +1,488 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "new-adventure",
+  "title": {
+   "en": "A new adventure"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "private",
+  "owner": "local",
+  "systems": [
+   "srd-5.2.1"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "a-false-name-in-the-guest-book",
+   "kind": "clue",
+   "name": {
+    "en": "A false name in the guest book"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "a-receipt-for-arsenic",
+   "kind": "clue",
+   "name": {
+    "en": "A receipt for arsenic"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "a-stranger-s-coat-on-the-peg",
+   "kind": "clue",
+   "name": {
+    "en": "A stranger's coat on the peg"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "dead-fish-below-the-weir",
+   "kind": "clue",
+   "name": {
+    "en": "Dead fish below the weir"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "marta-the-innkeeper",
+   "kind": "npc",
+   "name": {
+    "en": "Marta the innkeeper"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "muddy-boots-in-the-cellar",
+   "kind": "clue",
+   "name": {
+    "en": "Muddy boots in the cellar"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "true"
+   }
+  },
+  {
+   "id": "old-hob-the-miller",
+   "kind": "npc",
+   "name": {
+    "en": "Old Hob the miller"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "srd-5.2.1",
+   "kind": "ruleset",
+   "name": {
+    "en": "SRD 5.2.1",
+    "it": "SRD 5.2.1"
+   },
+   "text": {
+    "en": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "system": "srd-5.2.1"
+  },
+  {
+   "id": "the-apothecary-s-ledger",
+   "kind": "scene",
+   "name": {
+    "en": "The apothecary's ledger"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "the-cellar",
+   "kind": "scene",
+   "name": {
+    "en": "The cellar"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "the-inn-at-dusk",
+   "kind": "scene",
+   "name": {
+    "en": "The inn at dusk"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "start": true
+   }
+  },
+  {
+   "id": "the-innkeeper-hides-a-smuggler",
+   "kind": "secret",
+   "name": {
+    "en": "The innkeeper hides a smuggler"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "the-mill-on-the-weir",
+   "kind": "scene",
+   "name": {
+    "en": "The mill on the weir"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "the-miller-poisoned-the-well",
+   "kind": "secret",
+   "name": {
+    "en": "The miller poisoned the town well",
+    "it": "Il mugnaio ha avvelenato il pozzo"
+   },
+   "text": {
+    "en": "Hob tipped arsenic into the well to ruin the brewer."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "notes": {
+     "en": "He did it for the brewer's debts."
+    }
+   }
+  },
+  {
+   "id": "the-miller-s-wet-sleeves",
+   "kind": "clue",
+   "name": {
+    "en": "The miller's wet sleeves"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "half"
+   }
+  },
+  {
+   "id": "wisdom-medicine-dc-15",
+   "kind": "check",
+   "name": {
+    "en": "Wisdom (Medicine), DC 15",
+    "it": "Wisdom (Medicine), DC 15"
+   },
+   "visibility": "gm",
+   "system": "srd-5.2.1",
+   "data": {
+    "check": "Wisdom (Medicine)",
+    "dc": 15
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "a-false-name-in-the-guest-book",
+   "type": "points_to",
+   "to": "the-innkeeper-hides-a-smuggler",
+   "visibility": "gm"
+  },
+  {
+   "from": "a-receipt-for-arsenic",
+   "type": "points_to",
+   "to": "the-miller-poisoned-the-well",
+   "visibility": "gm"
+  },
+  {
+   "from": "a-stranger-s-coat-on-the-peg",
+   "type": "points_to",
+   "to": "the-innkeeper-hides-a-smuggler",
+   "visibility": "gm"
+  },
+  {
+   "from": "dead-fish-below-the-weir",
+   "type": "points_to",
+   "to": "the-miller-poisoned-the-well",
+   "visibility": "gm"
+  },
+  {
+   "from": "marta-the-innkeeper",
+   "type": "reveals",
+   "to": "a-stranger-s-coat-on-the-peg",
+   "visibility": "players"
+  },
+  {
+   "from": "muddy-boots-in-the-cellar",
+   "type": "points_to",
+   "to": "the-innkeeper-hides-a-smuggler",
+   "visibility": "gm"
+  },
+  {
+   "from": "old-hob-the-miller",
+   "type": "appears_in",
+   "to": "the-mill-on-the-weir",
+   "visibility": "players"
+  },
+  {
+   "from": "old-hob-the-miller",
+   "type": "reveals",
+   "to": "the-miller-s-wet-sleeves",
+   "visibility": "players"
+  },
+  {
+   "from": "the-apothecary-s-ledger",
+   "type": "reveals",
+   "to": "a-receipt-for-arsenic",
+   "visibility": "players"
+  },
+  {
+   "from": "the-cellar",
+   "type": "reveals",
+   "to": "muddy-boots-in-the-cellar",
+   "visibility": "players"
+  },
+  {
+   "from": "the-inn-at-dusk",
+   "type": "leads_to",
+   "to": "the-cellar",
+   "visibility": "players"
+  },
+  {
+   "from": "the-inn-at-dusk",
+   "type": "leads_to",
+   "to": "the-mill-on-the-weir",
+   "visibility": "players"
+  },
+  {
+   "from": "the-inn-at-dusk",
+   "type": "reveals",
+   "to": "a-false-name-in-the-guest-book",
+   "visibility": "players"
+  },
+  {
+   "from": "the-mill-on-the-weir",
+   "type": "reveals",
+   "to": "dead-fish-below-the-weir",
+   "visibility": "players"
+  },
+  {
+   "from": "the-miller-s-wet-sleeves",
+   "type": "points_to",
+   "to": "the-miller-poisoned-the-well",
+   "visibility": "gm"
+  },
+  {
+   "from": "wisdom-medicine-dc-15",
+   "type": "at",
+   "to": "the-mill-on-the-weir",
+   "visibility": "gm"
+  },
+  {
+   "from": "wisdom-medicine-dc-15",
+   "type": "in_rules",
+   "to": "srd-5.2.1",
+   "visibility": "gm"
+  },
+  {
+   "from": "wisdom-medicine-dc-15",
+   "type": "points_to",
+   "to": "the-miller-poisoned-the-well",
+   "visibility": "gm"
+  }
+ ],
+ "issues": [
+  {
+   "id": "missing_translation:04f31193cb",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "muddy-boots-in-the-cellar.name has no it.",
+   "nodes": [
+    "muddy-boots-in-the-cellar"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:34fea6ee36",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-innkeeper-hides-a-smuggler.name has no it.",
+   "nodes": [
+    "the-innkeeper-hides-a-smuggler"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:371d93dfb7",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "srd-5.2.1.text has no it.",
+   "nodes": [
+    "srd-5.2.1"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:39a5d776fd",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "a-stranger-s-coat-on-the-peg.name has no it.",
+   "nodes": [
+    "a-stranger-s-coat-on-the-peg"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:524fc2daa6",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "a-false-name-in-the-guest-book.name has no it.",
+   "nodes": [
+    "a-false-name-in-the-guest-book"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:5c1f2506b1",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-miller-poisoned-the-well.text has no it.",
+   "nodes": [
+    "the-miller-poisoned-the-well"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:6dab45a9df",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "dead-fish-below-the-weir.name has no it.",
+   "nodes": [
+    "dead-fish-below-the-weir"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:6e0168b514",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "marta-the-innkeeper.name has no it.",
+   "nodes": [
+    "marta-the-innkeeper"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:94ed935f0c",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "old-hob-the-miller.name has no it.",
+   "nodes": [
+    "old-hob-the-miller"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:9c7ac226e3",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "a-receipt-for-arsenic.name has no it.",
+   "nodes": [
+    "a-receipt-for-arsenic"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:a02eda2253",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-miller-s-wet-sleeves.name has no it.",
+   "nodes": [
+    "the-miller-s-wet-sleeves"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:c31b75c00d",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-mill-on-the-weir.name has no it.",
+   "nodes": [
+    "the-mill-on-the-weir"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:e0a4f0af0c",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-apothecary-s-ledger.name has no it.",
+   "nodes": [
+    "the-apothecary-s-ledger"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:f002bffa15",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-cellar.name has no it.",
+   "nodes": [
+    "the-cellar"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "missing_translation:f9e65ffc7e",
+   "kind": "missing_translation",
+   "severity": "info",
+   "detail": "the-inn-at-dusk.name has no it.",
+   "nodes": [
+    "the-inn-at-dusk"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "npc_nowhere:c91c00c749",
+   "kind": "npc_nowhere",
+   "severity": "warning",
+   "detail": "NPC Marta the innkeeper appears in no scene or act (linked from a-stranger-s-coat-on-the-peg).",
+   "nodes": [
+    "marta-the-innkeeper"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "unreachable_scene:83c137d30e",
+   "kind": "unreachable_scene",
+   "severity": "warning",
+   "detail": "Scene The apothecary's ledger cannot be reached from a start (the-inn-at-dusk): nothing leads to it.",
+   "nodes": [
+    "the-apothecary-s-ledger"
+   ],
+   "status": "open"
+  }
+ ]
+}
