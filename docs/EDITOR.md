@@ -17,6 +17,11 @@ document, `?edit&new` on a blank one. It is opt-in and for the GM only: the play
   here"; a rules check's SRD 5.2.1 check and DC. Remove, with confirmation. In Story, dragging a
   scene onto another act or row moves it there; in an adventure laid out by hand (gm-central's x/y),
   dragging a card sets its `layout`.
+- **Honours** (revision 1.1, MODEL.md §2.3): under the Cast lens, the honours the GM may give
+  players at the end, each with its icon and what earns it; **+ honour** adds one (name, what earns
+  it, an icon of the fixed set), and its Details have **What earns it** (`data.criteria`, in the
+  language being written) and **Icon** (`data.icon`, twelve pictures). Players see an honour only once
+  the log says it was given.
 - **Source** (GM only): the book a card comes from, and where in it: a **Book** select (None; the
   adventure's own `sources`; then, with a host, the GM's other books from the host's `books`
   message, under "Your other books (adds it to this adventure's sources)"), **Page** and

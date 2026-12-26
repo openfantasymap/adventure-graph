@@ -39,6 +39,7 @@ the user to change.
 optional fields, new kinds, new relationship types. A reader of 1.x reads 1.y and treats an unknown
 kind or relationship type as a generic node or link. A breaking change is `ofm-adventure/2`.
 `adventure.version` is the adventure's own version (what a Tabula entry may pin, §6).
+Revision **1.1** adds the `honour` kind (§2.3).
 
 ## 2. Nodes
 
@@ -86,6 +87,7 @@ the `dangling_ref` check follows it. Text may link nodes as `[[node-id]]` or `[[
 | `clock` | Clock | a progress clock (definition; its filled segments are play state) | data.totalSegments, data.clockType |
 | `tracker` | Tracker | a tracked number (definition; its value is play state) | data.max, data.icon |
 | `asset` | Asset | any other file attached to a node | data.url, data.fileType |
+| `honour` | Honour | (1.1) an honour the GM may give players at the end of the adventure (§2.3) | data.criteria, data.icon |
 
 ### 2.2 System-specific content
 
@@ -100,6 +102,33 @@ so a table without rules (or with others) drops a subgraph and nothing else:
 
 The three clue rule counts checks, but says when a secret has three clues only with the optional
 rules (`three_clue_rule_rules`).
+
+### 2.3 Honours
+
+*Added in revision 1.1.* An **honour** is something the GM may give a player at the end of the
+adventure, for what their character did: "Witness at the bedside", "Walked the Low Road". The
+adventure suggests them; the GM decides, at the table, who gets which (AOTM's "End the adventure:
+honours"). Giving one is play, so it is not in the graph: it is in the party's Tabula log
+([TABULA.md](TABULA.md) §5), and the credential the player keeps is issued by the platform.
+
+| field | | |
+|---|---|---|
+| `name` | required | the honour's name, localised |
+| `text` | | what it means, as the player reads it on their honour (localised) |
+| `data.criteria` | | what earns it (localised): "Kept Oduya alive through the night" |
+| `data.icon` | | one key of the honour icons: `laurel` (default), `star`, `shield`, `key`, `lantern`, `quill`, `boot`, `candle`, `compass`, `crown`, `heart`, `eye` |
+| `gm.notes` | | for the GM: when it fits, what to look for |
+
+* **Icons** are a fixed, original set dedicated to the public domain (CC0 1.0):
+  [`adventure_graph/honour_icons.py`](../adventure_graph/honour_icons.py) draws them, and
+  [`web/icons/honours/`](../web/icons/honours/) has them as SVG. An icon outside the set is a
+  validation error; a missing one is `laurel`.
+* **Visibility.** An honour is usually `players` with disclosure `revealed`: the players do not see
+  it until it is given (the award cites it, which reveals it), and then it is theirs to read. One
+  that would spoil the adventure if read early stays hidden the same way; a `gm` honour can still be
+  given, but the award may not cite it (Tabula §21.3), so the players' view never shows it.
+* **Links** are optional: `relates_to` from the honour to the scene, NPC or secret it is about
+  (`data.relation`: `for`). No check asks for them.
 
 ## 3. Relationships
 

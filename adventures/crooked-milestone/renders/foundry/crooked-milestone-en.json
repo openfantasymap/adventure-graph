@@ -5070,10 +5070,80 @@
    ]
   },
   {
+   "_id": "lGnvag6KdCK7hdvu",
+   "name": "Honours",
+   "folder": "BJNwdYBqfwU0P0fG",
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "adventure-graph": {
+     "kinds": [
+      "honour"
+     ]
+    }
+   },
+   "pages": [
+    {
+     "_id": "WY0axQvwlwL4sign",
+     "name": "Walked the Low Road",
+     "type": "text",
+     "text": {
+      "content": "<p>Went down the Low Road that the milestone stopped counting, and came back to say it can be walked.</p><ul><li><strong>criteria</strong>: Travelled the Low Road to the ninth arch, with Oduya or without her.</li><li><strong>icon</strong>: boot</li></ul><h3>Links</h3><ul><li>relates to @UUID[JournalEntry.724SWcVsWkAYUKn4.JournalEntryPage.QaUqyKnegSVjE1R1]{Down the Low Road}</li></ul><section class=\"secret\" id=\"secret-JIE4OJXIo8at1unR\"><h3>For the GM</h3><p><strong>notes</strong>: For whoever took Oduya’s offer at first light, or found the ford on their own.</p></section><p><em>adv:crooked-milestone/honour-low-road</em></p>",
+      "format": 1
+     },
+     "sort": 100,
+     "title": {
+      "show": true,
+      "level": 1
+     },
+     "ownership": {
+      "default": 0
+     },
+     "flags": {
+      "adventure-graph": {
+       "node": "honour-low-road",
+       "kind": "honour",
+       "ref": "adv:crooked-milestone/honour-low-road",
+       "visibility": "players",
+       "disclosure": "revealed"
+      }
+     }
+    },
+    {
+     "_id": "QrgrjDsPj9voJqYa",
+     "name": "Witness at the bedside",
+     "type": "text",
+     "text": {
+      "content": "<p>Sat with Widow Varrow and wrote down what she had kept for thirty years.</p><ul><li><strong>criteria</strong>: Witnessed and wrote down the widow’s confession, as Ama asked.</li><li><strong>icon</strong>: candle</li></ul><h3>Links</h3><ul><li>relates to @UUID[JournalEntry.724SWcVsWkAYUKn4.JournalEntryPage.gYls3BaywEQ10CvK]{Greyroot and a witness}</li></ul><section class=\"secret\" id=\"secret-33SgpJApWoJL55Dj\"><h3>For the GM</h3><p><strong>notes</strong>: The confession is in Secret “Edda Varrow knew”; the honour is for being there, whatever was done with it.</p></section><p><em>adv:crooked-milestone/honour-bedside</em></p>",
+      "format": 1
+     },
+     "sort": 200,
+     "title": {
+      "show": true,
+      "level": 1
+     },
+     "ownership": {
+      "default": 0
+     },
+     "flags": {
+      "adventure-graph": {
+       "node": "honour-bedside",
+       "kind": "honour",
+       "ref": "adv:crooked-milestone/honour-bedside",
+       "visibility": "players",
+       "disclosure": "revealed"
+      }
+     }
+    }
+   ]
+  },
+  {
    "_id": "MQjQnbrROF2LusCI",
    "name": "Rules · Checks · Statblocks",
    "folder": "BJNwdYBqfwU0P0fG",
-   "sort": 1100,
+   "sort": 1200,
    "ownership": {
     "default": 0
    },

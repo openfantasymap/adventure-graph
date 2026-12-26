@@ -1,6 +1,6 @@
 {
  "format": "ofm-adventure/1",
- "revision": "1.0",
+ "revision": "1.1",
  "adventure": {
   "id": "crooked-milestone",
   "title": {
@@ -1844,6 +1844,68 @@
    },
    "provenance": {
     "origin": "openizakaya:crooked-milestone/data/gm.json#/areas",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "honour-bedside",
+   "kind": "honour",
+   "name": {
+    "en": "Witness at the bedside",
+    "it": "Testimone al capezzale"
+   },
+   "text": {
+    "en": "Sat with Widow Varrow and wrote down what she had kept for thirty years.",
+    "it": "È rimasto accanto alla vedova Varrow e ha scritto quel che aveva taciuto per trent’anni."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "criteria": {
+     "en": "Witnessed and wrote down the widow’s confession, as Ama asked.",
+     "it": "Ha fatto da testimone e messo per iscritto la confessione della vedova, come chiedeva Ama."
+    },
+    "icon": "candle"
+   },
+   "gm": {
+    "notes": {
+     "en": "The confession is in Secret “Edda Varrow knew”; the honour is for being there, whatever was done with it.",
+     "it": "La confessione è nel segreto “Edda Varrow sapeva”; l’onorificenza è per esserci stati, qualunque cosa ne sia stata fatta."
+    }
+   },
+   "provenance": {
+    "origin": "overlay.json",
+    "source": "crooked-milestone"
+   }
+  },
+  {
+   "id": "honour-low-road",
+   "kind": "honour",
+   "name": {
+    "en": "Walked the Low Road",
+    "it": "Ha percorso la Strada Bassa"
+   },
+   "text": {
+    "en": "Went down the Low Road that the milestone stopped counting, and came back to say it can be walked.",
+    "it": "È sceso per la Strada Bassa che il miliario ha smesso di contare, ed è tornato a dire che si può percorrere."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "criteria": {
+     "en": "Travelled the Low Road to the ninth arch, with Oduya or without her.",
+     "it": "Ha percorso la Strada Bassa fino al nono arco, con Oduya o senza di lei."
+    },
+    "icon": "boot"
+   },
+   "gm": {
+    "notes": {
+     "en": "For whoever took Oduya’s offer at first light, or found the ford on their own.",
+     "it": "Per chi ha accettato l’offerta di Oduya alla prima luce, o ha trovato il guado da solo."
+    }
+   },
+   "provenance": {
+    "origin": "overlay.json",
     "source": "crooked-milestone"
    }
   },
@@ -5496,6 +5558,24 @@
    "type": "uses_stats",
    "to": "statblock-tough",
    "visibility": "gm"
+  },
+  {
+   "from": "honour-bedside",
+   "type": "relates_to",
+   "to": "hook-greyroot",
+   "visibility": "players",
+   "data": {
+    "relation": "for"
+   }
+  },
+  {
+   "from": "honour-low-road",
+   "type": "relates_to",
+   "to": "hook-guide",
+   "visibility": "players",
+   "data": {
+    "relation": "for"
+   }
   },
   {
    "from": "hook-bailiffs",

@@ -12,7 +12,7 @@ First prototype. The first adventure in it is **[The Crooked Milestone](adventur
 [CHECKS.md](adventures/crooked-milestone/CHECKS.md).
 
 - **The model:** [docs/MODEL.md](docs/MODEL.md). Scenes, acts, locations, NPCs, factions, clues,
-  secrets, items, handouts, maps, pregens, hooks, levers, clocks and trackers as nodes; "leads to",
+  secrets, items, handouts, maps, pregens, hooks, levers, clocks, trackers and honours as nodes; "leads to",
   "reveals", "points to", "knows", "is in", "appears in" and the rest as edges. Every node and edge has
   a visibility (gm, players, or some characters); text is EN/IT; rules (SRD 5.2.1 checks, statblocks)
   are separate nodes named by system; every node keeps its provenance and source.

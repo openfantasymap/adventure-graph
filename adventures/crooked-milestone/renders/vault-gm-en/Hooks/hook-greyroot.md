@@ -23,6 +23,7 @@ Ama asks for greyroot from the drowned arches, and someone to witness and write 
 
 - [[ama|Ama Sorrel]] offers
 - [[ama-4|The kitchen key]] offers
+- [[honour-bedside|Witness at the bedside]] relates to
 
 ## For the GM
 

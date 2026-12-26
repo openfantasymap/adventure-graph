@@ -200,6 +200,11 @@ An inn built around an old milestone at a crossroads, in a market town of any fa
 
 - [[venue-plan|The Crooked Milestone: the floor plan]]
 
+## Honours
+
+- [[honour-low-road|Walked the Low Road]]
+- [[honour-bedside|Witness at the bedside]]
+
 ## Rules
 
 - [[srd-5.2.1|SRD 5.2.1]]

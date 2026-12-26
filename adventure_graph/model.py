@@ -20,7 +20,7 @@ import re
 from typing import Any
 
 FORMAT = "ofm-adventure/1"
-FORMAT_REVISION = "1.0"
+FORMAT_REVISION = "1.1"  # 1.1: the honour kind
 
 # kind -> Relate label. Every adventure node also carries the label :Node.
 KINDS: dict[str, str] = {
@@ -40,6 +40,7 @@ KINDS: dict[str, str] = {
     "clock": "Clock",
     "tracker": "Tracker",
     "asset": "Asset",
+    "honour": "Honour",          # 1.1: an honour the GM may give the players at the end (MODEL.md §2.3)
     # system-specific: every one of these names its rules system in `system`
     "ruleset": "Ruleset",
     "check": "Check",
@@ -224,6 +225,11 @@ def validate_node(n: dict, problems: list[str]) -> None:
         problems.append(f"{where}: visibility 'pcs' needs visible_to (the pregen or character ids)")
     if n.get("disclosure") and n["disclosure"] not in DISCLOSURE:
         problems.append(f"{where}: disclosure is one of {DISCLOSURE}")
+    if n.get("kind") == "honour":
+        from .honour_icons import ICONS
+        icon = (n.get("data") or {}).get("icon")
+        if icon is not None and icon not in ICONS:
+            problems.append(f"{where}: an honour's data.icon is one of {', '.join(ICONS)}")
     if n.get("kind") in SYSTEM_KINDS and not n.get("system"):
         problems.append(f"{where}: a {n['kind']} belongs to a rules system: set system (e.g. 'srd-5.2.1')")
     for ns in ("data", "gm", "play"):

@@ -1,6 +1,6 @@
 {
  "format": "ofm-adventure/1",
- "revision": "1.0",
+ "revision": "1.1",
  "adventure": {
   "id": "template-tavern-evening",
   "title": {
@@ -655,6 +655,37 @@
    "layout": {
     "x": 700,
     "y": 200
+   }
+  },
+  {
+   "id": "honour-friend-of-the-house",
+   "kind": "honour",
+   "name": {
+    "en": "Friend of the house",
+    "it": "Amico della casa"
+   },
+   "text": {
+    "en": "For the player whose character the keeper came to trust.",
+    "it": "Per chi, con il proprio personaggio, ha conquistato la fiducia dell'oste."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "layout": {
+    "x": 0,
+    "y": 870
+   },
+   "data": {
+    "criteria": {
+     "en": "Earned the keeper's trust before the evening was over.",
+     "it": "Ha conquistato la fiducia dell'oste prima della fine della serata."
+    },
+    "icon": "lantern"
+   },
+   "gm": {
+    "notes": {
+     "en": "The keeper offers them the lever without being asked.",
+     "it": "L'oste offre loro la leva senza che la chiedano."
+    }
    }
   }
  ],
