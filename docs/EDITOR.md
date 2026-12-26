@@ -24,6 +24,12 @@ document, `?edit&new` on a blank one. It is opt-in and for the GM only: the play
   shows what they would know after them: the scenes, their acts and places, what they reveal,
   hand out and offer, and who and what is on stage.
 
+![Editing the Mystery lens: two secrets at 3/3, the Details panel in English and Italian](screenshots/editor-desktop-mystery.png)
+
+![A host's suggestion as a dashed ghost preview, with its model, sources and licence](screenshots/editor-host-proposal.png)
+
+![At 390 px: a new clue, and where it is found, in a bottom sheet](screenshots/editor-phone-clue.png)
+
 ## Operations
 
 Every change is a list of operations in the vocabulary of the library's `propose_edit`

@@ -264,6 +264,7 @@ function renderLegend() {
   if (state.lens === "story" && state.model.needs.size) out.push(`<span class="key"><svg class="lock" width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">${LOCK}</svg>the clues a scene needs</span>`);
   if (state.lens === "mystery" && gm) out.push(`<span class="key"><span class="three three-ok"><b>3/3</b> clues</span> enough</span><span class="key"><span class="three three-short"><b>1/3</b> clue</span> too few: aim for three</span>`);
   if (gm) out.push(`<span class="key"><span class="gm-mark">GM ONLY</span> players never see it</span>`);
+  if (editor && gm) out.push(`<span class="key"><span class="handle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5"/><circle class="handle-dot" cx="7" cy="7" r="2"/></svg></span> drag onto another card to link them (or click it)</span>`);
   if (gm && state.issues.length) out.push(`<span class="key"><span class="issue-mark sev-warning">!</span> a design issue</span><span class="key"><span class="issue-mark sev-info">i</span> a design note (both in Issues)</span>`);
   if (state.foldBy.size) out.push(`<span class="key"><span class="fold-chip">✓ played</span> in the example evening's play log</span>`);
   $("legend").innerHTML = out.join("");
@@ -411,7 +412,9 @@ function appearsIn(lens, id) {
 function renderChecks() {
   const issues = state.issues;
   const gm = state.audience === "gm";
-  $("issue-count").textContent = gm && issues.length ? `(${issues.length})` : "";
+  // writing, the count is what is worth fixing; the notes (a missing translation...) are listed below it
+  const counted = editor ? issues.filter((i) => i.severity !== "info") : issues;
+  $("issue-count").textContent = gm && counted.length ? `(${counted.length})` : "";
   if (!gm) { $("tab-checks").innerHTML = `<p class="hint">The checks are the GM's: switch to GM to see them.</p>`; return; }
   const sev = { error: "Errors", warning: "Warnings: worth fixing", info: "Notes: by design, or for information" };
   const out = [`<p class="hint">Design issues the checks (<code>advgraph check</code>) found in the adventure: feedback for the writer, not dice rolls. Pick one to see it where it is.</p>`];

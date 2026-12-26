@@ -24,6 +24,11 @@ const GM_LABEL = { behind: "What is really behind it", wants: "What they want", 
 const NAME_LABEL = { clue: "What the players find", secret: "The secret, in a few words", scene: "Scene", act: "Act", npc: "Name", faction: "Faction", location: "Place" };
 const TEXT_LABEL = { clue: "The clue as the players get it", secret: "What is really going on", scene: "What happens", npc: "Who they are, as the players see them", location: "What the place is like" };
 const LANG_NAME = { en: "English", it: "Italiano" };
+const REL_HINT = {
+  leads_to: "comes next in play", reveals: "the players can learn it there", points_to: "it suggests that secret", knows: "can tell it", hides: "keeps it secret",
+  appears_in: "on stage there", part_of: "inside it", is_in: "it is there", requires: "must be found first", member_of: "belongs to it", relates_to: "any other way",
+  at: "rolled there", hands_out: "given to the players there", offers: "the players can take it up",
+};
 const SUGGEST = { secret: ["clues", "Suggest clues"], scene: ["next-scene", "Suggest the next scene"], faction: ["npc", "Suggest an NPC"] };
 
 export function initEditor(app) {
@@ -68,7 +73,7 @@ export function initEditor(app) {
     const after = evaluate(next);
     const { added, gone } = diffIssues(base.issues || [], after);
     const errors = added.filter((i) => i.severity === "error");
-    if (errors.length) { refuse(built.label, "It would make the adventure break a rule the checks enforce.", errors, true); return false; }
+    if (errors.length) { refuse(built.label, "It would break a rule the checks enforce.", errors, true); return false; }
     const inverse = O.inverseOps(base, built.ops);
     next.issues = after;
     for (const op of built.ops) if (op.op === "remove_node") ed.retired.add(op.id);
@@ -87,6 +92,7 @@ export function initEditor(app) {
         : { advgraph: "edit", clientId, ops: built.ops, label: built.label, kind, acceptWarnings: true });
     } else {
       ed.confirmed = next;
+      ed.unsaved = true;
       saveDraft();
     }
     if (ed.proposal && !proposalId) preview(ed.proposal); else show(next);
@@ -229,9 +235,10 @@ export function initEditor(app) {
     const out = [];
     const n = ed.notice;
     if (n && n.type === "refusal") {
-      out.push(`<div class="refusal" role="alert"><b>Not saved: ${esc(n.label)}</b><p>${esc(n.reason)}</p>` +
-        (n.issues.length ? `<p class="small">It would ${n.local ? "have made" : "make"}:</p>` + n.issues.map((i) => issueButton(i)).join("") : "") +
-        `<p class="small">${n.local ? "Nothing was changed." : "The change was rolled back: the adventure is as it was."}</p>` +
+      const reason = String(n.reason).replace(/\b([a-z]+(?:_[a-z]+)+)\b/g, (m) => (app.checkWords(m) !== m.replace(/_/g, " ") ? `“${app.checkWords(m).toLowerCase()}”` : m)).replace(/ issue\(s\)/g, " issue(s):");
+      out.push(`<div class="refusal" role="alert"><b>Not saved: ${esc(n.label)}</b><p>${esc(n.issues.length && n.local ? "It would break a rule the checks enforce:" : reason)}</p>` +
+        (n.issues.length ? n.issues.map((i) => issueButton(i)).join("") : "") +
+        `<p class="small">${n.local ? "Nothing was changed. What you typed is still in its field: change it and try again." : "The change was rolled back: the adventure is as it was."}</p>` +
         `<button type="button" class="btn" data-notice-ok="1">OK</button></div>`);
     }
     const p = ed.proposal;
@@ -241,8 +248,8 @@ export function initEditor(app) {
   }
 
   function issueButton(i) {
-    const names = (i.nodes || []).filter((x) => node(x)).slice(0, 2).map(nm).join(", ");
-    return `<button type="button" class="issue ${esc(i.severity)} jump" data-issue-go="${esc((i.nodes || [])[0] || "")}"><b>${esc(app.checkWords(i.kind))}</b> ${app.detailText(i.detail)}${names ? `<span class="go">Show ${esc(names)} →</span>` : ""}</button>`;
+    const names = [...new Set((i.nodes || []).filter((x) => node(x)).slice(0, 2).map(nm))].join(", ");
+    return `<button type="button" class="issue ${esc(i.severity)} jump" data-issue-go="${esc((i.nodes || [])[0] || "")}" title="${esc(i.detail)}"><b>${esc(app.checkWords(i.kind))}</b> ${friendly(i)}${names ? `<span class="go">Show ${esc(names)} →</span>` : ""}</button>`;
   }
 
   /** "Fewer than three clues, a missing translation (×2)" */
@@ -261,6 +268,11 @@ export function initEditor(app) {
       return `Not written in ${esc(ls.map(L2).join(", ") || "every language")} yet: ${m && m[1] === "text" ? "what the players see" : "the name"}.` +
         ls.filter((l) => l !== ed.lang).slice(0, 1).map((l) => ` <button type="button" class="link" data-ed-lang="${esc(l)}">Write it in ${esc(L2(l))}</button>`).join("");
     }
+    if (i.kind === "gm_leak" && /repeats GM-only text/.test(i.detail)) {
+      const q = (i.detail.match(/“(.*)…”/) || [])[1] || "";
+      return `What the players see would repeat GM-only text${q ? ` (“${esc(q.slice(0, 50))}…”)` : ""}. Keep your notes in the GM-only field.`;
+    }
+    if (i.kind === "gm_leak") return "The players could see a link to something only the GM may know. Make the link GM-only, or the other card visible to the players.";
     const t = {
       no_start: "Nothing is marked as where play starts: tick “Play starts here” on the first scene or act.",
       three_clue_rule: `${Math.max(0, (i.nodes || []).length - 1)}/3 clues lead here: add clues with “+ clue”, and say where each is found.`,
@@ -283,6 +295,7 @@ export function initEditor(app) {
     const links = p.ops.filter((o) => o.op === "add_edge").length;
     const { added, gone } = p.after ? diffIssues(ed.doc.issues || [], p.after) : { added: [], gone: [] };
     return `<div class="proposal" role="region" aria-label="A suggestion"><div class="p-head"><span class="kind-word">Suggestion</span>${p.summary ? `<b>${esc(p.summary)}</b>` : ""}</div>` +
+      `<div class="ed-row">${p.error ? "" : `<button type="button" class="btn primary" data-proposal="accept">Accept</button>`}<button type="button" class="btn" data-proposal="dismiss">Dismiss</button></div>` +
       (p.error ? `<p class="refusal-inline">This suggestion no longer fits the adventure: ${esc(p.error)}</p>` :
         `<p class="small">Shown dashed in the lens. It adds ${adds.length ? adds.map((n) => `<span class="${kindClass(n.kind)}"><span class="dot"></span> ${esc(kindLabel(n.kind))} “${esc(n.name[S.lang] || n.name.en || n.id)}”</span>`).join(", ") : "no card"}${links ? ` and ${links} link${links > 1 ? "s" : ""}` : ""}.</p>`) +
       `<dl class="prov"><dt>Made by</dt><dd>${esc(pv.model || "not said")}</dd>` +
@@ -291,8 +304,7 @@ export function initEditor(app) {
       `<dt>Sent to an external model</dt><dd class="${ext ? "flag-on" : ""}">${ext === undefined ? "not said" : yes(ext)}</dd>` +
       `<dt>Licence</dt><dd>${esc(p.licence || pv.licence || "not said")}</dd></dl>` +
       (gone.length ? `<p class="small ok-text">It would fix: ${kinds(gone)}.</p>` : "") +
-      (added.length ? `<p class="small">It would add: ${kinds(added)}.</p>` : "") +
-      `<div class="ed-row">${p.error ? "" : `<button type="button" class="btn primary" data-proposal="accept">Accept</button>`}<button type="button" class="btn" data-proposal="dismiss">Dismiss</button></div></div>`;
+      (added.length ? `<p class="small">It would add: ${kinds(added)}.</p>` : "") + `</div>`;
   }
 
   // ------------------------------------------------------------- the bar --
@@ -302,7 +314,7 @@ export function initEditor(app) {
     bar.hidden = false;
     bar.classList.toggle("more-open", !!ed.more);
     const st = ed.pending.length ? { text: `Saving ${ed.pending.length} change${ed.pending.length > 1 ? "s" : ""}…`, tone: "wait" } : ed.status;
-    const where = ed.host ? "Changes are saved by the page around this one." : "Changes stay in this browser until you download the file.";
+    const where = ed.host ? "Each change is saved by the page around this one." : "Changes stay in this browser until you save them to a file.";
     const issues = (S.issues || []).filter((i) => i.severity !== "info");
     const top = [...issues].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "error" ? -1 : 1)).slice(0, 3);
     bar.innerHTML = draftRow() +
@@ -313,7 +325,7 @@ export function initEditor(app) {
       `<span class="eb-gap"></span>` +
       `<button type="button" class="btn small" id="ed-try" title="See the adventure as a player would after the scenes you pick">Try as a player</button>` +
       (ed.host ? "" : `<button type="button" class="btn small eb-extra" id="ed-rename">Rename</button><button type="button" class="btn small eb-extra" id="ed-open">Open a file…</button>` +
-        `<button type="button" class="btn small primary" id="ed-save">Download<span class="eb-word"> JSON</span></button><button type="button" class="btn small eb-more" id="ed-more" aria-expanded="${ed.more ? "true" : "false"}" aria-label="More: rename, open a file">⋯</button>`) +
+        `<button type="button" class="btn small primary" id="ed-save" title="Save the adventure to a file (ofm-adventure JSON)">Save<span class="eb-word"> to a file</span></button><button type="button" class="btn small eb-more" id="ed-more" aria-expanded="${ed.more ? "true" : "false"}" aria-label="More: rename, open a file">⋯</button>`) +
       `</div>` +
       `<div class="eb-row missing" aria-label="What's missing"><span class="eb-label">What's missing:</span>` +
       (top.length ? top.map((i) => `<button type="button" class="miss sev-${esc(i.severity)}" data-issue="${esc(i.id)}" title="${esc(i.detail)}">${esc(missText(i))} <span aria-hidden="true">→</span></button>`).join("") +
@@ -335,6 +347,7 @@ export function initEditor(app) {
   // -------------------------------------------------------------- the lens --
   const HINTS = {
     story: "Editing: + scene adds a scene to an act and a row; drag a card's round handle onto another card to link them, or drag a scene onto another act to move it.",
+    storyNoActs: "Editing: with no acts yet, the columns are steps of play and each row is a run of scenes that lead to each other. + act groups scenes into an evening or chapter; drag a card's round handle onto another card to link them.",
     storyPositions: "Editing: + scene adds a scene; drag a card to move it, or its round handle onto another card to link them.",
     storyOutline: "Editing: + scene adds a scene to an act or a row; pick a scene to write it, and link it from its Details.",
     mystery: "Editing: start with a secret, give it three clues, and say where each clue is found. The count on each secret turns green at 3/3.",
@@ -345,7 +358,7 @@ export function initEditor(app) {
     if (S.audience !== "gm") return null;
     if (lens === "story") {
       const outline = S.storyView === "outline" || (!S.storyView && app.phone.matches);
-      return outline ? HINTS.storyOutline : S.layout && S.layout.mode === "positions" ? HINTS.storyPositions : HINTS.story;
+      return outline ? HINTS.storyOutline : S.layout && S.layout.mode === "positions" ? HINTS.storyPositions : S.model && !S.model.acts.length ? HINTS.storyNoActs : HINTS.story;
     }
     return HINTS[lens];
   }
@@ -428,14 +441,14 @@ export function initEditor(app) {
     const here = {
       secret: [newBtn("clue", "clue for this secret", { secret: id }), newBtn("check", "rules check", { secret: id }, "soft")],
       clue: [newBtn("found", "where it is found", { clue: id }, "soft")],
-      scene: [newBtn("scene", "next scene", { after: id }), newBtn("clue", "clue found here", { found: id }, "soft"), newBtn("npc", "NPC in this scene", { scene: id }, "soft"), newBtn("check", "rules check here", { at: id }, "soft")],
+      scene: [newBtn("scene", "next scene", { after: id }), `<button type="button" class="new-btn" data-link="${esc(id)}">Link it to a scene…</button>`, newBtn("clue", "clue found here", { found: id }, "soft"), newBtn("npc", "NPC in this scene", { scene: id }, "soft"), newBtn("check", "rules check here", { at: id }, "soft")],
       act: [newBtn("scene", "scene in this act", { act: id })],
       faction: [newBtn("npc", "NPC in this faction", { faction: id })],
-      npc: [newBtn("clue", "clue they can tell", { found: id }, "soft")],
+      npc: [`<button type="button" class="new-btn" data-link="${esc(id)}">Put them in a scene…</button>`, newBtn("clue", "clue they can tell", { found: id }, "soft")],
       location: [newBtn("location", "place inside", { in: id }, "soft")],
     }[k];
     if (here) out.push(`<div class="ed-here"><span class="lword">Add from here</span><div class="ed-row">${here.join("")}</div></div>`);
-    if (ed.host && SUGGEST[k]) out.push(`<div class="ed-here"><span class="lword">Ask the assistant (AOTM)</span><div class="ed-row"><button type="button" class="btn small" data-suggest="${SUGGEST[k][0]}">✦ ${esc(SUGGEST[k][1])}</button></div>${ed.asked && ed.asked.nodeId === id ? `<p class="small">Waiting for a suggestion…</p>` : ""}</div>`);
+    if (ed.host && SUGGEST[k]) out.push(`<div class="ed-here"><span class="lword">Ask AOTM's assistant for ideas (shown first, added only if you accept)</span><div class="ed-row"><button type="button" class="btn small" data-suggest="${SUGGEST[k][0]}">✦ ${esc(SUGGEST[k][1])}</button></div>${ed.asked && ed.asked.nodeId === id ? `<p class="small">Waiting for a suggestion…</p>` : ""}</div>`);
     // read-only fields the editor does not write
     const shown = Object.entries(n.data || {}).filter(([key]) => !["start", "check", "dc"].includes(key));
     if (shown.length) out.push(`<details class="fields"><summary>Other fields (${shown.length})</summary><dl>${shown.map(([key, v]) => `<dt>${esc(key)}</dt><dd>${esc(typeof v === "object" && !Array.isArray(v) ? v[S.lang] || v.en || JSON.stringify(v) : Array.isArray(v) ? v.join(", ") : v)}</dd>`).join("")}</dl></details>`);
@@ -769,8 +782,8 @@ export function initEditor(app) {
       if (!d.open) d.showModal();
       return;
     }
-    form({ title: "How are they linked?", intro: `Between ${kindLabel(node(from).kind).toLowerCase()} “${esc(nm(from))}” and ${kindLabel(node(to).kind).toLowerCase()} “${esc(nm(to))}”: only the links the model allows for these two.`, submit: "Link them",
-      fields: [{ name: "c", label: "The link", type: "radio", value: "0", options: choices.map((c, i) => [String(i), `<b>${esc(nm(c.from))}</b> ${esc(O.REL_WORDS[c.type] || c.type)} <b>${esc(nm(c.to))}</b>${c.type === "relates_to" ? " <small>(any other way)</small>" : ""}`]) }],
+    form({ title: "How are they linked?", intro: `Between the ${kindLabel(node(from).kind).toLowerCase()} “${esc(nm(from))}” and the ${kindLabel(node(to).kind).toLowerCase()} “${esc(nm(to))}”. These are the ways a ${kindLabel(node(from).kind).toLowerCase()} and a ${kindLabel(node(to).kind).toLowerCase()} can be linked.`, submit: "Link them",
+      fields: [{ name: "c", label: "The link", type: "radio", value: "0", options: choices.map((c, i) => [String(i), `<b>${esc(nm(c.from))}</b> ${esc(O.REL_WORDS[c.type] || c.type)} <b>${esc(nm(c.to))}</b>${REL_HINT[c.type] ? ` <small>(${esc(REL_HINT[c.type])})</small>` : ""}`]) }],
       onSubmit: (v) => { const c = choices[+v.c]; commit({ ...O.linkOps(ed.doc, c.from, c.type, c.to), label: `${nm(c.from)} ${O.REL_WORDS[c.type]} ${nm(c.to)}` }, { select: false }); } });
   }
 
@@ -868,6 +881,7 @@ export function initEditor(app) {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    ed.unsaved = false;
     ed.status = { text: `Downloaded ${doc.adventure.id}.json: ${doc.nodes.length} nodes, ${doc.edges.length} links.`, tone: "ok" };
     renderBar();
     return doc;
@@ -1081,6 +1095,8 @@ export function initEditor(app) {
 
   if (!ed.host) offerDraft();
   renderBar();
+  // standalone, the file is the only copy outside this browser: say so before the tab closes
+  window.addEventListener("beforeunload", (e) => { if (!ed.host && ed.unsaved) { e.preventDefault(); e.returnValue = ""; } });
 
   // ------------------------------------------------------------ the API --
   return {

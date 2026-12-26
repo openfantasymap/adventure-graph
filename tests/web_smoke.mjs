@@ -134,6 +134,6 @@ expect("secret -> scene: nothing but relates_to", JSON.stringify(O.relationsFor(
 // the edit layout leaves room for "+ scene" in every row and act: no button on a card
 const ed = layoutStory(G, one.m, { positions: storyPositions(G), edit: true });
 const onCard = ed.plus.filter((p) => Object.values(ed.nodes).some((b) => p.x < b.x + b.w && b.x < p.x + p.w && p.y < b.y + b.h && b.y < p.y + p.h));
-expect(`edit mode: ${ed.plus.length} "+ scene" buttons, none on a card (${onCard.length})`, ed.plus.length === one.m.lanes.length * one.m.columns.length && onCard.length === 0);
+expect(`edit mode: ${ed.plus.length} "+ scene" buttons, none on a card (${onCard.length})`, ed.plus.length === one.m.lanes.length * (one.m.acts.length ? one.m.columns.length : 1) && onCard.length === 0);
 
 process.exit(failed ? 1 : 0);

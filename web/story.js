@@ -349,7 +349,14 @@ export function layoutStory(G, model, { positions = null, edit = false } = {}) {
   const headers = columns.map((c, i) => ({ ...c, x: colX[i], y: MARGIN, w: CARD.w, h: HEADER_H - 12 }));
   const bands = lanes.map((l, i) => ({ label: l.label, key: l.key, y: laneTop[i] - 8, h: laneH(i) + 16, count: l.members.length }));
   const gaps = gapTop.map((t, g) => t + gapH(g) / 2);   // the free rows between the bands, where labels fit
-  const plus = edit ? lanes.flatMap((l, i) => columns.map((c, j) => ({ lane: i, col: j, x: colX[j], y: laneTop[i] + laneH(i) - PLUS_H, w: CARD.w, h: PLUS_H }))) : [];
+  // with acts: one in every act column of every row; without (the columns are steps): one per row,
+  // under its last scene, for the scene that comes next
+  const plusAt = (i, j, after) => ({ lane: i, col: j, after, x: colX[j], y: laneTop[i] + laneH(i) - PLUS_H, w: CARD.w, h: PLUS_H });
+  const plus = !edit ? [] : model.acts.length ? lanes.flatMap((l, i) => columns.map((c, j) => plusAt(i, j)))
+    : lanes.map((l, i) => {
+      const last = [...l.members].sort((a, b) => place.get(b).col - place.get(a).col || place.get(b).slot - place.get(a).slot)[0];
+      return l.key.startsWith("c:") ? plusAt(i, place.get(last).col, last) : plusAt(i, 0);
+    });
   return { mode: "lanes", width, height, nodes, headers, bands, paths, gaps, plus, colX, gutter: GUTTER_MIN, labelW: LABEL_W, margin: MARGIN };
 }
 
@@ -476,8 +483,9 @@ export function storySVG(G, model, lay, ui) {
     const plus = (lay.plus || []).filter((p) => p.lane === i).map((p) => {
       const c = model.columns[p.col];
       const where = `${c.id ? `${c.n != null ? `act ${c.n}` : c.label}` : c.label.toLowerCase()}, row ${b.label}`;
-      return `<g class="plus" data-new="scene" data-lane="${i}" data-col="${p.col}" tabindex="0" role="button" aria-label="${esc(`Add a scene: ${where}`)}" transform="translate(${p.x},${p.y})">` +
-        `<rect width="${p.w}" height="${p.h}" rx="7"/><text x="${p.w / 2}" y="${p.h / 2 + 4.5}">+ scene</text></g>`;
+      const attrs = p.after ? `data-after="${esc(p.after)}"` : `data-lane="${i}" data-col="${p.col}"`;
+      return `<g class="plus" data-new="scene" ${attrs} tabindex="0" role="button" aria-label="${esc(p.after ? `Add the scene after ${G.name(p.after)}` : `Add a scene: ${where}`)}" transform="translate(${p.x},${p.y})">` +
+        `<rect width="${p.w}" height="${p.h}" rx="7"/><text x="${p.w / 2}" y="${p.h / 2 + 4.5}">${p.after ? "+ next scene" : "+ scene"}</text></g>`;
     }).join("");
     out.push(`<g class="lane${i % 2 ? " odd" : ""}"><rect class="lane-bg" x="${lay.margin}" y="${b.y}" width="${lay.width - 2 * lay.margin}" height="${b.h}" rx="10"/>` +
       wrap(b.label, 14, 2).map((l, j) => `<text class="lane-name" x="${lay.margin + 12}" y="${b.y + 24 + j * 17}">${esc(l)}</text>`).join("") +
@@ -593,7 +601,7 @@ export function storyOutline(G, model, ui) {
     out.push(`<section class="o-col${c.id ? "" : " no-act"}"${c.id ? ` data-card="1"` : ""}>`);
     out.push(`<h3>${c.id ? `<button type="button" class="o-act ${ui.sel === c.id ? "sel" : ""}" data-sel="${esc(c.id)}" data-id="${esc(c.id)}">${c.n != null ? `<span class="o-n">Act ${esc(c.n)}</span>` : ""}${esc(c.label)}</button>${issueBadge(ui.issues.get(c.id))}` : esc(c.label)}</h3>`);
     if (!items.length) out.push(`<p class="hint">No scene starts here.</p>`);
-    const plus = (lane) => (ui.edit ? `<li class="o-plus">${newBtn("scene", "scene in this row", { col: i, lane }, "soft")}</li>` : "");
+    const plus = (lane) => (ui.edit ? `<li class="o-plus">${newBtn("scene", model.acts.length ? "scene in this row" : "next scene in this row", { col: i, lane }, "soft")}</li>` : "");
     let lane = null;
     for (const it of items) {
       if (it.lane !== lane) {
@@ -615,7 +623,7 @@ export function storyOutline(G, model, ui) {
         }).join(" or ")}`).join("; ")}</div>` : "") + `</li>`);
     }
     if (lane !== null) out.push(`${plus(lane)}</ul>`);
-    if (ui.edit) out.push(`<p class="o-tools">${newBtn("scene", c.id ? "scene in this act" : "scene", { col: i })}</p>`);
+    if (ui.edit && c.id) out.push(`<p class="o-tools">${newBtn("scene", "scene in this act", { col: i })}</p>`);
     out.push(`</section>`);
   });
   out.push(`</div>`);

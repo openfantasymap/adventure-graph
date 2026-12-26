@@ -53,7 +53,7 @@ export function handle(G, id) {
 }
 
 /** In edit mode: a "+ <what>" button; `data` becomes data-* attributes the editor reads. */
-export function newBtn(kind, label, data = {}, extra = "") {
-  const attrs = Object.entries(data).map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
+export function newBtn(kind, label, data = {}, extra = "", title = "") {
+  const attrs = Object.entries(data).map(([k, v]) => ` data-${k}="${esc(v)}"`).join("") + (title ? ` title="${esc(title)}"` : "");
   return `<button type="button" class="new-btn${extra ? " " + extra : ""}" data-new="${esc(kind)}"${attrs}><span aria-hidden="true">+</span> ${esc(label)}</button>`;
 }

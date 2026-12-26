@@ -123,7 +123,7 @@ function secretCard(G, s, ui) {
     (hiders.length ? `<p class="s-hid">Kept by ${hiders.map((h) => chip(G, h)).join(" ")}</p>` : "") +
     (cc.sources.length ? `<ul class="clue-list">${cc.sources.sort((a, b) => (G.kind(a) === "check") - (G.kind(b) === "check") || (G.name(a) < G.name(b) ? -1 : 1)).map((c) => clueRow(G, c, ui)).join("")}</ul>`
       : `<p class="none">${ui.gm ? "No clue leads here yet." : "No clue found yet."}</p>`) +
-    (ui.edit ? `<div class="card-tools">${newBtn("clue", "clue", { secret: s })}${newBtn("check", "rules check", { secret: s }, "soft")}</div>` : "") + `</article>`;
+    (ui.edit ? `<div class="card-tools">${newBtn("clue", "clue", { secret: s })}${newBtn("check", "rules check", { secret: s }, "soft", "An optional SRD 5.2.1 ability check that can reveal the secret")}</div>` : "") + `</article>`;
 }
 
 // ------------------------------------------------------------------ cast --
