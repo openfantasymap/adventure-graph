@@ -203,3 +203,36 @@ def test_use_is_checked():
     from adventure_graph.model import ModelError, validate_document
     with pytest.raises(ModelError, match="use is one of"):
         validate_document(_citing("private", use="quoted"))
+
+
+# ------------------------------------------------------------------ works: one book, several listings
+
+
+def test_a_source_naming_a_work_opens_for_whoever_holds_the_work():
+    doc = json.loads(json.dumps(HEIST))
+    [src] = [s for s in doc["adventure"]["sources"] if s.get("licence") == "commercial"]
+    src["workId"] = "work:gilded-lantern-heist"
+    doc["adventure"]["sharing"] = "verified-owners"
+    # the work, held through another store's listing (the application adds the work it vouches for)
+    itch_buyer = Caller.of("u-itch", ["itchio:77", "work:gilded-lantern-heist"])
+    with api.load_document(doc, caller=itch_buyer) as a:
+        assert a.withheld == []
+    # the listing alone is not the work any more: the source asks for the work
+    with pytest.raises(AccessDenied) as e:
+        api.load_document(doc, caller=Caller.of("u-dt", ["drivethrurpg:999001"]))
+    assert e.value.missing == ["work:gilded-lantern-heist"]
+    from adventure_graph.model import ModelError, validate_document
+    bad = json.loads(json.dumps(doc))
+    [s] = [s for s in bad["adventure"]["sources"] if s.get("licence") == "commercial"]
+    s["workId"] = "gilded"
+    with pytest.raises(ModelError, match="workId"):
+        validate_document(bad)
+
+
+def test_marketplaces_keep_the_publisher():
+    t = StubTransport({ITCH_OWNED_KEYS: [{"owned_keys": [
+        {"game_id": 5, "purchase_id": 1, "game": {"title": "Zine", "user": {"username": "maker", "display_name": "Maker Press"}}}]},
+        {"owned_keys": []}]})
+    assert [p.publisher for p in ItchClient(t).products("t")] == ["Maker Press"]
+    d = StubTransport({DriveThruRPGClient.library_url: [{"products": [{"id": 1, "title": "T", "publisher": "Fictive Press"}]}]})
+    assert [p.publisher for p in DriveThruRPGClient(d).products("t")] == ["Fictive Press"]

@@ -204,6 +204,12 @@ in that source: `orp:attestedIn` the source, an `orp:PageSelector` (`orp:pageSta
 [OnToRag](https://github.com/openfantasymap/ontorag-mcp) pack built from it (one pack per source
 book); `dataset` and `datasetVisibility` say where that pack's dataset lives.
 
+`workId` (optional, `work:<slug>`) names the **work**: the book itself, which may be sold on several
+stores (the core book on DriveThruRPG and on itch.io). A source naming a work is opened by whoever
+holds the work through any of its listings (the application vouches for it, putting the work among
+the caller's products); a source with only a `productId` is checked against that productId, as
+before. Relations between works (an expansion `requires` its core) are never access control.
+
 `use` says what the adventure takes from the source:
 
 - `derived` (the default): the adventure holds text made from it (a platform adventure written

@@ -17,6 +17,12 @@ Every published work an adventure draws on is a **source** (``adventure.sources`
 from it (one pack per source book), so the GM view can link a node to its passage. A node names
 its source in ``provenance.source`` (and the passage in page/pageLabel/section/chunk).
 
+``workId`` (optional) names the **work** the listing belongs to: the book itself, sold on one store or
+several (the core on DriveThruRPG, the same PDF on itch.io). When a source names a work, holding the
+work opens it (the application puts the works a caller holds among ``Caller.products``, next to the
+productIds); a source with a productId only is checked against that productId, as before. Works are
+never closed over relations (an expansion does not grant its core book).
+
 ``use`` says what the adventure takes from the source. ``derived`` (the default): it holds text
 made from it, so a commercial one makes the adventure ``entitled``. ``reference``: it only **cites**
 it (a book, a page, a section; "see p. 42"), with no text of it in its nodes. A reference copies
@@ -56,7 +62,7 @@ TIERS = ("public", "private", "entitled")
 SHARING = ("personal", "verified-owners")
 PLATFORMS = ("drivethrurpg", "itchio", "open", "own")
 SOURCE_KEYS = ("id", "platform", "productId", "packId", "title", "publisher", "licence", "url", "dataset",
-               "datasetVisibility", "use")
+               "datasetVisibility", "use", "workId")
 USES = ("derived", "reference")
 DATASET_VISIBILITY = ("private", "public", "unknown")
 # A directory tree holding this file is a public location: nothing private, entitled or
@@ -117,6 +123,12 @@ def commercial_sources(adv: dict) -> dict[str, dict]:
             if s.get("licence") == "commercial" and use_of(s) == "derived"}
 
 
+def entitlement_key(source: dict) -> str:
+    """What a caller must hold to open a commercial source: its work when it names one, else its
+    productId."""
+    return source.get("workId") or source["productId"]
+
+
 def referenced_sources(adv: dict) -> dict[str, dict]:
     """The commercial sources the adventure only cites (``use: reference``): no text of theirs."""
     return {s["id"]: s for s in adv.get("sources") or []
@@ -142,6 +154,8 @@ def validate_sources(adv: dict, nodes: list[dict], problems: list[str]) -> None:
             problems.append(f"{where}: licence is open or commercial")
         if s.get("licence") == "commercial" and not s.get("productId"):
             problems.append(f"{where}: a commercial source needs its marketplace productId")
+        if s.get("workId") is not None and not (isinstance(s["workId"], str) and s["workId"].startswith("work:")):
+            problems.append(f"{where}: workId is 'work:<slug>'")
         if s.get("use") is not None and s["use"] not in USES:
             problems.append(f"{where}: use is one of {USES}")
         if s.get("datasetVisibility") is not None and s["datasetVisibility"] not in DATASET_VISIBILITY:
@@ -170,11 +184,11 @@ def authorise(adv: dict, caller: Caller) -> None:
             and caller.user != adv["owner"]:
         raise AccessDenied(f"'{title}' is derived from a purchased product for its owner's personal use; it is "
                            f"not shared (sharing: personal).", tier=tier)
-    need = {s["productId"] for s in commercial_sources(adv).values()}
+    need = {entitlement_key(s) for s in commercial_sources(adv).values()}
     if tier == "entitled" and need - caller.products:
         missing = need - caller.products
-        names = ", ".join(sorted(f"{s.get('title') or s['id']} ({s['productId']})"
-                                 for s in commercial_sources(adv).values() if s["productId"] in missing))
+        names = ", ".join(sorted(f"{s.get('title') or s['id']} ({entitlement_key(s)})"
+                                 for s in commercial_sources(adv).values() if entitlement_key(s) in missing))
         raise AccessDenied(f"'{title}' is derived from commercial content the caller is not entitled to: "
                            f"{names}. The purchase must be verified by the platform first.",
                            missing=missing, tier=tier)
@@ -182,7 +196,7 @@ def authorise(adv: dict, caller: Caller) -> None:
 
 def withheld_sources(adv: dict, caller: Caller) -> set[str]:
     """Source ids whose nodes the caller may not see."""
-    return {sid for sid, s in commercial_sources(adv).items() if s["productId"] not in caller.products}
+    return {sid for sid, s in commercial_sources(adv).items() if entitlement_key(s) not in caller.products}
 
 
 def visible_document(doc: dict, caller: Caller) -> tuple[dict, list[str]]:

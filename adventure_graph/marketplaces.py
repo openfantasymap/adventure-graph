@@ -45,6 +45,7 @@ class Product:
     # DriveThruRPG's library API gives none today (an application may read one it is given)
     classification: str = ""
     kind: str = ""
+    publisher: str = ""        # itch.io: the game's user (display name); DriveThruRPG: publisher.name
 
     @property
     def product_id(self) -> str:
@@ -109,7 +110,8 @@ class ItchClient:
                     continue
                 p = Product("itchio", str(gid), g.get("title", ""), g.get("url", ""),
                             purchased=k.get("purchase_id") is not None,
-                            classification=str(g.get("classification") or ""), kind=str(g.get("type") or ""))
+                            classification=str(g.get("classification") or ""), kind=str(g.get("type") or ""),
+                            publisher=str((g.get("user") or {}).get("display_name") or (g.get("user") or {}).get("username") or ""))
                 if p.product_id not in best or (p.purchased and not best[p.product_id].purchased):
                     best[p.product_id] = p
         return [best[k] for k in sorted(best)]
@@ -134,7 +136,8 @@ class DriveThruRPGClient:
             if not items:
                 break
             out += [Product("drivethrurpg", str(p["id"]), p.get("title", ""), p.get("url", ""),
-                            classification=str(p.get("classification") or ""), kind=str(p.get("kind") or ""))
+                            classification=str(p.get("classification") or ""), kind=str(p.get("kind") or ""),
+                            publisher=str(p.get("publisher") or ""))
                     for p in items]
         return sorted(set(out), key=lambda p: p.product_id)
 
