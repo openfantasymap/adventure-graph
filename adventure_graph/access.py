@@ -11,15 +11,24 @@ Every published work an adventure draws on is a **source** (``adventure.sources`
 
     {"id": "lantern-heist", "platform": "drivethrurpg" | "itchio" | "open" | "own",
      "productId": "drivethrurpg:999001", "packId": "fictive-lantern-heist", "title": ..., "publisher": ...,
-     "licence": "open" | "commercial", "url": ...}
+     "licence": "open" | "commercial", "url": ..., "use": "derived" | "reference"}
 
 ``productId`` is the marketplace's id, namespaced by platform; ``packId`` the OnToRag pack built
 from it (one pack per source book), so the GM view can link a node to its passage. A node names
 its source in ``provenance.source`` (and the passage in page/pageLabel/section/chunk).
 
+``use`` says what the adventure takes from the source. ``derived`` (the default): it holds text
+made from it, so a commercial one makes the adventure ``entitled``. ``reference``: it only **cites**
+it (a book, a page, a section; "see p. 42"), with no text of it in its nodes. A reference copies
+nothing, so it is allowed anywhere, a public adventure too, and opens for everyone: what a
+reader without the book cannot see is the book itself (its passages), which is the application's
+to withhold. A node citing a reference whose own provenance says ``licence: commercial`` is
+derived text all the same (rule 5).
+
 The rules, applied by :func:`authorise` before anything is read:
 
-1. A graph with any commercial source is never ``public``; its tier defaults to ``entitled``.
+1. A graph with any commercial source it is **derived** from is never ``public``; its tier defaults
+   to ``entitled``. A commercial **reference** changes nothing (it is not "commercial content").
 2. ``entitled``: the caller must hold every commercial source's productId (all of them: holding a
    supplement does not grant its core book, as in OnToRag, and nothing is closed over ``requires``).
 3. ``private``: the caller must be the owner. Nodes of a commercial source the owner does not
@@ -47,7 +56,8 @@ TIERS = ("public", "private", "entitled")
 SHARING = ("personal", "verified-owners")
 PLATFORMS = ("drivethrurpg", "itchio", "open", "own")
 SOURCE_KEYS = ("id", "platform", "productId", "packId", "title", "publisher", "licence", "url", "dataset",
-               "datasetVisibility")
+               "datasetVisibility", "use")
+USES = ("derived", "reference")
 DATASET_VISIBILITY = ("private", "public", "unknown")
 # A directory tree holding this file is a public location: nothing private, entitled or
 # commercial-sourced is ever written under it (this repository has one at its root).
@@ -96,8 +106,21 @@ def tier_of(adv: dict) -> str:
     return "entitled" if commercial_sources(adv) else "public"
 
 
+def use_of(source: dict) -> str:
+    return source.get("use") or "derived"
+
+
 def commercial_sources(adv: dict) -> dict[str, dict]:
-    return {s["id"]: s for s in adv.get("sources") or [] if s.get("licence") == "commercial"}
+    """The commercial sources the adventure holds text from (``use: derived``, the default): the
+    ones that decide its tier, who opens it and which nodes are withheld."""
+    return {s["id"]: s for s in adv.get("sources") or []
+            if s.get("licence") == "commercial" and use_of(s) == "derived"}
+
+
+def referenced_sources(adv: dict) -> dict[str, dict]:
+    """The commercial sources the adventure only cites (``use: reference``): no text of theirs."""
+    return {s["id"]: s for s in adv.get("sources") or []
+            if s.get("licence") == "commercial" and use_of(s) == "reference"}
 
 
 def validate_sources(adv: dict, nodes: list[dict], problems: list[str]) -> None:
@@ -119,11 +142,14 @@ def validate_sources(adv: dict, nodes: list[dict], problems: list[str]) -> None:
             problems.append(f"{where}: licence is open or commercial")
         if s.get("licence") == "commercial" and not s.get("productId"):
             problems.append(f"{where}: a commercial source needs its marketplace productId")
+        if s.get("use") is not None and s["use"] not in USES:
+            problems.append(f"{where}: use is one of {USES}")
         if s.get("datasetVisibility") is not None and s["datasetVisibility"] not in DATASET_VISIBILITY:
             problems.append(f"{where}: datasetVisibility is one of {DATASET_VISIBILITY}")
     if commercial_sources(adv) and tier == "public":
-        problems.append("adventure.tier is 'public' but the adventure has a commercial source: "
-                        "a graph derived from a commercial product is 'entitled' (or 'private')")
+        problems.append("adventure.tier is 'public' but the adventure is derived from a commercial source: "
+                        "a graph derived from a commercial product is 'entitled' (or 'private'); "
+                        "a source it only cites is `use: reference`")
     if adv.get("sharing") is not None and adv["sharing"] not in SHARING:
         problems.append(f"adventure.sharing is one of {SHARING}")
     if tier == "private" and not adv.get("owner"):

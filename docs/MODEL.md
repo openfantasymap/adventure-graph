@@ -175,6 +175,20 @@ in that source: `orp:attestedIn` the source, an `orp:PageSelector` (`orp:pageSta
 [OnToRag](https://github.com/openfantasymap/ontorag-mcp) pack built from it (one pack per source
 book); `dataset` and `datasetVisibility` say where that pack's dataset lives.
 
+`use` says what the adventure takes from the source:
+
+- `derived` (the default): the adventure holds text made from it (a platform adventure written
+  from a book, a clone of one). A commercial `derived` source makes the adventure `entitled`.
+- `reference`: the adventure only **cites** it: a node names the book, its page and section ("see
+  p. 42"), with no text of the book in it. A reference copies nothing, so it is allowed in any
+  adventure, a public one too, and it opens for everyone. What a reader without the book does not
+  get is the book itself (its passages, from its index): that is the application's to withhold.
+
+```json
+{"id": "book-lantern", "platform": "drivethrurpg", "productId": "drivethrurpg:999001",
+ "title": "The Gilded Lantern Heist", "licence": "commercial", "use": "reference"}
+```
+
 ## 6. Visibility tiers and entitlements
 
 | `adventure.tier` | who may open it |
@@ -185,8 +199,9 @@ book); `dataset` and `datasetVisibility` say where that pack's dataset lives.
 
 The rules (`adventure_graph/access.py`):
 
-1. **A commercial-sourced graph is never public.** With a commercial source the tier defaults to
-   `entitled`; `tier: public` with one is a validation error.
+1. **A commercial-sourced graph is never public.** With a commercial source it is derived from
+   (`use: derived`, the default) the tier defaults to `entitled`; `tier: public` with one is a
+   validation error. A commercial `reference` (a citation) does not count: it holds no text.
 2. **`entitled` is personal use.** Marketplaces such as DriveThruRPG let a user's purchases be read
    through their API for that user's own use, so a graph or an index derived from a purchased product
    serves the user who bought it (`owner`, `sharing: personal`, the default). With
@@ -209,8 +224,9 @@ The rules (`adventure_graph/access.py`):
    whose `datasetVisibility` is `public` or unknown. A commercial source with no dataset at all (a
    book the GM has not indexed) is not flagged: there is nothing that could be public.
 
-Checks: `commercial_in_public` (a public graph with commercial-sourced text) and
-`commercial_dataset_public` are errors.
+Checks: `commercial_in_public` (a public graph with commercial-sourced text: a derived source, a
+node citing one, or a node whose own `provenance.licence` is `commercial`, whatever it cites) and
+`commercial_dataset_public` are errors. A node that only cites a reference source raises neither.
 
 ## 7. Checks
 

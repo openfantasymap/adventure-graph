@@ -18,7 +18,8 @@ clue_no_target             warning   a clue that points to no secret and leads t
 requirement_unrevealable   warning   a scene requires a clue that nothing reveals
 dangling_ref               error     a [[link]], a *Ref field or visible_to names no node
 gm_leak                    error     GM-only content reachable from a players-visible node
-commercial_in_public       error     a public adventure holds commercial-sourced content
+commercial_in_public       error     a public adventure holds commercial-sourced content (a derived source;
+                                     a source it only cites, use: reference, is not content)
 commercial_dataset_public  error     a commercial source names a dataset (repo or pack) not known private
 missing_translation        info      a players-visible text lacks one of the adventure's languages
 =========================  ========  ===========================================================

@@ -141,3 +141,62 @@ def test_drivethrurpg_client_is_an_interface_over_a_stub():
     t = StubTransport({DriveThruRPGClient.library_url: [{"products": [{"id": 999001, "title": "The Gilded Lantern Heist"}]}]})
     assert [p.product_id for p in DriveThruRPGClient(t).products("tok")] == ["drivethrurpg:999001"]
     assert all(not url.startswith("http") for url, _ in t.calls)    # no real endpoint is ever called
+
+
+# ------------------------------------------------------------------ references: citing a book
+
+
+def _citing(tier: str, *, node_licence: str | None = None, use: str = "reference") -> dict:
+    prov = {"source": "book-lantern", "pageLabel": "42", "section": "The Vault"}
+    if node_licence:
+        prov["licence"] = node_licence
+    return {
+        "format": "ofm-adventure/1",
+        "adventure": {"id": "cites", "title": {"en": "My own heist"}, "languages": ["en"], "tier": tier,
+                      "owner": "u-writer", "licence": "CC0-1.0",
+                      "sources": [{"id": "book-lantern", "platform": "drivethrurpg", "productId": "drivethrurpg:999001",
+                                   "title": "The Gilded Lantern Heist", "licence": "commercial", "use": use}]},
+        "nodes": [{"id": "vault", "kind": "scene", "name": {"en": "The vault"}, "visibility": "players",
+                   "data": {"start": True}, "text": {"en": "My own words: see the book."}, "provenance": prov}],
+        "edges": [],
+    }
+
+
+def test_a_reference_is_allowed_in_a_public_adventure_and_opens_for_everyone():
+    from adventure_graph import checks as C
+    from adventure_graph.access import commercial_sources, referenced_sources, tier_of
+    doc = _citing("public")
+    adv = doc["adventure"]
+    assert commercial_sources(adv) == {} and list(referenced_sources(adv)) == ["book-lantern"]
+    assert tier_of({k: v for k, v in adv.items() if k != "tier"}) == "public"
+    for who in (Caller.anonymous(), STRANGER, BUYER):
+        with api.load_document(doc, caller=who) as a:
+            assert a.withheld == [] and a.describe("vault")["node"]["provenance"]["pageLabel"] == "42"
+            kinds = {i["kind"] for i in C.evaluate(a.store)}
+            assert "commercial_in_public" not in kinds and "commercial_dataset_public" not in kinds
+    with api.load_document(doc, caller=STRANGER) as a:
+        a.export(public=True)          # nothing commercial in it: a citation is not content
+
+
+def test_derived_text_is_caught_whatever_it_cites():
+    from adventure_graph import checks as C
+    # a node whose own provenance says commercial text, under a reference: still commercial
+    with api.load_document(_citing("public", node_licence="commercial"), caller=BUYER) as a:
+        bad = [i for i in C.evaluate(a.store) if i["kind"] == "commercial_in_public"]
+        assert [i["nodes"] for i in bad] == [["vault"]]
+        with pytest.raises(AccessDenied):
+            a.export(public=True)
+    # the same source as derived (the default): never public, and entitled by default
+    from adventure_graph.model import ModelError, validate_document
+    with pytest.raises(ModelError, match="derived from a commercial source"):
+        validate_document(_citing("public", use="derived"))
+    d = _citing("public", use="derived")
+    d["adventure"].pop("tier")
+    from adventure_graph.access import tier_of
+    assert tier_of(d["adventure"]) == "entitled"
+
+
+def test_use_is_checked():
+    from adventure_graph.model import ModelError, validate_document
+    with pytest.raises(ModelError, match="use is one of"):
+        validate_document(_citing("private", use="quoted"))

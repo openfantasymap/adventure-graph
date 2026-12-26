@@ -146,6 +146,18 @@ for (const ops of batch) {
   expect("commercial_dataset_public: for a dataset not known private", k({ ...base, dataset: "github:someone/index" }) && k({ ...base, packId: "p" }));
   expect("commercial_dataset_public: not for a private dataset", !k({ ...base, packId: "p", dataset: "github:someone/index", datasetVisibility: "private" }));
 }
+{
+  // a book only cited (use: reference) is not commercial content: no issue in a public adventure
+  const cite = { id: "book-x", platform: "drivethrurpg", productId: "drivethrurpg:1", licence: "commercial", use: "reference", title: "X" };
+  const n0 = doc.nodes[0];
+  const cited = { ...doc, adventure: { ...doc.adventure, tier: "public", sources: [cite] },
+    nodes: doc.nodes.map((n) => (n.id === n0.id ? { ...n, provenance: { source: "book-x", pageLabel: "42" } } : n)) };
+  expect("a cited book (use: reference) is allowed in a public adventure", !evaluate(cited).some((i) => i.kind === "commercial_in_public"));
+  const derived = { ...cited, adventure: { ...cited.adventure, sources: [{ ...cite, use: "derived" }] } };
+  expect("a derived book in a public adventure is commercial_in_public", evaluate(derived).some((i) => i.kind === "commercial_in_public" && i.nodes[0] === n0.id));
+  const own = { ...cited, nodes: cited.nodes.map((n) => (n.id === n0.id ? { ...n, provenance: { ...n.provenance, licence: "commercial" } } : n)) };
+  expect("text marked commercial under a reference is still commercial_in_public", evaluate(own).some((i) => i.kind === "commercial_in_public" && i.nodes[0] === n0.id));
+}
 // GM-only text copied into players' text is an error the editor refuses
 const leak = O.applyOps(doc, O.updateOps(doc, clue1.id, { text: { en: `Players read: ${clue1.gm.behind.en}` } }).ops).doc;
 expect("copying GM-only text into players' text is a gm_leak error", evaluate(leak).some((i) => i.kind === "gm_leak" && i.severity === "error" && i.nodes[0] === clue1.id));

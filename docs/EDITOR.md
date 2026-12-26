@@ -24,7 +24,9 @@ document, `?edit&new` on a blank one. It is opt-in and for the GM only: the play
   string) and `provenance.section` (a heading path, `Part 1 > The Lamp Room`): an `update_node` of
   `provenance`, undone like any other edit; None removes all three. A book that is not a source yet
   is added by the host (`source-add`, below), never by an operation: the adventure's sources are the
-  host's to change. With a host and a source that has a `productId` or a `packId`, **Look it up in
+  host's to change. A host adds a book the GM writes from as a citation (`use: reference`: no text of
+  it in the adventure, so nothing about the adventure's tier changes) unless it knows the text is
+  derived from it (gm-central's platform adventures). With a host and a source that has a `productId` or a `packId`, **Look it up in
   your book** asks the host for the passages (`source-lookup`); the host shows them in its own page.
   The players' view and Try as a player never show the field. Its labels follow the host's
   language (`books.lang`: `en`, `it`); the rest of the editor stays in English.
