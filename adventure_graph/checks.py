@@ -22,6 +22,8 @@ commercial_in_public       error     a public adventure holds commercial-sourced
                                      a source it only cites, use: reference, is not content)
 commercial_dataset_public  error     a commercial source names a dataset (repo or pack) not known private
 missing_translation        info      a players-visible text lacks one of the adventure's languages
+source_other_ruleset       info      a book from another ruleset: a source whose ruleset is neither one of the
+                                     adventure's nor compatible with them (silent with multiRuleset, or no ruleset)
 =========================  ========  ===========================================================
 
 Every check is one or a few Cypher statements. Only two steps happen in Python: reachability
@@ -43,6 +45,7 @@ SEVERITY = {
     "unreachable_scene": "warning", "npc_nowhere": "warning", "npc_offstage": "info",
     "handout_no_recipient": "warning", "clue_no_target": "warning", "requirement_unrevealable": "warning",
     "dangling_ref": "error", "gm_leak": "error", "commercial_in_public": "error", "commercial_dataset_public": "error", "missing_translation": "info",
+    "source_other_ruleset": "info",
 }
 ABOUT = {
     "three_clue_rule": "A discoverable secret (visibility players or pcs, no parts of its own) has fewer than "
@@ -63,6 +66,9 @@ ABOUT = {
                                  "that is public, or not known to be private: commercial datasets live only in "
                                  "private repositories. A source with no dataset is not flagged.",
     "missing_translation": "A players-visible name or text lacks one of adventure.languages.",
+    "source_other_ruleset": "A book from another ruleset: a source (cited or derived) whose ruleset is neither one "
+                            "of adventure.rulesets nor compatible with them. A note, never an error: citing it "
+                            "works. Silent when the adventure has no ruleset or is multiRuleset.",
 }
 THREE = 3
 LEAK_MIN = 24  # characters of GM-only text that, copied into players' text, count as a leak
@@ -319,11 +325,27 @@ def _commercial(store: Store, adv: dict) -> list[dict]:
     return out
 
 
+def _rulesets(store: Store, adv: dict) -> list[dict]:
+    """A book from another ruleset (rulesets.py): a note per source, on the nodes that cite it."""
+    from .rulesets import other_ruleset_sources, rulesets_of
+    out = []
+    mine = ", ".join(rulesets_of(adv))
+    for sid, s in sorted(other_ruleset_sources(adv).items()):
+        nodes = [r["id"] for r in store.run("MATCH (n:Node) WHERE n.prov_source = $sid RETURN n.id AS id ORDER BY id",
+                                            sid=sid)]
+        out.append(_issue("source_other_ruleset", nodes,
+                          f"“{s.get('title') or sid}” is a book from another ruleset ({s['ruleset']}); this adventure "
+                          f"is for {mine}. Citing it works: if the table mixes rulesets on purpose, say the adventure "
+                          f"uses more than one (multiRuleset) and this note goes away.", extra=sid))
+    return out
+
+
 def evaluate(store: Store) -> list[dict]:
     """Every issue, without writing them (reachability's scratch marks are removed again)."""
     adv = json.loads(store.value("MATCH (a:Adventure) RETURN a.meta") or "{}")
     issues = (_three_clue(store) + _reachability(store) + _npcs(store) + _simple(store)
-              + _links_and_leaks(store, adv.get("languages") or ["en"]) + _commercial(store, adv))
+              + _links_and_leaks(store, adv.get("languages") or ["en"]) + _commercial(store, adv)
+              + _rulesets(store, adv))
     return sorted({i["id"]: i for i in issues}.values(), key=lambda i: i["id"])
 
 

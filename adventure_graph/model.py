@@ -20,7 +20,8 @@ import re
 from typing import Any
 
 FORMAT = "ofm-adventure/1"
-FORMAT_REVISION = "1.1"  # 1.1: the honour kind
+FORMAT_REVISION = "1.2"  # 1.1: the honour kind; 1.2: adventure.rulesets, multiRuleset (MODEL.md §5.1)
+BASE_REVISION = "1.1"    # what a document that uses nothing of 1.2 says (interchange.revision_of)
 
 # kind -> Relate label. Every adventure node also carries the label :Node.
 KINDS: dict[str, str] = {
@@ -373,7 +374,9 @@ def validate_document(doc: dict) -> None:
     if not langs or not all(isinstance(x, str) and LANG_RE.match(x) for x in langs):
         problems.append("adventure.languages lists two-letter language codes")
     from .access import validate_sources
+    from .rulesets import validate_rulesets
     validate_sources(adv, doc.get("nodes", []), problems)
+    validate_rulesets(adv, problems)
     seen: set[str] = set()
     for n in doc.get("nodes", []):
         validate_node(n, problems)

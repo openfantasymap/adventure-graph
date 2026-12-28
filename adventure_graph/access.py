@@ -62,7 +62,7 @@ TIERS = ("public", "private", "entitled")
 SHARING = ("personal", "verified-owners")
 PLATFORMS = ("drivethrurpg", "itchio", "open", "own")
 SOURCE_KEYS = ("id", "platform", "productId", "packId", "title", "publisher", "licence", "url", "dataset",
-               "datasetVisibility", "use", "workId")
+               "datasetVisibility", "use", "workId", "ruleset")
 USES = ("derived", "reference")
 DATASET_VISIBILITY = ("private", "public", "unknown")
 # A directory tree holding this file is a public location: nothing private, entitled or

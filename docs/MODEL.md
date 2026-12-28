@@ -23,7 +23,8 @@ the user to change.
  "revision": "1.0",
  "adventure": { "id": "crooked-milestone", "title": {"en": "The Crooked Milestone", "it": "Il Miliario Storto"},
                 "version": "1", "languages": ["en", "it"], "tier": "public", "licence": "CC-BY-4.0",
-                "credits": [...], "sources": [...], "systems": ["srd-5.2.1"] },
+                "credits": [...], "sources": [...], "systems": ["srd-5.2.1"],
+                "rulesets": ["dnd-5.2"], "multiRuleset": false },
  "nodes": [ { "id": "c_beast", "kind": "clue", "name": {...}, "text": {...}, "visibility": "players",
               "disclosure": "revealed", "data": {"subject": "beast"},
               "gm": {"truth": "false", "behind": {"en": "There is no beast...", "it": "..."}},
@@ -39,7 +40,10 @@ the user to change.
 optional fields, new kinds, new relationship types. A reader of 1.x reads 1.y and treats an unknown
 kind or relationship type as a generic node or link. A breaking change is `ofm-adventure/2`.
 `adventure.version` is the adventure's own version (what a Tabula entry may pin, §6).
-Revision **1.1** adds the `honour` kind (§2.3).
+Revision **1.1** adds the `honour` kind (§2.3). Revision **1.2** adds the adventure's rulesets
+(§5.1): `adventure.rulesets`, `multiRuleset`, `compatibleRulesets` and `sources[].ruleset`. A document
+says `1.2` only when it uses one of them: a file with no ruleset is written exactly as before
+(`interchange.revision_of`), so nothing that existed changes by a byte.
 
 ## 2. Nodes
 
@@ -224,6 +228,56 @@ before. Relations between works (an expansion `requires` its core) are never acc
  "title": "The Gilded Lantern Heist", "licence": "commercial", "use": "reference"}
 ```
 
+### 5.1 Rulesets
+
+*Added in revision 1.2.* An adventure may say which game it is written for:
+
+```json
+"rulesets": ["dnd-5.2", "gmc:savage-worlds"], "multiRuleset": false, "compatibleRulesets": ["dnd-5e-2014"]
+```
+
+| field | | |
+|---|---|---|
+| `rulesets` | optional | ruleset ids. The **first is the main ruleset**, the others are additional. Absent (or empty): the adventure is for **any ruleset**, which is what every adventure was before 1.2. At most 12, each once. |
+| `multiRuleset` | default `false` | the GM mixes rulesets on purpose (a multi-ruleset table): books of every ruleset belong in it. Written only when `true`. |
+| `compatibleRulesets` | optional | the rulesets whose books the adventure's rulesets may also use (one step, directional: a D&D 5.2 table may use the 2014 books). Not the GM's choice: the **application** that knows the rulesets writes it next to `rulesets` and keeps it current. Dropped when there is no ruleset. |
+| `sources[].ruleset` | optional | the ruleset a source's book belongs to, as the application says. A source without it is a book nobody assigned yet: never "another ruleset". |
+
+* **The ids are the application's.** This library gives them no meaning and keeps no list. gm-central's
+  are Tabula's system model ids (`dnd-5.2`, `blades`), `aotm:<slug>` for a system AOTM has a sheet of
+  and Tabula no model (`aotm:coc7`), and `gmc:<slug>` for a ruleset its editors made
+  (`gmc:savage-worlds`). The shape is `[a-z0-9][a-z0-9_.-]*`, optionally `<namespace>:` before it.
+* **`rulesets` is not `systems`.** `adventure.systems` lists the **rules-content packs** the
+  adventure's own rules nodes use: what a `check`, `statblock` or `ruleset` node names in `system`
+  (`srd-5.2.1`, §2.2), a subgraph a table may drop. `rulesets` says which game the adventure is
+  prepared for, and so which books an application offers while it is written. Both are kept, and an
+  adventure may have either, both or neither. A rules pack is one edition of one text (the SRD
+  5.2.1); a ruleset is the game (D&D 5e, 2024 rules), with all its books.
+* **A soft filter, never a rule.** The library refuses nothing because of a ruleset: any book may be
+  a source of any adventure. An application uses `rulesets` to *offer* the right books first
+  (gm-central's book picker, lookups and AI help; its ECOSYSTEM.md §7.15), and the GM opts out with
+  `multiRuleset`.
+* **One check, a note:** `source_other_ruleset` (§7), severity `info`. For each source (cited or
+  derived, open or commercial) whose `ruleset` is neither one of `rulesets` nor one of
+  `compatibleRulesets`: "a book from another ruleset", on the nodes that cite it. Silent when the
+  adventure has no ruleset, when `multiRuleset` is true, and for sources with no `ruleset`. Being
+  `info`, it never refuses an edit (§8).
+* **The templates have no ruleset** (they are system-neutral; the GM picks one when making an
+  adventure from one). **The Crooked Milestone has none either**: it plays at any table, and keeps
+  `systems: ["srd-5.2.1"]` for its optional rules checks, which a table on another game drops.
+  Giving it `rulesets: ["dnd-5.2"]` would narrow a GM's books to D&D for an adventure written for
+  "a market town of any fantasy world".
+* **As linked data.** The library has no JSON-LD export. An application that writes one uses
+  rpg-schema's existing term: the adventure is an `rpg:World` (rpg-schema: "a
+  world/setting/campaign universe", a `schema:CreativeWork`) and each of `rulesets` is
+  `rpg:worldUsesRuleSet` ("declares which rulesets are used in a world/campaign"). Not
+  `rpg:usesRuleSet` (its domain is `rpg:Actor`: a character's sheet) and not `rpg:definedInRuleSet`
+  (a rule term's definition). rpg-schema has no term for "the first is the main one" or for
+  `multiRuleset`; an application keeps those in its own namespace.
+
+`adventure_graph/rulesets.py` has the few functions (`rulesets_of`, `main_ruleset`, `accepted`,
+`other_ruleset_sources`); `web/checks.js` ports them for the viewer.
+
 ## 6. Visibility tiers and entitlements
 
 | `adventure.tier` | who may open it |
@@ -282,6 +336,7 @@ As Cypher, inside the store, results stored as `Issue` nodes (`adventure_graph/c
 | `gm_leak` | error | GM-only content reachable from a players-visible node: a players edge to a GM-only node, a `[[link]]` in players' text to one, GM-only text copied into an open node (or a node's own GM notes into its players' text) |
 | `commercial_in_public`, `commercial_dataset_public` | error | §6 |
 | `missing_translation` | info | a players-visible name or text lacks one of `adventure.languages` |
+| `source_other_ruleset` | info | a book from another ruleset (§5.1): a source whose `ruleset` is neither one of the adventure's nor compatible with them. Never an error; silent with `multiRuleset` or no ruleset |
 
 Edges to nodes that do not exist never get that far: the document is refused on import.
 

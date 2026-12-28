@@ -1,0 +1,230 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.2",
+ "adventure": {
+  "id": "ledger-of-the-quay",
+  "title": {
+   "en": "The Ledger of the Quay",
+   "it": "Il registro della banchina"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "private",
+  "owner": "local",
+  "sources": [
+   {
+    "id": "open-rules",
+    "licence": "open",
+    "platform": "open",
+    "publisher": "Example Commons",
+    "ruleset": "dnd-5.2",
+    "title": "An Open Rules Reference"
+   },
+   {
+    "id": "book-lanterns",
+    "licence": "commercial",
+    "platform": "drivethrurpg",
+    "productId": "drivethrurpg:100500",
+    "publisher": "Fictive Press",
+    "ruleset": "dnd-5e-2014",
+    "title": "Tome of Lost Lanterns",
+    "use": "reference",
+    "workId": "work:tome-of-lost-lanterns"
+   },
+   {
+    "id": "book-frontier",
+    "licence": "commercial",
+    "platform": "drivethrurpg",
+    "productId": "drivethrurpg:100401",
+    "publisher": "Fictive Press",
+    "ruleset": "gmc:savage-worlds",
+    "title": "Gloomharbor Frontier Core Rules",
+    "use": "reference",
+    "workId": "work:gloomharbor-frontier-core-rules"
+   },
+   {
+    "id": "book-almanac",
+    "licence": "commercial",
+    "platform": "itchio",
+    "productId": "itchio:700700",
+    "publisher": "Fictive Press",
+    "title": "A Harbourmaster's Almanac",
+    "use": "reference"
+   }
+  ],
+  "rulesets": [
+   "dnd-5.2"
+  ],
+  "compatibleRulesets": [
+   "dnd-5e-2014"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "clue-clerk",
+   "kind": "clue",
+   "name": {
+    "en": "The clerk's new boots",
+    "it": "Gli stivali nuovi dello scrivano"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  },
+  {
+   "id": "clue-crates",
+   "kind": "clue",
+   "name": {
+    "en": "Crates heavier than declared",
+    "it": "Casse più pesanti del dichiarato"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "source": "open-rules"
+   }
+  },
+  {
+   "id": "clue-ledger",
+   "kind": "clue",
+   "name": {
+    "en": "Two inks in the ledger",
+    "it": "Due inchiostri nel registro"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "gm": {
+    "truth": "true"
+   },
+   "provenance": {
+    "source": "book-frontier",
+    "pageLabel": "44"
+   }
+  },
+  {
+   "id": "npc-clerk",
+   "kind": "npc",
+   "name": {
+    "en": "The night clerk",
+    "it": "Lo scrivano di notte"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "source": "book-almanac",
+    "pageLabel": "5"
+   }
+  },
+  {
+   "id": "scene-office",
+   "kind": "scene",
+   "name": {
+    "en": "The harbour office",
+    "it": "L'ufficio del porto"
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "provenance": {
+    "source": "book-lanterns",
+    "pageLabel": "13"
+   }
+  },
+  {
+   "id": "scene-quay",
+   "kind": "scene",
+   "name": {
+    "en": "The quay at dusk",
+    "it": "La banchina al tramonto"
+   },
+   "text": {
+    "en": "Crates, gulls, a ledger left open.",
+    "it": "Casse, gabbiani, un registro lasciato aperto."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "start": true
+   },
+   "provenance": {
+    "source": "book-frontier",
+    "pageLabel": "42",
+    "section": "Part 2 > The Quay"
+   }
+  },
+  {
+   "id": "sec-smuggling",
+   "kind": "secret",
+   "name": {
+    "en": "The ledger hides a second cargo",
+    "it": "Il registro nasconde un secondo carico"
+   },
+   "visibility": "players",
+   "disclosure": "revealed"
+  }
+ ],
+ "edges": [
+  {
+   "from": "clue-clerk",
+   "type": "points_to",
+   "to": "sec-smuggling",
+   "visibility": "gm"
+  },
+  {
+   "from": "clue-crates",
+   "type": "points_to",
+   "to": "sec-smuggling",
+   "visibility": "gm"
+  },
+  {
+   "from": "clue-ledger",
+   "type": "points_to",
+   "to": "sec-smuggling",
+   "visibility": "gm"
+  },
+  {
+   "from": "npc-clerk",
+   "type": "appears_in",
+   "to": "scene-office",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-office",
+   "type": "reveals",
+   "to": "clue-clerk",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-quay",
+   "type": "leads_to",
+   "to": "scene-office",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-quay",
+   "type": "reveals",
+   "to": "clue-crates",
+   "visibility": "players"
+  },
+  {
+   "from": "scene-quay",
+   "type": "reveals",
+   "to": "clue-ledger",
+   "visibility": "players"
+  }
+ ],
+ "issues": [
+  {
+   "id": "source_other_ruleset:40387c0ea1",
+   "kind": "source_other_ruleset",
+   "severity": "info",
+   "detail": "“Gloomharbor Frontier Core Rules” is a book from another ruleset (gmc:savage-worlds); this adventure is for dnd-5.2. Citing it works: if the table mixes rulesets on purpose, say the adventure uses more than one (multiRuleset) and this note goes away.",
+   "nodes": [
+    "clue-ledger",
+    "scene-quay"
+   ],
+   "status": "open"
+  }
+ ]
+}

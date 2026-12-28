@@ -148,6 +148,22 @@
       "public",
       "unknown"
      ]
+    },
+    "use": {
+     "enum": [
+      "derived",
+      "reference"
+     ],
+     "description": "derived (the default): the adventure holds text made from it; reference: it only cites it"
+    },
+    "workId": {
+     "type": "string",
+     "pattern": "^work:",
+     "description": "the work (the book itself, above its store listings)"
+    },
+    "ruleset": {
+     "$ref": "#/$defs/rulesetId",
+     "description": "(1.2) The ruleset the source's book belongs to, as the application says."
     }
    },
    "additionalProperties": false,
@@ -246,6 +262,28 @@
      "items": {
       "type": "string"
      }
+    },
+    "rulesets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/rulesetId"
+     },
+     "uniqueItems": true,
+     "maxItems": 12,
+     "description": "(1.2) The rulesets the adventure is written for: the first is its main ruleset, the others are additional. Absent: any ruleset. Not `systems` (the rules-content packs its own rules nodes use)."
+    },
+    "multiRuleset": {
+     "type": "boolean",
+     "description": "(1.2) The adventure mixes rulesets on purpose: books of every ruleset belong in it (default false)."
+    },
+    "compatibleRulesets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/rulesetId"
+     },
+     "uniqueItems": true,
+     "maxItems": 12,
+     "description": "(1.2) The rulesets whose books the adventure's rulesets may also use (one step), as the application that knows the rulesets says."
     }
    },
    "patternProperties": {
@@ -547,6 +585,11 @@
     }
    },
    "additionalProperties": false
+  },
+  "rulesetId": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_.-]{0,40}(:[a-z0-9][a-z0-9_.-]{0,40})?$",
+   "description": "The application's id of a ruleset: a Tabula system model id (dnd-5.2), or a namespaced one (aotm:coc7, gmc:savage-worlds)."
   }
  }
 }

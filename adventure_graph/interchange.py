@@ -16,7 +16,7 @@ from . import model as M
 from .store import Store
 
 META_KEYS = ("id", "title", "version", "languages", "tier", "owner", "sharing", "licence", "credits", "sources", "description",
-             "origin", "systems")
+             "origin", "systems", "rulesets", "multiRuleset", "compatibleRulesets")
 
 
 def _canon(obj: Any) -> str:
@@ -25,16 +25,47 @@ def _canon(obj: Any) -> str:
 
 def normalise_meta(adv: dict) -> dict:
     out = {k: adv[k] for k in META_KEYS if adv.get(k) is not None}
+    # rulesets (1.2): an empty list is no ruleset, false is the default, and what the rulesets are
+    # compatible with means nothing without them
+    if not out.get("rulesets"):
+        out.pop("rulesets", None)
+        out.pop("compatibleRulesets", None)
+    if out.get("multiRuleset") is not True:
+        out.pop("multiRuleset", None)
+    if not out.get("compatibleRulesets"):
+        out.pop("compatibleRulesets", None)
     for k in adv:
         if k not in META_KEYS and k.startswith("x-"):
             out[k] = adv[k]
     return out
 
 
+def revision_of(adv: dict) -> str:
+    """The revision a document with this adventure record needs: 1.2 when it uses what 1.2 added
+    (rulesets), else 1.1. So a file with no ruleset is byte for byte what it was before 1.2."""
+    uses = (adv.get("rulesets") or adv.get("multiRuleset") or adv.get("compatibleRulesets")
+            or any(s.get("ruleset") for s in adv.get("sources") or []))
+    return M.FORMAT_REVISION if uses else M.BASE_REVISION
+
+
+def _later(a: str | None, b: str) -> str:
+    """The later of two revisions (``1.<n>``); ``a`` when it is not one."""
+    def n(r: str) -> int:
+        return int(r.split(".", 1)[1])
+    try:
+        return a if a and n(a) >= n(b) else b
+    except (ValueError, IndexError, AttributeError):
+        return a or b
+
+
 def normalise_document(doc: dict) -> dict:
     """The canonical form of a document: what ``dump`` would write for it."""
-    out: dict[str, Any] = {"format": M.FORMAT, "revision": doc.get("revision", M.FORMAT_REVISION),
-                           "adventure": normalise_meta(doc["adventure"]),
+    adv = normalise_meta(doc["adventure"])
+    need = revision_of(adv)  # a document keeps the revision it states, unless it uses something newer
+    out: dict[str, Any] = {"format": M.FORMAT,
+                           "revision": _later(doc.get("revision"), need) if need != M.BASE_REVISION
+                           else doc.get("revision") or need,
+                           "adventure": adv,
                            "nodes": sorted((M.normalise_node(n) for n in doc.get("nodes", [])), key=lambda n: n["id"]),
                            "edges": sorted((M.normalise_edge(e) for e in doc.get("edges", [])), key=M.edge_sort_key)}
     if doc.get("issues"):

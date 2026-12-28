@@ -7,7 +7,7 @@ import { loadDocument } from "../web/loader.js";
 import { Q, EXAMPLES } from "../web/queries.js";
 import { readGraph, clueCount, discoverable } from "../web/graph.js";
 import { storyModel, layoutStory, storyPositions } from "../web/story.js";
-import { evaluate } from "../web/checks.js";
+import { evaluate, acceptedRulesets, otherRulesetSources } from "../web/checks.js";
 import * as O from "../web/ops.js";
 
 initSync({ module: readFileSync(new URL("../web/vendor/relate-wasm/relate_bg.wasm", import.meta.url)) });
@@ -95,6 +95,20 @@ for (const i of (doc.issues || []).filter((x) => x.kind === "three_clue_rule")) 
 const js = evaluate(doc), stored = doc.issues || [];
 expect(`the browser's checks find the library's ${stored.length} issues, same ids and words`,
   JSON.stringify(js.map((i) => [i.id, i.detail])) === JSON.stringify([...stored].sort((a, b) => (a.id < b.id ? -1 : 1)).map((i) => [i.id, i.detail])));
+// rulesets (1.2): the note about a book from another ruleset, in the same words and with the same id
+{
+  const rd = JSON.parse(readFileSync(new URL("./fixtures/rulesets-adventure.json", import.meta.url)));
+  const got = evaluate(rd), want = [...(rd.issues || [])].sort((a, b) => (a.id < b.id ? -1 : 1));
+  expect(`rulesets: the browser's checks find the fixture's ${want.length} stored issue(s), same ids and words`,
+    want.length === 1 && want[0].kind === "source_other_ruleset" && JSON.stringify(got.map((i) => [i.id, i.severity, i.detail, i.nodes])) === JSON.stringify(want.map((i) => [i.id, i.severity, i.detail, i.nodes])));
+  const multi = { ...rd, adventure: { ...rd.adventure, multiRuleset: true } };
+  expect("rulesets: silent with multiRuleset", evaluate(multi).every((i) => i.kind !== "source_other_ruleset"));
+  const none = { ...rd, adventure: { ...rd.adventure, rulesets: undefined } };
+  expect("rulesets: silent with no ruleset", evaluate(none).every((i) => i.kind !== "source_other_ruleset"));
+  const alone = { ...rd, adventure: { ...rd.adventure, compatibleRulesets: [] } };
+  expect("rulesets: without the compatibility the 2014 book is another ruleset's too", evaluate(alone).filter((i) => i.kind === "source_other_ruleset").length === 2);
+  expect("rulesets: the helpers", acceptedRulesets(rd.adventure).has("dnd-5e-2014") && acceptedRulesets(multi.adventure) === null && otherRulesetSources(rd.adventure).map((x) => x.id).join() === "book-frontier");
+}
 // every kind of operation, and its inverse, gives the document back
 const clue1 = doc.nodes.find((n) => n.kind === "clue" && doc.edges.some((e) => e.to === n.id));
 const anEdge = doc.edges.find((e) => e.type === "reveals");
