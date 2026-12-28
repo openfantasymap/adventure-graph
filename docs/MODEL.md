@@ -45,18 +45,9 @@ Revision **1.1** adds the `honour` kind (§2.3). Revision **1.2** adds the adven
 says `1.2` only when it uses one of them: a file with no ruleset is written exactly as before
 (`interchange.revision_of`), so nothing that existed changes by a byte.
 
-**Reserved for the next revision: a `sheet` on `npc` and `pregen` nodes.** An optional attachment,
-`"sheet": {"ruleset": "dnd-5.2", "template": "dnd5e", "data": { ... }}`, reserved for NPC and
-pregenerated character sheets (next revision): `ruleset` is one of the application's ruleset ids
-(§5.1), `template` the sheet template that ruleset's characters use in the application (AOTM's
-template slug, or `essential` for a ruleset with no dedicated sheet), and `data` the raw sheet JSON
-in that ruleset's sheet format, kept as it is (not the flat field values of `data`/`gm`). It is
-GM-only unless the node's visibility says otherwise: a `players` or `pcs` node's sheet is as visible
-as the node, a `gm` node's never leaves the GM's view. Its validation will be no more than "an
-object if present": the library will not know sheet formats. Nothing reads or writes it in 1.2 (a
-node carrying it is still refused as an unknown field, since the store has no place for it yet);
-the name and the shape are kept free so that no other use takes them. A pregen's `data.sheet` (a
-reference to a sheet kept elsewhere) stays what it is.
+Revision **1.3** adds a character **sheet** on `npc` and `pregen` nodes (§2.4), and two notes
+about it (§7). A document says `1.3` only when a node has a sheet: every other file is written
+exactly as before.
 
 ## 2. Nodes
 
@@ -77,6 +68,7 @@ Every node has:
 | `data` | | Fields of the kind, **as visible as the node**. |
 | `gm` | | Fields **only the GM** ever sees, whatever the node's visibility: a clue's truth, an NPC's wants, a scene's GM notes. |
 | `play` | | A play-state snapshot imported from a tool that kept it with the prep (gm-central's status, clock and tracker values). It belongs in Tabula; renderers show it to the GM only. |
+| `sheet` | `npc`, `pregen` | (1.3) A character sheet: `{ruleset, template, visibility, public, data}` (§2.4). GM-only unless it says otherwise. |
 | `provenance` | | Where the node came from (§5). |
 
 Field values (in `data`, `gm`, `play`) are text, numbers, booleans, lists of one of those, or
@@ -89,16 +81,16 @@ the `dangling_ref` check follows it. Text may link nodes as `[[node-id]]` or `[[
 | kind | Relate label | what it is | its usual fields |
 |---|---|---|---|
 | `act` | Act | a part of the adventure: an evening, a session, a chapter (gm-central's act) | data.n, data.start |
-| `scene` | Scene | a unit of play: a beat, an encounter, a conversation, an opening (gm-central's scene) | data.start, gm.notes |
+| `scene` | Scene | a unit of play: a beat, an encounter, a conversation, an opening (gm-central's scene) | data.start, data.conflict (`fight`, `opposition`: §2.4), gm.notes |
 | `location` | Location | a place, at any scale | data.seats |
-| `npc` | NPC | a person (or creature) the GM plays | data.role, data.looks, data.offstage, gm.wants |
+| `npc` | NPC | a person (or creature) the GM plays | data.role, data.looks, data.offstage, gm.wants; `sheet` (§2.4) |
 | `faction` | Faction | a group | |
 | `clue` | Clue | something the players can learn | gm.truth (`true`, `half`, `false`), gm.behind |
 | `secret` | Secret | a truth to be discovered (players, revealed), or background (gm) | data.clueRule |
 | `item` | Item | a thing in the fiction | |
 | `handout` | Handout | something given to players: a letter, a map, the menu | data.to |
 | `map` | Map | a map or battle map | data.format (`ofm-scene/1`, `uvtt`), data.files, data.url |
-| `pregen` | Pregen | a pregenerated character | data.sheet (an AOTM sheet ref) |
+| `pregen` | Pregen | a pregenerated character | `sheet` (§2.4); data.sheet (a reference to a sheet kept elsewhere) |
 | `hook` | Hook | a lead out of the adventure, or into the next one | gm.text |
 | `lever` | Lever | what the place gives the party: a room, a job, a contact, a favour | data.lever, data.price, gm.condition |
 | `clock` | Clock | a progress clock (definition; its filled segments are play state) | data.totalSegments, data.clockType |
@@ -147,6 +139,68 @@ honours"). Giving one is play, so it is not in the graph: it is in the party's T
 * **Links** are optional: `relates_to` from the honour to the scene, NPC or secret it is about
   (`data.relation`: `for`). No check asks for them.
 
+### 2.4 Sheets
+
+*Added in revision 1.3.* "NPCs, given a base ruleset, can have a real character sheet." An `npc` or a
+`pregen` node may carry one (any other kind: a validation error):
+
+```json
+"sheet": {"ruleset": "dnd-5.2", "template": "dnd5e", "visibility": "gm", "public": ["attributes.hp", "portrait"],
+          "data": {"name": "Captain Ilse Varn", "type": "npc", "system": {"attributes": {"hp": {"value": 27, "max": 27}}}, "items": []}}
+```
+
+| field | | |
+|---|---|---|
+| `template` | required | the sheet template the application's characters of that ruleset use: AOTM's template slug (`dnd5e`, `bitd`), or `essential` for a ruleset with no dedicated sheet. A slug: `[a-z0-9][a-z0-9_.-]*`. |
+| `ruleset` | optional | one of the application's ruleset ids (§5.1). Absent: a sheet for any ruleset (the essential sheet of an adventure with none). |
+| `visibility` | `gm` or `players` | who may have the sheet, **whatever the node's own visibility**. Default: `gm` on an `npc`, `players` on a `pregen`; the canonical form writes it out. |
+| `public` | optional | up to 32 field names (the application's: AOTM uses its live-table slot ids, `tracks.hp`, and `portrait`): what a **card** the GM shows the players may hold of a GM-only sheet. The library gives them no meaning and never builds the card. |
+| `data` | required | the raw sheet in that template's format, **kept as it is**: an object of plain JSON, at most 256 KiB as canonical JSON and 32 levels deep. Not the flat field values of `data`/`gm`: the library never looks inside. Keep pictures as links. |
+
+* **Prep, not play.** The sheet is the character as prepared. What happens to them at the table (hit
+  points lost, a condition) is play state: an application copies the sheet into an instance of its
+  own when the GM brings the NPC in, and changes that. Nothing a table does writes `sheet`.
+* **GM-only by default, with its own flag.** A `gm` sheet never leaves the GM's view, also on a node
+  the players can see: Captain Varn's name and looks are theirs, her hit points are not. A `players`
+  sheet is in the players' view **when its node is** (open, or revealed by the log): that is a
+  pregen's, by default, so a player can read the character before choosing it; a GM may set an
+  NPC's to `players` to hand the whole sheet over. `model.players_sheet`, `render.common.audience_view`
+  and `Adventure.sheet(node, audience=)` are the three places that decide; the players' export, the
+  players' view, the players' vault, canvas and Foundry Adventure take what `audience_view` leaves.
+  (The reservation in 1.2 said "as visible as the node"; the flag replaces that: a visible NPC is the
+  usual case, and their sheet is the usual secret.)
+* **The library checks the shape and the bounds, nothing else.** It does not know sheet formats, nor
+  which templates exist, nor whether a template fits a ruleset: the application does (gm-central
+  checks the template against the ruleset before the edit; its ECOSYSTEM.md §7.16).
+* **In the store** (§4): `sheet_ruleset`, `sheet_template`, `sheet_visibility`, `sheet_public` (a
+  list) and `sheet_data` (the raw sheet as one JSON text), so Cypher can ask
+  `MATCH (n:NPC) WHERE n.sheet_template IS NULL` without reading a sheet. The viewer's store keeps the
+  first three only: the page never holds a sheet's data in a query's rows, and the players' rows carry
+  nothing of a GM-only sheet (`web/queries.js`).
+* **Edits** (§8): `update_node` with `set.sheet` merges the sheet's own fields one by one
+  (`{"sheet": {"visibility": "players"}}` changes that alone; a `null` removes a field); `data` is
+  replaced whole, never merged; `"sheet": null` removes the sheet. The edit log keeps what a sheet
+  was (so a revert puts it back): it is the GM's, and is in no players' result.
+* **Two notes** (§7, severity `info`, so they never refuse an edit): `npc_no_sheet`, an NPC who
+  `appears_in` a **scene marked as a fight or an opposition** and has no sheet; `sheet_other_ruleset`,
+  a sheet whose `ruleset` is not one of `adventure.rulesets` (silent when the adventure has none). A
+  scene is marked with `data.conflict`: `fight` or `opposition` (or one of those two words among its
+  `tags`); nothing else reads it.
+* **Renders.** The Foundry Adventure gives each NPC or pregen with a sheet an **Actor** holding only
+  what maps without knowing the system: the name, the portrait (when `data.img` is an http(s) link),
+  and in `flags.adventure-graph`: the node and its `ref`, its notes, its tracks as `resources`
+  (`{key, label, value, max}`, read by shape: AOTM's `system.tracks`, and `{value, max}` pairs under
+  `system.attributes` / `system.resources`), the journal page, and the raw sheet
+  (`sheet.data`). `system` and `items` stay empty and the type is `npc` (a pregen: `character`;
+  `render("foundry", actor_types=…)` for a system that names them otherwise): filling a system's
+  own data is done inside Foundry, where the system is known (AOTM's Character Vault maps a sheet
+  onto an actor there). A players' Adventure holds only the actors of players' sheets. An adventure
+  with no sheet renders exactly as before (`actors: []`, no Actor folder). The vault, the canvas and
+  gm-central's graph do not show sheets.
+* **As linked data.** The library has no JSON-LD export. An application that writes one has the
+  terms already: the node is an `rpg:Character` (an `rpg:Actor`), `rpg:usesRuleSet` its sheet's
+  ruleset, `rpg:hasAttributeValue` its values. None is invented here.
+
 ## 3. Relationships
 
 Every edge has `from`, `type`, `to`, `visibility` (`gm` default, or `players`), and optionally `id`,
@@ -181,7 +235,7 @@ One `.rl` file per adventure. The schema is [`schema.cypher`](../adventure_graph
 
 ```
 (:Adventure {id, version, title_<lang>, meta})               meta: the adventure record, as JSON
-(:Node:<Label> {id, kind, visibility, disclosure, ...})       every node
+(:Node:<Label> {id, kind, visibility, disclosure, ...})       every node (a sheet: sheet_template, sheet_data…, §2.4)
 (a:Node)-[:<TYPE> {visibility, id?, d_*, gm_*}]->(b:Node)
 (:Issue {id, kind, severity, detail, nodes})-[:INVOLVES {position}]->(:Node)
 (:Edit {id, ts, op, author, status, args, note})-[:TOUCHED]->(:Node)
@@ -350,6 +404,8 @@ As Cypher, inside the store, results stored as `Issue` nodes (`adventure_graph/c
 | `commercial_in_public`, `commercial_dataset_public` | error | §6 |
 | `missing_translation` | info | a players-visible name or text lacks one of `adventure.languages` |
 | `source_other_ruleset` | info | a book from another ruleset (§5.1): a source whose `ruleset` is neither one of the adventure's nor compatible with them. Never an error; silent with `multiRuleset` or no ruleset |
+| `npc_no_sheet` | info | (1.3, §2.4) an NPC in a scene marked as a fight or an opposition (`data.conflict`) has no sheet |
+| `sheet_other_ruleset` | info | (1.3, §2.4) a sheet whose `ruleset` is not one of the adventure's. Silent when the adventure has no ruleset |
 
 Edges to nodes that do not exist never get that far: the document is refused on import.
 
@@ -361,7 +417,7 @@ and after inside it; a new error, or a new warning unless `accept_warnings`, rol
 returns the new issues as evidence. An accepted edit commits with an `Edit` node holding the
 operations and what the touched nodes and edges were before, so `revert` can put them back.
 In `update_node`, a `null` removes a field, a language of `name` or `text`, or a key of `data`, `gm`
-or `layout`. The viewer's editing mode emits these operations ([EDITOR.md](EDITOR.md)).
+or `layout`; a `sheet` merges by its own fields, its `data` replaced whole (§2.4). The viewer's editing mode emits these operations ([EDITOR.md](EDITOR.md)).
 
 ## 9. Play state
 

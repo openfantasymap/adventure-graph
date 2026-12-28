@@ -24,6 +24,8 @@ commercial_dataset_public  error     a commercial source names a dataset (repo o
 missing_translation        info      a players-visible text lacks one of the adventure's languages
 source_other_ruleset       info      a book from another ruleset: a source whose ruleset is neither one of the
                                      adventure's nor compatible with them (silent with multiRuleset, or no ruleset)
+npc_no_sheet               info      an NPC in a scene marked as a fight or an opposition (data.conflict) has no sheet
+sheet_other_ruleset        info      a sheet whose ruleset is not one of the adventure's (silent with no ruleset)
 =========================  ========  ===========================================================
 
 Every check is one or a few Cypher statements. Only two steps happen in Python: reachability
@@ -45,7 +47,7 @@ SEVERITY = {
     "unreachable_scene": "warning", "npc_nowhere": "warning", "npc_offstage": "info",
     "handout_no_recipient": "warning", "clue_no_target": "warning", "requirement_unrevealable": "warning",
     "dangling_ref": "error", "gm_leak": "error", "commercial_in_public": "error", "commercial_dataset_public": "error", "missing_translation": "info",
-    "source_other_ruleset": "info",
+    "source_other_ruleset": "info", "npc_no_sheet": "info", "sheet_other_ruleset": "info",
 }
 ABOUT = {
     "three_clue_rule": "A discoverable secret (visibility players or pcs, no parts of its own) has fewer than "
@@ -69,8 +71,13 @@ ABOUT = {
     "source_other_ruleset": "A book from another ruleset: a source (cited or derived) whose ruleset is neither one "
                             "of adventure.rulesets nor compatible with them. A note, never an error: citing it "
                             "works. Silent when the adventure has no ruleset or is multiRuleset.",
+    "npc_no_sheet": "An NPC appears in a scene marked as a fight or an opposition (data.conflict: fight | "
+                    "opposition, or one of those as a tag) and has no sheet. A note: the GM may well improvise.",
+    "sheet_other_ruleset": "An NPC's or a pregen's sheet names a ruleset that is not one of adventure.rulesets. "
+                           "A note, never an error. Silent when the adventure has no ruleset.",
 }
 THREE = 3
+CONFLICT = ("fight", "opposition")   # scene.data.conflict (or a tag): the scene pits someone against the party
 LEAK_MIN = 24  # characters of GM-only text that, copied into players' text, count as a leak
 
 
@@ -340,12 +347,41 @@ def _rulesets(store: Store, adv: dict) -> list[dict]:
     return out
 
 
+def _sheets(store: Store, adv: dict) -> list[dict]:
+    """Two notes about sheets (MODEL.md §2.4): an NPC who is in a fight with none, and a sheet for a
+    ruleset the adventure is not for."""
+    out = []
+    by_npc: dict[str, dict] = {}
+    for r in store.run("""MATCH (n:NPC)-[:APPEARS_IN]->(s:Scene) WHERE n.sheet_template IS NULL
+                          RETURN n.id AS id, n.name_en AS name, s.id AS scene, s.name_en AS sname,
+                                 s.d_conflict AS conflict, s.tags AS tags ORDER BY id, scene"""):
+        what = r["conflict"] if r["conflict"] in CONFLICT else next((t for t in CONFLICT if t in (r["tags"] or [])), None)
+        if what:
+            by_npc.setdefault(r["id"], {"name": r["name"] or r["id"], "scenes": []})["scenes"].append(
+                (r["scene"], r["sname"] or r["scene"], what))
+    for nid, x in sorted(by_npc.items()):
+        scenes = sorted(x["scenes"])
+        words = ", ".join(f"{name} ({'a fight' if what == 'fight' else 'an opposition'})" for _, name, what in scenes)
+        out.append(_issue("npc_no_sheet", [nid, *[s for s, _, _ in scenes]],
+                          f"{x['name']} is in {words} and has no sheet: give them one, or play them by ear."))
+    from .rulesets import rulesets_of
+    mine = rulesets_of(adv)
+    if mine:
+        for r in store.run("""MATCH (n:Node) WHERE n.sheet_ruleset IS NOT NULL
+                              RETURN n.id AS id, n.name_en AS name, n.sheet_ruleset AS ruleset ORDER BY id"""):
+            if r["ruleset"] not in mine:
+                out.append(_issue("sheet_other_ruleset", [r["id"]],
+                                  f"{r['name'] or r['id']}'s sheet is for {r['ruleset']}; this adventure is for "
+                                  f"{', '.join(mine)}.", extra=r["ruleset"]))
+    return out
+
+
 def evaluate(store: Store) -> list[dict]:
     """Every issue, without writing them (reachability's scratch marks are removed again)."""
     adv = json.loads(store.value("MATCH (a:Adventure) RETURN a.meta") or "{}")
     issues = (_three_clue(store) + _reachability(store) + _npcs(store) + _simple(store)
               + _links_and_leaks(store, adv.get("languages") or ["en"]) + _commercial(store, adv)
-              + _rulesets(store, adv))
+              + _rulesets(store, adv) + _sheets(store, adv))
     return sorted({i["id"]: i for i in issues}.values(), key=lambda i: i["id"])
 
 

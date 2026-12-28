@@ -1,0 +1,302 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.3",
+ "adventure": {
+  "id": "quay-at-low-tide",
+  "title": {
+   "en": "The Quay at Low Tide",
+   "it": "Il molo con la bassa marea"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "private",
+  "owner": "mira",
+  "licence": "CC0-1.0",
+  "rulesets": [
+   "dnd-5.2"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "arrival",
+   "kind": "scene",
+   "name": {
+    "en": "Arrival at the quay",
+    "it": "Arrivo al molo"
+   },
+   "text": {
+    "en": "The party lands at dusk; the harbour office is still lit.",
+    "it": "Il gruppo sbarca al tramonto; l'ufficio del porto è ancora illuminato."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "start": true
+   }
+  },
+  {
+   "id": "captain-varn",
+   "kind": "npc",
+   "name": {
+    "en": "Captain Ilse Varn",
+    "it": "Capitana Ilse Varn"
+   },
+   "text": {
+    "en": "The harbour captain: tired, exact, hard to fool.",
+    "it": "La capitana del porto: stanca, precisa, difficile da ingannare."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "role": {
+     "en": "Harbour captain",
+     "it": "Capitana del porto"
+    }
+   },
+   "gm": {
+    "wants": {
+     "en": "To keep the night ledger out of sight until the tide turns.",
+     "it": "Tenere nascosto il registro notturno finché non gira la marea."
+    }
+   },
+   "sheet": {
+    "ruleset": "dnd-5.2",
+    "template": "dnd5e",
+    "visibility": "gm",
+    "public": [
+     "attributes.hp",
+     "portrait"
+    ],
+    "data": {
+     "game": "dnd5e",
+     "img": "https://example.test/portraits/varn.png",
+     "items": [
+      {
+       "name": "Boarding cutlass with a notched guard",
+       "system": {
+        "quantity": 1
+       },
+       "type": "weapon"
+      }
+     ],
+     "name": "Captain Ilse Varn",
+     "system": {
+      "abilities": {
+       "dex": {
+        "value": 14
+       },
+       "str": {
+        "value": 12
+       },
+       "wis": {
+        "value": 16
+       }
+      },
+      "attributes": {
+       "ac": {
+        "value": 15
+       },
+       "hp": {
+        "max": 27,
+        "value": 27
+       }
+      },
+      "details": {
+       "biography": {
+        "value": "Keeps a second ledger sewn into her coat lining."
+       }
+      }
+     },
+     "type": "npc"
+    }
+   }
+  },
+  {
+   "id": "pregen-lamplighter",
+   "kind": "pregen",
+   "name": {
+    "en": "Oda, the lamplighter",
+    "it": "Oda, la lampionaia"
+   },
+   "text": {
+    "en": "A ready-made character: she knows every alley by its lamp.",
+    "it": "Un personaggio pronto: conosce ogni vicolo dal suo lampione."
+   },
+   "visibility": "players",
+   "disclosure": "open",
+   "sheet": {
+    "ruleset": "dnd-5.2",
+    "template": "dnd5e",
+    "visibility": "players",
+    "data": {
+     "game": "dnd5e",
+     "items": [
+      {
+       "name": "Lamplighter's pole",
+       "system": {
+        "quantity": 1
+       },
+       "type": "loot"
+      }
+     ],
+     "name": "Oda",
+     "system": {
+      "abilities": {
+       "dex": {
+        "value": 15
+       }
+      },
+      "attributes": {
+       "ac": {
+        "value": 13
+       },
+       "hp": {
+        "max": 9,
+        "value": 9
+       }
+      }
+     },
+     "type": "character"
+    }
+   }
+  },
+  {
+   "id": "quay-brawl",
+   "kind": "scene",
+   "name": {
+    "en": "The brawl on the quay",
+    "it": "La rissa sul molo"
+   },
+   "text": {
+    "en": "Crates fall; somebody wants the party gone.",
+    "it": "Cadono le casse; qualcuno vuole il gruppo lontano da qui."
+   },
+   "visibility": "players",
+   "disclosure": "revealed",
+   "data": {
+    "conflict": "fight"
+   }
+  },
+  {
+   "id": "quay-goblin",
+   "kind": "npc",
+   "name": {
+    "en": "Quay Goblin",
+    "it": "Goblin del molo"
+   },
+   "visibility": "gm",
+   "data": {
+    "role": {
+     "en": "Hired muscle",
+     "it": "Braccio a pagamento"
+    }
+   }
+  },
+  {
+   "id": "tide-witch",
+   "kind": "npc",
+   "name": {
+    "en": "The Tide Witch",
+    "it": "La strega della marea"
+   },
+   "text": {
+    "en": "She sells knots that hold the wind.",
+    "it": "Vende nodi che trattengono il vento."
+   },
+   "visibility": "gm",
+   "sheet": {
+    "ruleset": "gmc:savage-worlds",
+    "template": "essential",
+    "visibility": "gm",
+    "data": {
+     "game": "gmc:savage-worlds",
+     "img": "",
+     "items": [],
+     "name": "The Tide Witch",
+     "sheet": "essential",
+     "system": {
+      "concept": "Knot-seller who owes the drowned a favour",
+      "conditions": {},
+      "notes": "Will trade the ninth knot for a true name.",
+      "roll": "1d20+",
+      "stats": {
+       "spirit": {
+        "label": "Spirit",
+        "n": 1,
+        "value": "d10"
+       }
+      },
+      "tracks": {
+       "wounds": {
+        "label": "Wounds",
+        "max": 3,
+        "n": 1,
+        "value": 0
+       }
+      },
+      "xp": 0
+     },
+     "type": "character"
+    }
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "arrival",
+   "type": "leads_to",
+   "to": "quay-brawl",
+   "visibility": "players"
+  },
+  {
+   "from": "captain-varn",
+   "type": "appears_in",
+   "to": "arrival",
+   "visibility": "players"
+  },
+  {
+   "from": "captain-varn",
+   "type": "appears_in",
+   "to": "quay-brawl",
+   "visibility": "players"
+  },
+  {
+   "from": "quay-goblin",
+   "type": "appears_in",
+   "to": "quay-brawl",
+   "visibility": "gm"
+  },
+  {
+   "from": "tide-witch",
+   "type": "appears_in",
+   "to": "arrival",
+   "visibility": "gm"
+  }
+ ],
+ "issues": [
+  {
+   "id": "npc_no_sheet:65cdfc2e3d",
+   "kind": "npc_no_sheet",
+   "severity": "info",
+   "detail": "Quay Goblin is in The brawl on the quay (a fight) and has no sheet: give them one, or play them by ear.",
+   "nodes": [
+    "quay-goblin",
+    "quay-brawl"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "sheet_other_ruleset:eb84d7b1f3",
+   "kind": "sheet_other_ruleset",
+   "severity": "info",
+   "detail": "The Tide Witch's sheet is for gmc:savage-worlds; this adventure is for dnd-5.2.",
+   "nodes": [
+    "tide-witch"
+   ],
+   "status": "open"
+  }
+ ]
+}

@@ -15,7 +15,9 @@ First prototype. The first adventure in it is **[The Crooked Milestone](adventur
   secrets, items, handouts, maps, pregens, hooks, levers, clocks, trackers and honours as nodes; "leads to",
   "reveals", "points to", "knows", "is in", "appears in" and the rest as edges. Every node and edge has
   a visibility (gm, players, or some characters); text is EN/IT; rules (SRD 5.2.1 checks, statblocks)
-  are separate nodes named by system; every node keeps its provenance and source.
+  are separate nodes named by system; every node keeps its provenance and source. An NPC or a
+  pregen may carry a real character sheet (revision 1.3, MODEL.md §2.4): the application's raw sheet,
+  GM-only unless it says otherwise, never in a players' result while it is.
 - **The interchange:** `ofm-adventure/1` JSON, [schemas/adventure-graph-1.schema.json](schemas/adventure-graph-1.schema.json).
   The `.rl` file is the working copy; JSON is what is published. `.rl → JSON → .rl` gives the same bytes.
 - **Play state:** [docs/TABULA.md](docs/TABULA.md). Entries cite `adv:<adventure>/<node>`; a fold of

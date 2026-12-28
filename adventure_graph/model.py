@@ -16,12 +16,15 @@ See docs/MODEL.md for what every kind and relationship means.
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
 FORMAT = "ofm-adventure/1"
-FORMAT_REVISION = "1.2"  # 1.1: the honour kind; 1.2: adventure.rulesets, multiRuleset (MODEL.md §5.1)
-BASE_REVISION = "1.1"    # what a document that uses nothing of 1.2 says (interchange.revision_of)
+FORMAT_REVISION = "1.3"  # 1.1: the honour kind; 1.2: adventure.rulesets, multiRuleset (MODEL.md §5.1);
+                         # 1.3: a sheet on npc and pregen nodes (MODEL.md §2.4)
+RULESETS_REVISION = "1.2"  # what a document with rulesets and no sheet says
+BASE_REVISION = "1.1"    # what a document that uses nothing newer says (interchange.revision_of)
 
 # kind -> Relate label. Every adventure node also carries the label :Node.
 KINDS: dict[str, str] = {
@@ -171,7 +174,7 @@ def _unflat_field(rest: str, value: Any, into: dict) -> None:
 # --------------------------------------------------------------- nodes -----
 
 NODE_FIELDS = ("id", "kind", "name", "text", "visibility", "visible_to", "disclosure", "system", "tags",
-               "layout", "data", "gm", "play", "provenance")
+               "layout", "data", "gm", "play", "sheet", "provenance")
 EDGE_FIELDS = ("id", "from", "type", "to", "visibility", "data", "gm", "play")
 # provenance: `origin` is where in the input a node came from (a file and a JSON path); `source` names
 # one of adventure.sources (the published work, orp:Source); page/pageEnd/pageLabel/section/chunk
@@ -179,6 +182,130 @@ EDGE_FIELDS = ("id", "from", "type", "to", "visibility", "data", "gm", "play")
 PROVENANCE_KEYS = ("origin", "source", "credit", "licence", "url", "changes",
                    "page", "pageEnd", "pageLabel", "section", "chunk")
 PROVENANCE_INTS = ("page", "pageEnd")
+
+# -------------------------------------------------------------- sheets -----
+# 1.3: a character sheet on an npc or a pregen node (MODEL.md §2.4). The library knows its shape
+# and its bounds, never its format: `data` is the application's raw sheet JSON, kept as it is.
+
+SHEET_KINDS = frozenset({"npc", "pregen"})
+SHEET_FIELDS = ("ruleset", "template", "visibility", "public", "data")
+SHEET_VISIBILITY = ("gm", "players")
+SHEET_MAX_BYTES = 256 * 1024     # of `data`, as canonical JSON in UTF-8
+SHEET_MAX_DEPTH = 32
+SHEET_MAX_PUBLIC = 32
+TEMPLATE_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,63}$")
+PUBLIC_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$")
+SHEET_RULESET_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,40}(?::[a-z0-9][a-z0-9_.-]{0,40})?$")  # rulesets.RULESET_RE
+
+
+def sheet_default_visibility(kind: str) -> str:
+    """An NPC's sheet is the GM's unless said otherwise; a pregen's is for the players."""
+    return "players" if kind == "pregen" else "gm"
+
+
+def sheet_visibility(n: dict) -> str | None:
+    """``gm`` or ``players`` for a node with a sheet, None without one."""
+    s = n.get("sheet")
+    if not isinstance(s, dict):
+        return None
+    return s.get("visibility") or sheet_default_visibility(n.get("kind", ""))
+
+
+def players_sheet(n: dict) -> dict | None:
+    """The node's sheet as players may have it (when ``sheet.visibility`` is ``players``), without
+    the card's ``public`` list; None for a GM-only sheet. The node itself must be visible to them:
+    that is the caller's to check (``render.common.audience_view`` does)."""
+    if sheet_visibility(n) != "players":
+        return None
+    s = n["sheet"]
+    return {k: s[k] for k in ("ruleset", "template", "visibility", "data") if k in s}
+
+
+def _canon_json(v: Any) -> str:
+    return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _json_depth(v: Any, limit: int, d: int = 1) -> bool:
+    """True when ``v`` nests no deeper than ``limit`` and holds only JSON values with string keys."""
+    if d > limit:
+        return False
+    if isinstance(v, dict):
+        return all(isinstance(k, str) and _json_depth(x, limit, d + 1) for k, x in v.items())
+    if isinstance(v, list):
+        return all(_json_depth(x, limit, d + 1) for x in v)
+    return v is None or isinstance(v, (str, bool, int, float))
+
+
+def normalise_sheet(s: dict, kind: str) -> dict:
+    """A sheet in canonical order, its visibility written out, ``data`` with sorted keys."""
+    out: dict[str, Any] = {}
+    if s.get("ruleset"):
+        out["ruleset"] = s["ruleset"]
+    out["template"] = s.get("template")
+    out["visibility"] = s.get("visibility") or sheet_default_visibility(kind)
+    if s.get("public"):
+        out["public"] = sorted(set(s["public"]))
+    out["data"] = json.loads(_canon_json(s.get("data") or {}))
+    return out
+
+
+def validate_sheet(where: str, kind: Any, s: Any, problems: list[str]) -> None:
+    """The shape and the bounds only: an object ``{ruleset?, template, visibility?, public?, data}``
+    on an npc or a pregen. Which templates exist, and whether one fits a ruleset, is the
+    application's to say."""
+    if kind not in SHEET_KINDS:
+        problems.append(f"{where}: only an npc or a pregen has a sheet")
+        return
+    if not isinstance(s, dict):
+        problems.append(f"{where}: sheet is an object {{ruleset, template, data}}")
+        return
+    for k in s:
+        if k not in SHEET_FIELDS:
+            problems.append(f"{where}: sheet has no field {k!r} (ruleset, template, visibility, public, data)")
+    if not isinstance(s.get("template"), str) or not TEMPLATE_RE.match(s["template"]):
+        problems.append(f"{where}: sheet.template names the application's sheet template (a slug, or 'essential')")
+    if s.get("ruleset") is not None and not (isinstance(s["ruleset"], str) and SHEET_RULESET_RE.match(s["ruleset"])):
+        problems.append(f"{where}: sheet.ruleset is a ruleset id")
+    if s.get("visibility") is not None and s["visibility"] not in SHEET_VISIBILITY:
+        problems.append(f"{where}: sheet.visibility is one of {SHEET_VISIBILITY}")
+    pub = s.get("public")
+    if pub is not None:
+        if (not isinstance(pub, list) or len(pub) > SHEET_MAX_PUBLIC or len(set(map(str, pub))) != len(pub)
+                or not all(isinstance(x, str) and PUBLIC_RE.match(x) for x in pub)):
+            problems.append(f"{where}: sheet.public lists at most {SHEET_MAX_PUBLIC} field names, each once")
+    data = s.get("data")
+    if not isinstance(data, dict):
+        problems.append(f"{where}: sheet.data is an object (the raw sheet, in its template's format)")
+        return
+    if not _json_depth(data, SHEET_MAX_DEPTH):
+        problems.append(f"{where}: sheet.data is plain JSON, nested at most {SHEET_MAX_DEPTH} deep")
+        return
+    try:
+        size = len(_canon_json(data).encode("utf-8"))
+    except ValueError:
+        problems.append(f"{where}: sheet.data is plain JSON (no NaN or Infinity)")
+        return
+    if size > SHEET_MAX_BYTES:
+        problems.append(f"{where}: sheet.data is {size} bytes; a sheet holds at most {SHEET_MAX_BYTES} "
+                        f"(keep pictures as links)")
+
+
+def sheet_strings(s: dict | None) -> list[str]:
+    """Every string in a sheet's data (values and keys are not told apart: values only)."""
+    out: list[str] = []
+
+    def walk(v: Any) -> None:
+        if isinstance(v, str):
+            out.append(v)
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+
+    walk((s or {}).get("data"))
+    return out
 
 
 def normalise_node(n: dict) -> dict:
@@ -201,6 +328,8 @@ def normalise_node(n: dict) -> dict:
     for ns in ("data", "gm", "play"):
         if n.get(ns):
             out[ns] = {k: (dict(sorted(v.items())) if isinstance(v, dict) else v) for k, v in sorted(n[ns].items())}
+    if isinstance(n.get("sheet"), dict):
+        out["sheet"] = normalise_sheet(n["sheet"], n["kind"])
     if n.get("provenance"):
         out["provenance"] = {k: n["provenance"][k] for k in PROVENANCE_KEYS if n["provenance"].get(k)}
     return out
@@ -238,6 +367,8 @@ def validate_node(n: dict, problems: list[str]) -> None:
             if not KEY_RE.match(key):
                 problems.append(f"{where}: {ns} key {key!r} must be [a-z][a-zA-Z0-9]* (no underscores)")
             _check_value(f"{where}: {ns}.{key}", v, problems)
+    if n.get("sheet") is not None:
+        validate_sheet(where, n.get("kind"), n["sheet"], problems)
     lay = n.get("layout") or {}
     for k, v in lay.items():
         if k not in ("x", "y", "w", "h") or not isinstance(v, (int, float)) or isinstance(v, bool):
@@ -261,6 +392,13 @@ def flatten_node(n: dict) -> tuple[list[str], dict[str, Any]]:
     _flat_fields("d", n.get("data") or {}, props)
     _flat_fields("gm", n.get("gm") or {}, props)
     _flat_fields("play", n.get("play") or {}, props)
+    if n.get("sheet"):
+        # flat like the rest, so Cypher reads `n.sheet_template`; the raw sheet is one JSON text
+        sh = n["sheet"]
+        for k in ("ruleset", "template", "visibility", "public"):
+            if sh.get(k):
+                props[f"sheet_{k}"] = sh[k]
+        props["sheet_data"] = _canon_json(sh["data"])
     for k, v in (n.get("provenance") or {}).items():
         props[f"prov_{k}"] = v
     return ["Node", label_of(n["kind"])], props
@@ -268,7 +406,8 @@ def flatten_node(n: dict) -> tuple[list[str], dict[str, Any]]:
 
 def unflatten_node(props: dict[str, Any]) -> dict:
     n: dict[str, Any] = {}
-    parts: dict[str, dict] = {"name": {}, "text": {}, "layout": {}, "d": {}, "gm": {}, "play": {}, "prov": {}}
+    parts: dict[str, dict] = {"name": {}, "text": {}, "layout": {}, "d": {}, "gm": {}, "play": {}, "prov": {},
+                              "sheet": {}}
     for k, v in props.items():
         if v is None or k.startswith("_"):
             continue
@@ -276,7 +415,9 @@ def unflatten_node(props: dict[str, Any]) -> dict:
             n[k] = v
             continue
         ns, _, rest = k.partition("_")
-        if ns in ("name", "text", "layout", "prov"):
+        if ns == "sheet":
+            parts[ns][rest] = json.loads(v) if rest == "data" else v
+        elif ns in ("name", "text", "layout", "prov"):
             parts[ns][rest] = v
         elif ns in ("d", "gm", "play"):
             _unflat_field(rest, v, parts[ns])
@@ -288,6 +429,8 @@ def unflatten_node(props: dict[str, Any]) -> dict:
     for ns, field in (("d", "data"), ("gm", "gm"), ("play", "play")):
         if parts[ns]:
             n[field] = parts[ns]
+    if "data" in parts["sheet"]:
+        n["sheet"] = parts["sheet"]
     if parts["prov"]:
         n["provenance"] = parts["prov"]
     return normalise_node(n)
@@ -422,6 +565,9 @@ def gm_only_strings(doc: dict) -> set[str]:
     and the ``gm`` and ``play`` fields of everything else. Used to prove a players' render clean."""
     out: set[str] = set()
     for n in doc["nodes"]:
+        # a sheet is the GM's unless it says players, and then only as far as its node is theirs
+        if n.get("sheet") and (n.get("visibility", "gm") == "gm" or sheet_visibility(n) != "players"):
+            out.update(sheet_strings(n["sheet"]))
         if n.get("visibility", "gm") == "gm":
             out.update(node_strings(n, audience="gm"))
         else:

@@ -93,6 +93,19 @@ class Adventure:
                                 "i.severity AS severity, i.detail AS detail ORDER BY i.kind", id=node_id)
         return {"audience": "gm", "ref": M.ref(self.id, node_id), "node": n, "edges": edges, "issues": issues}
 
+    def sheet(self, node_id: str, *, audience: str = "gm") -> dict | None:
+        """The node's sheet (MODEL.md §2.4): whole for the GM; for players only one that says
+        ``visibility: players`` on a node they may see at all (open, without a fold); else None."""
+        n = E.get_node(self.store, node_id)
+        if not n:
+            if node_id in self.withheld:
+                raise AccessDenied(f"{node_id} comes from a commercial source this caller is not entitled to.")
+            raise KeyError(f"no node {node_id!r}")
+        if audience == "gm":
+            return n.get("sheet")
+        view = audience_view({"adventure": self.meta, "nodes": [n], "edges": []}, "players")
+        return view["nodes"][0].get("sheet") if view["nodes"] else None
+
     def _neighbours(self, edges: list[dict], node_id: str) -> list[dict]:
         ids = {e["from"] for e in edges} | {e["to"] for e in edges}
         return [x for x in (E.get_node(self.store, i) for i in sorted(ids - {node_id})) if x]
@@ -132,7 +145,7 @@ class Adventure:
 
     # -------------------------------------------------------------- rendering
     def render(self, kind: str, *, lang: str | None = None, audience: str = "gm", fold: dict | None = None,
-               seat: str | None = None, pc: str | None = None) -> Any:
+               seat: str | None = None, pc: str | None = None, actor_types: dict[str, str] | None = None) -> Any:
         """``json`` (the document, or the players' share of it), ``players`` (the players' view),
         ``canvas`` (JSON Canvas), ``vault`` ({path: markdown}), ``foundry`` (Adventure document),
         ``gm-central`` (its AdventureGraph JSON). Results for audience ``gm`` hold GM-only content."""
@@ -146,7 +159,8 @@ class Adventure:
         if kind == "vault":
             return render_vault(doc, lang=lang, audience=audience, fold=fold, seat=seat)
         if kind == "foundry":
-            return render_foundry(doc, lang=lang, maps=self._maps(doc), gm_view=audience == "gm")
+            return render_foundry(doc, lang=lang, maps=self._maps(doc), gm_view=audience == "gm",
+                                  actor_types=actor_types)
         if kind == "gm-central":
             from .importers.gm_central import export_gm_central
             return export_gm_central(doc)

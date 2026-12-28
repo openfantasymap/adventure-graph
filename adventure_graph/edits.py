@@ -5,7 +5,9 @@ An edit is a list of operations::
     {"op": "add_node", "node": {...}}                       a node in the interchange shape
     {"op": "update_node", "id": "x", "set": {...}}           merge fields; a null removes one
                                                              (in name, text, data, gm, play, layout:
-                                                             a null removes that language or key)
+                                                             a null removes that language or key;
+                                                             in sheet: one of its fields, its
+                                                             `data` being replaced whole)
     {"op": "remove_node", "id": "x"}                         and every edge it has
     {"op": "add_edge", "edge": {"from", "type", "to", ...}}
     {"op": "remove_edge", "from": "a", "type": "reveals", "to": "b"}
@@ -79,6 +81,16 @@ def _merge(a: dict, b: dict) -> dict:
     for k, v in b.items():
         if v is None:
             out.pop(k, None)
+        elif k == "sheet" and isinstance(v, dict):
+            # a sheet merges by its own fields: `data` is replaced whole (it is the application's
+            # raw sheet, not a bag of fields), a null removes a field
+            sheet = dict(out.get("sheet") or {})
+            for sk, sv in v.items():
+                if sv is None:
+                    sheet.pop(sk, None)
+                else:
+                    sheet[sk] = sv
+            out["sheet"] = sheet
         elif isinstance(v, dict) and isinstance(out.get(k), dict) and k in ("data", "gm", "play", "provenance", "layout"):
             out[k] = _merge(out[k], v)
         elif isinstance(v, dict) and k in ("name", "text"):

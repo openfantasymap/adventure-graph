@@ -196,4 +196,61 @@ const ed = layoutStory(G, one.m, { positions: storyPositions(G), edit: true });
 const onCard = ed.plus.filter((p) => Object.values(ed.nodes).some((b) => p.x < b.x + b.w && b.x < p.x + p.w && p.y < b.y + b.h && b.y < p.y + p.h));
 expect(`edit mode: ${ed.plus.length} "+ scene" buttons, none on a card (${onCard.length})`, ed.plus.length === one.m.lanes.length * (one.m.acts.length ? one.m.columns.length : 1) && onCard.length === 0);
 
+// ---- sheets (1.3, MODEL.md §2.4): the browser's checks, rows, operations and Details box ----
+{
+  const { sheetBoxHTML, sheetMark, summaryHTML, sheetVisibility } = await import("../web/sheets.js");
+  const sd = JSON.parse(readFileSync(new URL("./fixtures/sheets-adventure.json", import.meta.url)));
+  const got = evaluate(sd);
+  expect("sheets: the browser finds exactly the issues the library stored", JSON.stringify(got) === JSON.stringify([...sd.issues].sort((a, b) => (a.id < b.id ? -1 : 1))));
+  expect("sheets: an NPC in a fight with no sheet, and a sheet for another ruleset, as notes", got.some((i) => i.kind === "npc_no_sheet" && i.severity === "info" && i.nodes[0] === "quay-goblin")
+    && got.some((i) => i.kind === "sheet_other_ruleset" && i.severity === "info" && i.nodes[0] === "tide-witch"));
+  const sdb = new RelateDb();
+  loadDocument(sdb, sd);
+  const sq = (cypher, params) => JSON.parse(sdb.execute(cypher, params ? JSON.stringify(params) : null)).rows;
+  const known = sd.nodes.map((n) => n.id);
+  const gmRows = sq(Q.graphNodesGM, { lang: "en", known }).map((r) => r.p);
+  expect("sheets: the store's rows say which nodes have a sheet, and never hold its data", gmRows.filter((p) => p.sheet_template).map((p) => p.id).join() === "captain-varn,pregen-lamplighter,tide-witch"
+    && !JSON.stringify(gmRows).includes("second ledger") && !JSON.stringify(gmRows).includes("sheet_data"));
+  const plRows = sq(Q.graphNodesPlayers, { lang: "en", known }).map((r) => Object.fromEntries(r.kv));
+  const varn = plRows.find((p) => p.id === "captain-varn"), oda = plRows.find((p) => p.id === "pregen-lamplighter");
+  expect("sheets: the players' rows carry nothing of a GM-only sheet (not even that it exists)", varn && !Object.keys(varn).some((k) => k.startsWith("sheet_")));
+  expect("sheets: the players' rows say a players' sheet is there", oda && oda.sheet_template === "dnd5e" && oda.sheet_visibility === "players");
+  expect("sheets: the mark is for cards with a sheet, in both languages", sheetMark(gmRows.find((p) => p.id === "captain-varn")).includes("Has a character sheet")
+    && sheetMark(oda, "it").includes("i giocatori possono leggere") && sheetMark(varn) === "" && sheetMark(gmRows.find((p) => p.id === "quay-goblin")) === "");
+  // operations: fields merge one by one, `data` whole; the inverse gives the document back
+  const node0 = (d, id) => d.nodes.find((n) => n.id === id);
+  const canon = (d) => JSON.stringify(O.canonical({ ...d, issues: [] }));
+  for (const [label, set] of [["visibility", { sheet: { visibility: "players" } }], ["data", { sheet: { data: { name: "Varn", system: {} } } }], ["removal", { sheet: null }], ["public", { sheet: { public: null } }]]) {
+    const ops = [{ op: "update_node", id: "captain-varn", set }];
+    const after = O.applyOps(sd, ops).doc;
+    const back = O.applyOps(after, O.inverseOps(sd, ops)).doc;
+    expect(`sheets: undoing a change of ${label} gives the document back`, canon(back) === canon(sd) && canon(after) !== canon(sd));
+  }
+  const vis = O.applyOps(sd, [{ op: "update_node", id: "captain-varn", set: { sheet: { visibility: "players" } } }]).doc;
+  expect("sheets: a change of visibility keeps the sheet's data", sheetVisibility(node0(vis, "captain-varn")) === "players" && node0(vis, "captain-varn").sheet.data.name === "Captain Ilse Varn");
+  const given = O.applyOps(sd, [{ op: "update_node", id: "quay-goblin", set: { sheet: { template: "essential", data: { name: "Quay Goblin" } } } }]).doc;
+  expect("sheets: giving the goblin a sheet answers the note", !evaluate(given).some((i) => i.kind === "npc_no_sheet"));
+  expect("sheets: a document with a sheet says revision 1.3", O.canonical({ ...sd, revision: "1.1" }).revision === "1.3" && O.canonical(doc).revision === (doc.revision || "1.0"));
+  for (const [set, why] of [[{ sheet: { template: "essential" } }, "sheet.data is an object"], [{ sheet: { template: "essential", data: {}, visibility: "all" } }, "sheet.visibility"],
+    [{ sheet: { template: "essential", data: { x: "y".repeat(300000) } } }, "a sheet holds at most 262144"], [{ sheet: { template: "Bad Slug", data: {} } }, "sheet.template"]]) {
+    let msg = "";
+    try { O.applyOps(sd, [{ op: "update_node", id: "quay-goblin", set }]); } catch (e) { msg = e.reason || String(e); }
+    expect(`sheets: refused (${why})`, msg.includes(why));
+  }
+  let msg = "";
+  try { O.applyOps(sd, [{ op: "update_node", id: "arrival", set: { sheet: { template: "essential", data: {} } } }]); } catch (e) { msg = e.reason || String(e); }
+  expect("sheets: refused on a scene (only an npc or a pregen has a sheet)", msg.includes("only an npc or a pregen has a sheet"));
+  // Details: the GM's box, the players' box, and a host's summary shown as text only
+  const info = { lang: "en", template: { id: "dnd5e", title: "D&D 5e" }, summaries: { "captain-varn": { name: "Captain Ilse Varn", template: "D&D 5e", tracks: [{ label: "Hit points", value: 27, max: 27 }], stats: [{ label: "<b>AC</b>", value: 15 }] } } };
+  const edit = sheetBoxHTML(node0(sd, "captain-varn"), { mode: "edit", host: true, info });
+  expect("sheets: Details shows the host's summary, the visibility and Open the sheet", edit.includes("Hit points") && edit.includes("27 / 27") && edit.includes('data-field="sheetVis"') && edit.includes("Open the sheet") && edit.includes("data-sheet-remove"));
+  expect("sheets: a summary is text, never markup", edit.includes("&lt;b&gt;AC&lt;/b&gt;") && !edit.includes("<b>AC</b>") && summaryHTML(null) === "");
+  expect("sheets: an NPC with none gets Give them a sheet, with a host", sheetBoxHTML(node0(sd, "quay-goblin"), { mode: "edit", host: true, info }).includes("Give them a sheet")
+    && !sheetBoxHTML(node0(sd, "quay-goblin"), { mode: "edit", host: false }).includes("data-sheet-open") && sheetBoxHTML(node0(sd, "quay-goblin"), { mode: "gm", host: true }) === "");
+  expect("sheets: a scene has no sheet box", sheetBoxHTML(node0(sd, "arrival"), { mode: "edit", host: true }) === "");
+  expect("sheets: players get a box only for a players' sheet", sheetBoxHTML(node0(sd, "captain-varn"), { mode: "players" }) === "" && sheetBoxHTML(node0(sd, "pregen-lamplighter"), { mode: "players" }).includes("data-sheet-box"));
+  expect("sheets: the box in Italian", sheetBoxHTML(node0(sd, "captain-varn"), { mode: "edit", host: true, info: { ...info, lang: "it" } }).includes("Chi può vedere la scheda"));
+  sdb.free?.();
+}
+
 process.exit(failed ? 1 : 0);

@@ -14,7 +14,14 @@ document lists, and the cast in ``flags``), so the two can be compared, but buil
   the graph is navigable inside Foundry;
 * **scenes**: a map node with an ``ofm-scene/1`` file becomes a scene (walls, doors, windows,
   lights, the seats as flags, as ofm-map-canvas reads them);
-* **cast**: NPCs, system-neutral, in ``flags`` (an Actor's type belongs to the world's system).
+* **cast**: NPCs, system-neutral, in ``flags`` (an Actor's type belongs to the world's system);
+* **actors** (1.3): an NPC or a pregen **with a sheet** becomes an Actor carrying only what maps
+  without knowing the system: its name, its portrait (when the sheet's ``img`` is a link), and in
+  ``flags``: the node, its notes, its tracks as ``resources`` (``{key, label, value, max}``), and
+  the raw sheet as it is (``flags.adventure-graph.sheet.data``). ``system`` and ``items`` are left
+  empty: filling them is the world's system's business (AOTM's Character Vault maps a sheet onto
+  an actor inside Foundry, where the system is known). The type is ``npc`` or, for a pregen,
+  ``character`` (``actor_types`` says otherwise for a system that names them differently).
 
 Images are not bundled: a scene's background is left to the GM (or ofm-map-canvas).
 """
@@ -59,8 +66,40 @@ def _p(s: str) -> str:
     return "".join(f"<p>{_e(line)}</p>" for line in str(s).split("\n") if line.strip())
 
 
+ACTOR_TYPES = {"npc": "npc", "pregen": "character"}
+
+
+def _portrait(data: dict) -> str | None:
+    img = data.get("img")
+    return img if isinstance(img, str) and img.startswith(("https://", "http://")) and len(img) < 2000 else None
+
+
+def sheet_resources(data: dict) -> list[dict]:
+    """A sheet's tracks, read by shape only: AOTM's essential sheet (``system.tracks.<key> {label,
+    value, max}``) and the usual ``{value, max}`` pairs of numbers under ``system.attributes`` and
+    ``system.resources`` (hit points, in most sheets that follow Foundry's paths)."""
+    def num(v: Any) -> bool:
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    out = []
+    system = data.get("system") if isinstance(data.get("system"), dict) else {}
+    for group in ("tracks", "attributes", "resources"):
+        g = system.get(group)
+        for key, t in sorted(g.items()) if isinstance(g, dict) else []:
+            if isinstance(t, dict) and num(t.get("value")) and (group == "tracks" or num(t.get("max"))):
+                label = t.get("label") if isinstance(t.get("label"), str) and t.get("label") else key
+                out.append({"key": f"{group}.{key}", "label": label, "value": t["value"],
+                            **({"max": t["max"]} if num(t.get("max")) else {})})
+    return out[:16]
+
+
+def sheet_notes(data: dict) -> str:
+    system = data.get("system") if isinstance(data.get("system"), dict) else {}
+    return "\n".join(str(system[k]) for k in ("concept", "notes") if isinstance(system.get(k), str) and system[k].strip())
+
+
 def render_foundry(doc: dict, *, lang: str | None = None, maps: dict[str, dict] | None = None,
-                   gm_view: bool = True) -> dict:
+                   gm_view: bool = True, actor_types: dict[str, str] | None = None) -> dict:
     lang = lang or doc["adventure"]["languages"][0]
     adv = doc["adventure"]
     view = doc if gm_view else audience_view(doc, "players")
@@ -201,14 +240,43 @@ def render_foundry(doc: dict, *, lang: str | None = None, maps: dict[str, dict] 
              "role": tx((n.get("data") or {}).get("role") or n.get("text"), lang),
              "looks": tx((n.get("data") or {}).get("looks"), lang), "visibility": n.get("visibility", "gm"),
              "_id": key("actor-" + n["id"]),
-             "stats": sorted(e["to"] for e in outs.get(n["id"], []) if e["type"] == "uses_stats")}
+             "stats": sorted(e["to"] for e in outs.get(n["id"], []) if e["type"] == "uses_stats"),
+             **({"sheet": n["sheet"]["template"]} if n.get("sheet") else {})}
             for n in play_order(view) if n["kind"] == "npc"]
+    # an NPC or a pregen with a sheet is an Actor: what maps without knowing the system, and the
+    # raw sheet in flags. A players' render holds only the sheets players may have (audience_view).
+    types = {**ACTOR_TYPES, **(actor_types or {})}
+    sheeted = [n for n in play_order(view) if n["kind"] in M.SHEET_KINDS and n.get("sheet")]
+    actors = []
+    if sheeted:
+        folders.append({"_id": key("folder-actors"), "name": title, "type": "Actor", "folder": None, "sorting": "m",
+                        "sort": 0, "color": "#8a4b1f", "flags": {}})
+    for i, n in enumerate(sheeted):
+        sh = n["sheet"]
+        data = sh["data"]
+        name = data.get("name") if isinstance(data.get("name"), str) and data["name"].strip() else tx(n["name"], lang, n["id"])
+        img = _portrait(data)
+        shown = M.sheet_visibility(n) == "players" and n.get("visibility") == "players" and n.get("disclosure") == "open"
+        notes = "\n".join(x for x in (tx((n.get("data") or {}).get("role") or n.get("text"), lang), sheet_notes(data)) if x)
+        j, p = page_of[n["id"]]
+        actors.append({
+            "_id": key("actor-" + n["id"]), "name": name[:200], "type": types.get(n["kind"], "npc"), "img": img,
+            "system": {}, "items": [], "effects": [], "folder": key("folder-actors"), "sort": 100 * (i + 1),
+            "prototypeToken": {"name": name[:200], **({"texture": {"src": img}} if img else {})},
+            "ownership": {"default": OWN["OBSERVER"] if shown else OWN["NONE"]},
+            "flags": {MODULE_ID: {"node": n["id"], "kind": n["kind"], "ref": M.ref(adv["id"], n["id"]),
+                                  "visibility": n.get("visibility", "gm"),
+                                  "journal": f"JournalEntry.{j}.JournalEntryPage.{p}",
+                                  **({"notes": notes} if notes else {}),
+                                  "resources": sheet_resources(data),
+                                  "sheet": {k: sh[k] for k in ("ruleset", "template", "visibility", "data") if k in sh}}},
+        })
     desc_html = (_p(tx(adv.get("description"), lang)) if adv.get("description") else "") + credits_html
     return {
         "_id": key("adventure"), "_key": f"!adventures!{key('adventure')}", "name": title, "img": None,
         "caption": tx(adv.get("description"), lang)[:200] if adv.get("description") else title,
         "description": desc_html, "sort": 0,
-        "actors": [], "combats": [], "items": [], "tables": [], "macros": [], "cards": [], "playlists": [],
+        "actors": actors, "combats": [], "items": [], "tables": [], "macros": [], "cards": [], "playlists": [],
         "scenes": scenes, "journal": journal, "folders": folders,
         "flags": {MODULE_ID: {"adventure": adv["id"], "version": adv.get("version"), "lang": lang,
                               "format": M.FORMAT, "cast": cast}},

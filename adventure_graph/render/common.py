@@ -97,8 +97,8 @@ def audience_view(doc: dict, audience: str = "gm", *, fold: dict | None = None, 
 
     ``gm``: everything. ``players``: nodes visible to players (or, for ``pcs``, to ``pc``) that are
     either open or known through the Tabula ``fold`` (for the table, or for ``seat``); without a
-    fold, open nodes only. GM-only fields, play snapshots, GM-only edges and edges to hidden nodes
-    are dropped, and ``[[links]]`` to hidden nodes become plain words.
+    fold, open nodes only. GM-only fields, play snapshots, GM-only sheets, GM-only edges and edges
+    to hidden nodes are dropped, and ``[[links]]`` to hidden nodes become plain words.
     """
     if audience == "gm":
         return doc
@@ -124,7 +124,10 @@ def audience_view(doc: dict, audience: str = "gm", *, fold: dict | None = None, 
 
     nodes = []
     for n in keep:
-        out = {k: clean(v) for k, v in n.items() if k not in ("gm", "play", "visible_to")}
+        out = {k: clean(v) for k, v in n.items() if k not in ("gm", "play", "visible_to", "sheet")}
+        sheet = M.players_sheet(n)   # a GM-only sheet never leaves the GM's view (MODEL.md §2.4)
+        if sheet:
+            out["sheet"] = sheet
         if out.get("data"):
             out["data"] = {k: v for k, v in out["data"].items()
                            if not (k.endswith("Ref") or k.endswith("Refs"))

@@ -40,12 +40,14 @@ def normalise_meta(adv: dict) -> dict:
     return out
 
 
-def revision_of(adv: dict) -> str:
-    """The revision a document with this adventure record needs: 1.2 when it uses what 1.2 added
-    (rulesets), else 1.1. So a file with no ruleset is byte for byte what it was before 1.2."""
+def revision_of(adv: dict, nodes: list[dict] | tuple = ()) -> str:
+    """The revision a document needs: 1.3 when a node has a sheet, 1.2 when the record uses what 1.2
+    added (rulesets), else 1.1. So a file with neither is byte for byte what it was before them."""
+    if any(n.get("sheet") for n in nodes):
+        return M.FORMAT_REVISION
     uses = (adv.get("rulesets") or adv.get("multiRuleset") or adv.get("compatibleRulesets")
             or any(s.get("ruleset") for s in adv.get("sources") or []))
-    return M.FORMAT_REVISION if uses else M.BASE_REVISION
+    return M.RULESETS_REVISION if uses else M.BASE_REVISION
 
 
 def _later(a: str | None, b: str) -> str:
@@ -61,7 +63,7 @@ def _later(a: str | None, b: str) -> str:
 def normalise_document(doc: dict) -> dict:
     """The canonical form of a document: what ``dump`` would write for it."""
     adv = normalise_meta(doc["adventure"])
-    need = revision_of(adv)  # a document keeps the revision it states, unless it uses something newer
+    need = revision_of(adv, doc.get("nodes") or [])  # it keeps the revision it states, unless it uses something newer
     out: dict[str, Any] = {"format": M.FORMAT,
                            "revision": _later(doc.get("revision"), need) if need != M.BASE_REVISION
                            else doc.get("revision") or need,

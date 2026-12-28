@@ -390,6 +390,9 @@
     "play": {
      "$ref": "#/$defs/fields"
     },
+    "sheet": {
+     "$ref": "#/$defs/sheet"
+    },
     "provenance": {
      "type": "object",
      "properties": {
@@ -590,6 +593,48 @@
    "type": "string",
    "pattern": "^[a-z0-9][a-z0-9_.-]{0,40}(:[a-z0-9][a-z0-9_.-]{0,40})?$",
    "description": "The application's id of a ruleset: a Tabula system model id (dnd-5.2), or a namespaced one (aotm:coc7, gmc:savage-worlds)."
+  },
+  "sheet": {
+   "type": "object",
+   "description": "1.3: a character sheet on an npc or a pregen node (MODEL.md §2.4). The library checks its shape and bounds; the format of data is the application's.",
+   "required": [
+    "template",
+    "data"
+   ],
+   "properties": {
+    "ruleset": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9_.-]{0,40}(:[a-z0-9][a-z0-9_.-]{0,40})?$",
+     "description": "One of the application's ruleset ids (MODEL.md §5.1)."
+    },
+    "template": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$",
+     "description": "The application's sheet template: AOTM's template slug, or essential."
+    },
+    "visibility": {
+     "enum": [
+      "gm",
+      "players"
+     ],
+     "description": "Who may have the sheet, whatever the node's own visibility. Default: gm on an npc, players on a pregen."
+    },
+    "public": {
+     "type": "array",
+     "maxItems": 32,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+     },
+     "description": "The sheet fields players may see on a card the GM shows them (the application's names)."
+    },
+    "data": {
+     "type": "object",
+     "description": "The raw sheet in its template's format, kept as it is; at most 256 KiB as canonical JSON."
+    }
+   },
+   "additionalProperties": false
   }
  }
 }
