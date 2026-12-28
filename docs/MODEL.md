@@ -45,6 +45,19 @@ Revision **1.1** adds the `honour` kind (§2.3). Revision **1.2** adds the adven
 says `1.2` only when it uses one of them: a file with no ruleset is written exactly as before
 (`interchange.revision_of`), so nothing that existed changes by a byte.
 
+**Reserved for the next revision: a `sheet` on `npc` and `pregen` nodes.** An optional attachment,
+`"sheet": {"ruleset": "dnd-5.2", "template": "dnd5e", "data": { ... }}`, reserved for NPC and
+pregenerated character sheets (next revision): `ruleset` is one of the application's ruleset ids
+(§5.1), `template` the sheet template that ruleset's characters use in the application (AOTM's
+template slug, or `essential` for a ruleset with no dedicated sheet), and `data` the raw sheet JSON
+in that ruleset's sheet format, kept as it is (not the flat field values of `data`/`gm`). It is
+GM-only unless the node's visibility says otherwise: a `players` or `pcs` node's sheet is as visible
+as the node, a `gm` node's never leaves the GM's view. Its validation will be no more than "an
+object if present": the library will not know sheet formats. Nothing reads or writes it in 1.2 (a
+node carrying it is still refused as an unknown field, since the store has no place for it yet);
+the name and the shape are kept free so that no other use takes them. A pregen's `data.sheet` (a
+reference to a sheet kept elsewhere) stays what it is.
+
 ## 2. Nodes
 
 Every node has:
