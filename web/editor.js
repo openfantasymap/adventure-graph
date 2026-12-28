@@ -53,7 +53,7 @@ const SRC_T = {
     pickFirst: "Pick the book first.", asked: "Looking it up: the passages show above the adventure.",
     other: (r) => (r ? `another ruleset: ${r}` : "another ruleset"), others: "Books from other rulesets (adds it to this adventure's sources)",
     showAll: "Show books from every ruleset",
-    showAllHelp: "The list holds the books of this adventure's rulesets. Tick this to pick a book from any other.",
+    showAllHelp: "The list offers your books for this adventure's rulesets, beside the books it already cites. Tick this to pick a book from any other ruleset.",
     otherNote: (r) => `This book is from another ruleset${r ? ` (${r})` : ""}. You can cite it all the same: the checks only add a note.`,
   },
   it: {
@@ -66,7 +66,7 @@ const SRC_T = {
     pickFirst: "Scegli prima il libro.", asked: "Cerco: i brani compaiono sopra l'avventura.",
     other: (r) => (r ? `altro regolamento: ${r}` : "altro regolamento"), others: "Libri di altri regolamenti (lo aggiunge alle fonti dell'avventura)",
     showAll: "Mostra i libri di ogni regolamento",
-    showAllHelp: "L'elenco contiene i libri dei regolamenti di questa avventura. Spunta qui per scegliere un libro di un altro.",
+    showAllHelp: "L'elenco propone i tuoi libri per i regolamenti di questa avventura, oltre a quelli che cita già. Spunta qui per scegliere un libro di un altro regolamento.",
     otherNote: (r) => `Questo libro è di un altro regolamento${r ? ` (${r})` : ""}. Puoi citarlo comunque: i controlli aggiungono solo una nota.`,
   },
 };
