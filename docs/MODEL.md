@@ -49,6 +49,10 @@ Revision **1.3** adds a character **sheet** on `npc` and `pregen` nodes (§2.4),
 about it (§7). A document says `1.3` only when a node has a sheet: every other file is written
 exactly as before.
 
+Revision **1.4** adds a second document, the **collection** manifest (`ofm-collection/1`, §10):
+one book, several adventures. Adventure documents do not change (they stay at 1.3 at most, and a
+collection never adds a field to them).
+
 ## 2. Nodes
 
 Every node has:
@@ -424,3 +428,76 @@ or `layout`; a `sheet` merges by its own fields, its `data` replaced whole (§2.
 Not in the file. See [TABULA.md](TABULA.md): Tabula entries cite `adv:<adventure>/<node>`, and a
 fold of the log gives each node's state for the table and for each seat. The players' view and the
 players' vault take that fold.
+
+## 10. Collections
+
+*Added in revision 1.4.* One published work may hold several adventures: a book of mission briefs,
+an anthology of one-shots, a campaign in chapters. A **collection** names them, in order, with the
+page or section of the book each one comes from. It is a small JSON manifest, `collection.json`
+(or `<name>.collection.json`), next to the adventures; never a graph, never a store. Schema:
+[`schemas/adventure-collection-1.schema.json`](../schemas/adventure-collection-1.schema.json);
+code: `adventure_graph/collections.py`.
+
+```json
+{"format": "ofm-collection/1", "revision": "1.4",
+ "collection": {"id": "ember-briefings", "title": {"en": "The Ember Fleet Briefings"},
+                "kind": "anthology", "languages": ["en"], "version": "1",
+                "tier": "entitled", "owner": "gmc:platform", "sharing": "verified-owners",
+                "sources": [{"id": "book-ember", "platform": "drivethrurpg", "productId": "drivethrurpg:5001",
+                             "workId": "work:ember-fleet-briefings", "title": "The Ember Fleet Briefings",
+                             "licence": "commercial"}],
+                "rulesets": ["gmc:2d20"]},
+ "adventures": [{"id": "signal-at-kestrel-deep-a1b2c3", "position": 1,
+                 "title": {"en": "Signal at Kestrel Deep"}, "source": "book-ember",
+                 "page": 12, "pageLabel": "12", "section": "Missions > Signal at Kestrel Deep"}]}
+```
+
+| `collection.` | | |
+|---|---|---|
+| `id`, `title`, `description`, `languages`, `version` | | as an adventure's (§1) |
+| `kind` | required | `anthology`: independent adventures, played in any order; `campaign`: in order (`position` is the order of play); `series`: released over time (each member has `released`) |
+| `tier`, `owner`, `sharing`, `sources`, `licence`, `credits` | | who opens it, by **the same rules as an adventure** (§6, `access.authorise`): a collection whose book is commercial is `entitled`; `sources` are the work(s) it belongs to |
+| `rulesets`, `multiRuleset` | | what it is for (§5.1): a soft filter, as an adventure's |
+| `origin` | | where it came from: an application's own (`derivedFrom: {id, version, at}` for a copy, as an adventure's) |
+| `x-*` | | an application's own fields |
+
+| `adventures[].` | | |
+|---|---|---|
+| `id` | required | an adventure's `adventure.id`. Members are **referenced, never copied**: opening a collection opens none of its adventures, each is checked on its own |
+| `position` | required | 1, 2, 3…, each once: the order of the book, and of play in a campaign |
+| `title` | | a label for lists (what the book calls it), not the adventure's own title |
+| `source`, `page`, `pageEnd`, `pageLabel`, `section` | | where in the book (one of `collection.sources`; the passage fields of §5's provenance) |
+| `released` | | a series': `YYYY-MM` or `YYYY-MM-DD` |
+| `optional` | | a side mission a table may skip |
+| `document` | | a **bundle**: the member's `ofm-adventure/1` document inline (as the reader may see it) |
+
+**Bundles travel.** `collections.bundle(manifest, documents)` puts each member's document inline:
+one file for an export or an import, under the rules of every document in it.
+`assert_bundle_public` refuses a public bundle of anything not open, and `collections.write`
+refuses to write a collection that is not open content under a public location (§6, rule 5).
+
+**Checks** (`collections.check(manifest, {adventure id: meta | None})`: only the application holding
+the adventures can give their records):
+
+| kind | severity | |
+|---|---|---|
+| `collection_missing_adventure` | error | a listed adventure is not in the library |
+| `collection_commercial_in_public` | error | a public collection lists an adventure that is not public, or is derived from a commercial book |
+| `collection_member_locked` | warning | an adventure needs a book the collection does not name: a reader who opens the collection may not open it |
+| `collection_empty` | warning | no adventure yet |
+| `collection_member_other_ruleset` | info | an adventure for another ruleset than the collection's (silent with `multiRuleset`, or when either has none) |
+| `collection_order_gap` | info | a campaign's positions are not 1, 2, 3… |
+| `collection_unreleased` | info | a series' adventure has no release date |
+
+**From the command line**: `advgraph collection check <manifest or folder>… [--library DIR]` (exit 1
+on an error, 2 on an invalid manifest; the library defaults to the manifest's folder's parent), and
+`advgraph collection bundle <manifest> --library DIR -o bundle.json [--public]` with the caller's
+`--user` and `--entitlements`.
+
+**As linked data** (the library has no JSON-LD export): a collection is a `schema:Collection`; its
+adventures are its `schema:hasPart` (each `schema:isPartOf` it, with `schema:position`), each an
+`rpg:World` as in §5.1. rpg-schema has no term for a collection's kind: an application keeps it in
+its own namespace.
+
+**Play state is not here either**: which adventure of a collection a table is playing, and which
+it has played, is the table's (an application's, or a later Tabula entry type: TABULA.md).

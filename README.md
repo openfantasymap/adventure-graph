@@ -20,6 +20,11 @@ First prototype. The first adventure in it is **[The Crooked Milestone](adventur
   GM-only unless it says otherwise, never in a players' result while it is.
 - **The interchange:** `ofm-adventure/1` JSON, [schemas/adventure-graph-1.schema.json](schemas/adventure-graph-1.schema.json).
   The `.rl` file is the working copy; JSON is what is published. `.rl → JSON → .rl` gives the same bytes.
+- **Collections** (revision 1.4, MODEL.md §10): one book, several adventures. A small manifest,
+  `ofm-collection/1` ([schema](schemas/adventure-collection-1.schema.json)), names them in order with
+  the book's page or section (an anthology of missions, a campaign, a series), opens by the same
+  tiers as an adventure, and has its own checks (`advgraph collection check`); a bundle carries the
+  adventures inline (`advgraph collection bundle`).
 - **Play state:** [docs/TABULA.md](docs/TABULA.md). Entries cite `adv:<adventure>/<node>`; a fold of
   the log gives what the table, and each seat, has seen, been given, or resolved.
 - **gm-central:** its adventure graph (acts and scenes, positions, preconditions, attached NPCs, clocks,

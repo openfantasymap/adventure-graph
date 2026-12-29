@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import api, checks as C, interchange as I
+from . import api, checks as C, interchange as I, model as M
 from .access import AccessDenied, Caller, assert_writable
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -272,6 +272,17 @@ def main(argv: list[str] | None = None) -> int:
     mp = sub.add_parser("mcp")
     mp.add_argument("--store", default=os.environ.get("ADVGRAPH_STORE"))
 
+    cp = sub.add_parser("collection", help="collections of adventures (ofm-collection/1, MODEL.md §10)")
+    csub = cp.add_subparsers(dest="ccmd", required=True)
+    cc = csub.add_parser("check", help="validate manifests and check them against a library folder")
+    cc.add_argument("manifest", nargs="+", help="collection.json files, or folders holding them")
+    cc.add_argument("--library", help="the folder holding the adventures (default: the manifest's parent's parent)")
+    cb = csub.add_parser("bundle", help="the manifest with each adventure's document inline")
+    cb.add_argument("manifest")
+    cb.add_argument("--library", required=True)
+    cb.add_argument("-o", "--out", required=True)
+    cb.add_argument("--public", action="store_true", help="refuse anything that is not open content")
+
     args = ap.parse_args(argv)
     caller = caller_of(args)
     try:
@@ -284,7 +295,55 @@ def main(argv: list[str] | None = None) -> int:
         return 4
 
 
+def _collection(args: argparse.Namespace, caller: Caller) -> int:
+    from . import collections as COL
+
+    if args.ccmd == "check":
+        worst = 0
+        files = [f for m in args.manifest for f in COL.find(m)]
+        if not files:
+            _print({"error": "no collection.json found"})
+            return 2
+        for f in files:
+            try:
+                doc = COL.read(f)
+            except M.ModelError as e:
+                _print({"collection": str(f), "valid": False, "problems": e.problems})
+                worst = max(worst, 2)
+                continue
+            lib = Path(args.library) if args.library else f.parent.parent
+            issues = COL.check(doc, COL.library_records(lib))
+            _print({"collection": doc["collection"]["id"], "valid": True, **COL.summary(issues), "issues_list": issues})
+            if COL.summary(issues)["errors"]:
+                worst = max(worst, 1)
+        return worst
+    doc = COL.read(args.manifest)
+    COL.authorise_collection(doc, caller)
+    want, docs = set(COL.member_ids(doc)), {}
+    for p in sorted(Path(args.library).rglob("*")):
+        if not p.is_file() or ".building." in p.name or p.suffix not in (".rl", ".json"):
+            continue
+        if p.suffix == ".json":
+            raw = I.read_json(p)
+            if raw.get("format") != M.FORMAT or raw["adventure"]["id"] not in want - set(docs):
+                continue
+            a = api.load_document(raw, caller=caller)
+        else:
+            a = api.open_adventure(p, caller=caller, read_only=True)
+        with a:
+            if a.id in want and a.id not in docs:
+                docs[a.id] = a.document()
+    out = COL.bundle(doc, docs)
+    if args.public:
+        COL.assert_bundle_public(out)
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    _print({"bundle": args.out, "adventures": len(docs), "references": len(out["adventures"]) - len(docs)})
+    return 0
+
+
 def _run(args: argparse.Namespace, caller: Caller) -> int:
+    if args.cmd == "collection":
+        return _collection(args, caller)
     if args.cmd == "import":
         if args.source == "json":
             doc = I.read_json(args.path)
