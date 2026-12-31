@@ -1,0 +1,106 @@
+{
+ "format": "ofm-adventure/1",
+ "revision": "1.0",
+ "adventure": {
+  "id": "two-moons",
+  "title": {
+   "en": "Two Moons"
+  },
+  "version": "1",
+  "languages": [
+   "en",
+   "it"
+  ],
+  "tier": "public",
+  "licence": "CC0-1.0",
+  "systems": [
+   "sta-like"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "act-1",
+   "kind": "act",
+   "name": {
+    "en": "The approach",
+    "it": "L'avvicinamento"
+   },
+   "visibility": "gm",
+   "data": {
+    "start": true
+   }
+  },
+  {
+   "id": "the-dock",
+   "kind": "scene",
+   "name": {
+    "en": "The dock",
+    "it": "Il molo"
+   },
+   "visibility": "gm",
+   "data": {
+    "objectives": [
+     "Dock",
+     "Find the harbourmaster"
+    ],
+    "start": true
+   },
+   "gm": {
+    "momentum": {
+     "en": "Spend it to spot the hidden hatch.",
+     "it": "Spendilo per notare il portello nascosto."
+    },
+    "notes": {
+     "en": "The harbourmaster is late; the crates are empty.",
+     "it": "Il capitano di porto è in ritardo; le casse sono vuote."
+    },
+    "threat": {
+     "en": "A crane swings loose.",
+     "it": "Una gru si sgancia."
+    }
+   }
+  },
+  {
+   "id": "rules-sta-like",
+   "kind": "ruleset",
+   "name": {
+    "en": "An invented 2d20-like system"
+   },
+   "visibility": "gm",
+   "system": "sta-like"
+  },
+  {
+   "id": "check-dock",
+   "kind": "check",
+   "name": {
+    "en": "Dock in the swell: Daring + Conn, Difficulty 2"
+   },
+   "visibility": "gm",
+   "system": "sta-like",
+   "data": {
+    "check": "Daring + Conn",
+    "difficulty": 2
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "the-dock",
+   "type": "part_of",
+   "to": "act-1",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-dock",
+   "type": "at",
+   "to": "the-dock",
+   "visibility": "gm"
+  },
+  {
+   "from": "check-dock",
+   "type": "in_rules",
+   "to": "rules-sta-like",
+   "visibility": "gm"
+  }
+ ]
+}
